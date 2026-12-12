@@ -367,6 +367,8 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .vw-row .vw-n[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border-color:var(--accent)}
 .vw-row .vw-e[aria-pressed=false]{opacity:.45}
 .vw-row input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:var(--accent)}
+#rn-list{margin-top:8px;max-height:340px;overflow:auto}
+#rn-tools[hidden]{display:none}
 #ll-list{margin-top:8px}
 #ll-bar[hidden]{display:none}
 .vw-chip{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.35)}
@@ -436,6 +438,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-xml" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/><path d="M5 20h6M15 4h4M17 4v4" /></svg><span>XML Cleaner</span></button>
 <button role="tab" id="t-kf" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 9-6 9-6-9z"/><path d="M3 12h3M18 12h3"/></svg><span>Keyframe Gen</span></button>
 <button role="tab" id="t-ll" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.500l9 5 9-5"/></svg><span>SVG Lossless Layer</span></button>
+<button role="tab" id="t-rn" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M13 20h7"/></svg><span>Rename Grup</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="util" aria-label="Utilitas">
 <button role="tab" id="t-qr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>QR Code</span></button>
@@ -985,6 +988,31 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <div id="ll-list" role="list"></div>
   <button id="ll-ws" class="alt" disabled>Edit di Vector Workspace</button>
   <button id="ll-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
+</section>
+<section id="p-rn" hidden>
+  <p>Rename Grup: ubah nama grup (dan bentuk) di SVG. Nama ini yang jadi nama layer saat diubah ke XML Alight Motion. Referensi seperti gradien dan clip-path ikut diperbarui otomatis, jadi tampilan tidak berubah.</p>
+  <label for="rn-file">Buka file SVG</label>
+  <input type="file" id="rn-file" accept=".svg,image/svg+xml">
+  <div class="three"><button id="rn-paste">Tempel kode</button><button id="rn-ws">Dari Workspace</button><button id="rn-load">Muat</button></div>
+  <textarea id="rn-code" hidden placeholder="Tempel kode SVG di sini"></textarea>
+  <label class="check"><input type="checkbox" id="rn-shape"> Tampilkan juga bentuk (path, rect, dll), bukan hanya grup</label>
+  <label class="check"><input type="checkbox" id="rn-sp"> Pertahankan spasi di nama (otomatis jadi _ kalau layer dipakai gradien/clip)</label>
+  <div id="rn-tools" hidden>
+    <label>Ubah banyak sekaligus</label>
+    <div class="row"><input id="rn-find" placeholder="Cari" aria-label="Cari"><input id="rn-rep" placeholder="Ganti dengan" aria-label="Ganti dengan"></div>
+    <button id="rn-fr" class="alt">Cari dan ganti</button>
+    <div class="row"><input id="rn-pre" placeholder="Awalan" aria-label="Awalan"><input id="rn-suf" placeholder="Akhiran" aria-label="Akhiran"></div>
+    <button id="rn-ps" class="alt">Tambah awalan dan akhiran</button>
+    <input id="rn-pat" value="Layer {n}" aria-label="Pola nomor urut" style="margin-top:12px">
+    <button id="rn-num" class="alt">Beri nomor urut</button>
+  </div>
+  <div id="rn-list" role="list"></div>
+  <button id="rn-apply" disabled>Terapkan nama</button>
+  <button id="rn-dl" class="alt" disabled>Unduh SVG</button>
+  <button id="rn-copy" class="alt" disabled>Salin kode SVG</button>
+  <button id="rn-tows" class="alt" disabled>Edit di Vector Workspace</button>
+  <button id="rn-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
+  <p id="rn-info" role="status"></p>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -3938,9 +3966,9 @@ $('vw-copy').onclick=function(){if(cekAda())salin(keluar(),$('vw-info'),'Kode SV
 $('vw-xml').onclick=function(){if(cekAda())keXML(keluar())};
 
 btnUndo();
-return{load:load,show:function(){requestAnimationFrame(function(){if(needFit){needFit=false;fit()}else setView()})}}
+return{load:load,out:keluar,show:function(){requestAnimationFrame(function(){if(needFit){needFit=false;fit()}else setView()})}}
 })();
-window.__ws={load:function(t){return ws.load(t)}};
+window.__ws={load:function(t){return ws.load(t)},out:function(){return ws.out()}};
 })();
 </script>
 <script>
@@ -4069,6 +4097,102 @@ $('ll-xml').onclick=function(){var s=pilih();if(!s.length)return;var out=build(s
 })();
 </script>
 <script>
+/* ===== Rename Grup ===== */
+(function(){
+var $=function(i){return document.getElementById(i)},XS=new XMLSerializer();
+function unduh(nama,teks){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([teks],{type:'image/svg+xml'}));a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+$('t-rn').addEventListener('click',function(){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});$('p-rn').hidden=false;$('t-rn').setAttribute('aria-selected','true')});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');if(!t||t.id==='t-rn')return;$('p-rn').hidden=true;$('t-rn').setAttribute('aria-selected','false')},true);
+
+var SK=/^(defs|style|title|desc|metadata|lineargradient|radialgradient|clippath|mask|filter|symbol|pattern|marker|script|namedview|stop)$/i,
+    LEAF=/^(path|rect|circle|ellipse|line|polyline|polygon|text|image|use)$/i,
+    R={root:null,rows:[],nama:'hasil',src:'',out:''};
+function bersih(r){
+  [].slice.call(r.querySelectorAll('script,foreignObject,iframe,object,embed')).forEach(function(n){n.remove()});
+  [].slice.call(r.querySelectorAll('*')).forEach(function(n){
+    if(n.localName==='style')n.textContent=n.textContent.replace(/@import[^;]*;?/gi,'');
+    [].slice.call(n.attributes).forEach(function(a){var nm=a.name.toLowerCase(),v=a.value;
+      if(nm.slice(0,2)==='on'||/^\s*javascript:/i.test(v))n.removeAttribute(a.name);
+      else if((nm==='href'||nm==='xlink:href')&&!/^\s*(#|data:image\/)/i.test(v))n.removeAttribute(a.name)})})}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function cur(e){return e.getAttribute('id')||e.getAttribute('inkscape:label')||e.getAttribute('data-name')||''}
+
+function mulai(text){
+  var d=new DOMParser().parseFromString(text,'image/svg+xml'),r=d.documentElement;
+  if(!r||r.localName!=='svg'||d.querySelector('parsererror'))throw new Error('Kode SVG tidak valid.');
+  bersih(r);R.root=r;R.out='';daftar()}
+function daftar(){
+  var box=$('rn-list'),sh=$('rn-shape').checked;box.textContent='';R.rows=[];
+  (function walk(n,dep){[].forEach.call(n.children,function(c){var ln=c.localName;if(SK.test(ln))return;
+    var g=/^(g|a|switch|svg)$/i.test(ln);
+    if(g||(sh&&LEAF.test(ln)))R.rows.push({el:c,dep:dep,old:cur(c)});
+    if(g)walk(c,dep+1)})})(R.root,0);
+  if(!R.rows.length){$('rn-info').textContent=sh?'Tidak ada elemen yang bisa diberi nama.':'Tidak ada grup di SVG ini. Centang "Tampilkan juga bentuk" untuk memberi nama bentuknya.';$('rn-tools').hidden=true;btn(false);return}
+  R.rows.slice(0,500).forEach(function(w,i){
+    var row=document.createElement('div'),tag=document.createElement('span'),inp=document.createElement('input');
+    row.className='vw-row';row.setAttribute('role','listitem');row.style.paddingLeft=Math.min(w.dep,6)*10+'px';
+    tag.className='vw-n';tag.style.cssText='flex:none;width:auto;max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;color:var(--soft)';tag.textContent=(i+1)+'. <'+w.el.localName+'>';
+    inp.value=w.old;inp.placeholder='(tanpa nama)';inp.setAttribute('aria-label','Nama '+w.el.localName+' '+(i+1));inp.style.cssText='flex:1;min-width:0;padding:7px 10px';
+    inp.oninput=function(){w.nu=inp.value};w.inp=inp;w.nu=w.old;
+    row.append(tag,inp);box.append(row)});
+  if(R.rows.length>500)box.append(Object.assign(document.createElement('p'),{textContent:'Menampilkan 500 dari '+R.rows.length+'. Ubah banyak sekaligus tetap berlaku ke semuanya.'}));
+  $('rn-tools').hidden=false;btn(false);$('rn-apply').disabled=false;
+  $('rn-info').textContent=R.rows.length+' item ditemukan. Ketik nama baru, lalu tekan Terapkan nama.'}
+function btn(on){['rn-dl','rn-copy','rn-tows','rn-xml'].forEach(function(i){$(i).disabled=!on})}
+function setAll(fn){R.rows.forEach(function(w,i){var v=fn(w.inp?w.inp.value:w.nu,i);w.nu=v;if(w.inp)w.inp.value=v})}
+$('rn-shape').addEventListener('change',function(){if(R.root)daftar()});
+$('rn-fr').onclick=function(){var f=$('rn-find').value;if(!f||!R.rows.length)return;var re=new RegExp(esc(f),'g'),r=$('rn-rep').value;setAll(function(v){return v.replace(re,function(){return r})})};
+$('rn-ps').onclick=function(){var p=$('rn-pre').value,s=$('rn-suf').value;setAll(function(v){return p+v+s})};
+$('rn-num').onclick=function(){var pat=$('rn-pat').value||'Layer {n}';setAll(function(v,i){return pat.indexOf('{n}')<0?pat+' '+(i+1):pat.replace(/\{n\}/g,i+1)})};
+
+/* ---- terapkan: ubah id dan perbarui semua referensi ---- */
+$('rn-apply').onclick=function(){
+  var info=$('rn-info'),root=R.root;if(!root)return;
+  var all=[].slice.call(root.querySelectorAll('*')),refd={},scan=function(s){var re=/url\(\s*['"]?#([^)'"\s]+)|^#(.+)$/g,m;while((m=re.exec(s)))refd[m[1]||m[2]]=1};
+  all.forEach(function(e){[].forEach.call(e.attributes,function(a){scan(a.value)});if(e.localName==='style'){var re=/#([\w.-]+)/g,m;while((m=re.exec(e.textContent)))refd[m[1]]=1}});
+  var keep=$('rn-sp').checked,used={},map={},plan=[];
+  all.forEach(function(e){var i=e.getAttribute('id');if(i)used[i]=(used[i]||0)+1});
+  R.rows.forEach(function(w){
+    var nu=(w.inp?w.inp.value:w.nu).trim();if(nu===w.old)return;
+    plan.push({w:w,nu:nu})});
+  if(!plan.length){info.textContent='Belum ada nama yang diubah.';return}
+  // bebaskan id lama yang akan diganti, lalu pilih nama unik
+  plan.forEach(function(p){var o=p.w.el.getAttribute('id');if(o)used[o]--});
+  var n=0;
+  plan.forEach(function(p){
+    var e=p.w.el,old=e.getAttribute('id'),label=p.nu,base=label.replace(/[<>&"']/g,'');
+    var safe=(keep&&!(old&&refd[old]))?base:base.replace(/\s+/g,'_');
+    if(!safe){if(old){e.removeAttribute('id')}if(e.hasAttribute('inkscape:label'))e.removeAttribute('inkscape:label');n++;return}
+    var id=safe,k=2;while(used[id])id=safe+'_'+k++;used[id]=1;
+    e.setAttribute('id',id);if(e.hasAttribute('inkscape:label'))e.setAttribute('inkscape:label',label);
+    if(old&&old!==id)map[old]=id;n++});
+  // perbarui referensi ke id lama
+  var keys=Object.keys(map);
+  if(keys.length){
+    var fix=function(s){return s.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g,function(m,q,i){return map[i]?'url('+q+'#'+map[i]+q+')':m})};
+    all.forEach(function(e){[].forEach.call(e.attributes,function(a){var v=a.value,nv=v;
+      if((a.name==='href'||a.name==='xlink:href')&&v.charAt(0)==='#'&&map[v.slice(1)])nv='#'+map[v.slice(1)];else nv=fix(v);
+      if(nv!==v)e.setAttribute(a.name,nv)});
+      if(e.localName==='style')e.textContent=e.textContent.replace(/#([\w.-]+)/g,function(m,i){return map[i]?'#'+map[i]:m}).replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g,function(m,q,i){return map[i]?'url('+q+'#'+map[i]+q+')':m})})}
+  R.out=XS.serializeToString(root);
+  R.rows.forEach(function(w){w.old=cur(w.el);w.nu=w.old;if(w.inp)w.inp.value=w.old});btn(true);
+  info.textContent=n+' nama diubah'+(keys.length?', '+keys.length+' referensi diperbarui otomatis':'')+'. Siap diunduh atau dilanjutkan.'};
+
+$('rn-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;R.nama=f.name.replace(/\.svg$/i,'')||'hasil';
+  f.text().then(function(t){try{mulai(t);R.src=t}catch(e){$('rn-info').textContent=e.message}})});
+$('rn-paste').onclick=function(){$('rn-code').hidden=!$('rn-code').hidden};
+$('rn-load').onclick=function(){try{mulai($('rn-code').value);$('rn-code').hidden=true}catch(e){$('rn-info').textContent=e.message}};
+$('rn-ws').onclick=function(){try{if(!window.__ws||!window.__ws.out)throw new Error('Workspace belum siap.');mulai(window.__ws.out())}catch(e){$('rn-info').textContent=e.message||'Workspace masih kosong.'}};
+$('rn-dl').onclick=function(){unduh(R.nama+'-rename.svg',R.out)};
+$('rn-copy').onclick=function(){try{navigator.clipboard.writeText(R.out).then(function(){$('rn-info').textContent='Kode SVG disalin.'},function(){$('rn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'})}catch(e){$('rn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'}};
+$('rn-tows').onclick=function(){$('t-vw').click();try{window.__ws.load(R.out);$('vw-info').textContent='SVG hasil rename dimuat.'}catch(e){$('rn-info').textContent=e.message}};
+$('rn-xml').onclick=function(){var m=R.out.match(/<svg[^>]*\sviewBox="[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+  $('code').value=R.out;$('file').value='';if(m){$('w').value=Math.round(m[1]);$('h').value=Math.round(m[2])}
+  $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})};
+})();
+</script>
+<script>
 (function(){
 var G=[].slice.call(document.querySelectorAll('nav[data-grp]')),C=[].slice.call(document.querySelectorAll('#cats button'));
 function show(k){G.forEach(function(n){n.hidden=n.dataset.grp!==k});C.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))})}
@@ -4090,7 +4214,7 @@ RM=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[].slice.call(docu
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace']],
-['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen','SVG Lossless Layer']],
+['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen','SVG Lossless Layer','Rename Grup']],
 ['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
