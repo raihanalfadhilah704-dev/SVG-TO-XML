@@ -550,6 +550,8 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <div><label for="dur">Durasi (detik)</label><input type="number" id="dur" value="5" min="1"></div>
   <div><label for="bg">Warna latar</label><input type="color" id="bg" value="#000000"></div>
 </div>
+<label for="gname">Nama group</label>
+<input id="gname" value="Group 1" maxlength="60">
 <label class="check"><input type="checkbox" id="holes" checked> Pertahankan lubang (huruf O, A, donat)</label>
 
 <button id="go">Konversi ke XML</button>
@@ -1443,7 +1445,7 @@ ${s.fill ? `    <fillColor value="${s.fill}" />\n` : ""}${s.stroke ? `    <path-
 
   const xml = `<?xml version='1.0' encoding='UTF-8' ?>
 <scene title="${esc(o.name)}" width="${W}" height="${H}" exportWidth="${W}" exportHeight="${H}" precompose="dynamicResolution" bgcolor="${bg}" totalTime="${total}" fps="60" modifiedTime="${Date.now()}" amver="1002592" ffver="106" am="com.alightcreative.motion/5.0.273" amplatform="android" retime="freeze" retimeAdaptFPS="false">
-  <embedScene id="${100000+shapes.length}" label="Group 1" startTime="0" endTime="${total}" fillType="intrinsic" mediaFillMode="fill">
+  <embedScene id="${100000+shapes.length}" label="${esc(o.group || "Group 1")}" startTime="0" endTime="${total}" fillType="intrinsic" mediaFillMode="fill">
     <transform>
       <location value="${(W/2).toFixed(6)},${(H/2).toFixed(6)},0.000000" />
     </transform>
@@ -1468,7 +1470,7 @@ $("go").onclick = () => {
     const r = convert($("code").value.trim(), {
       W: +$("w").value || 1080, H: +$("h").value || 1080,
       total: Math.round((+$("dur").value || 5) * 1000),
-      bg: $("bg").value, holes: $("holes").checked, name: fileName
+      bg: $("bg").value, holes: $("holes").checked, name: fileName, group: $("gname").value.trim() || "Group 1"
     });
     xmlOut = window.__xmlOut = r.xml;
     $("preview").innerHTML = r.preview;
