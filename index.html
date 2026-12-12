@@ -498,6 +498,21 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .chint{text-align:center;margin:8px 0 0;font-size:.74rem;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.hd h2 em{animation:none}}
 </style>
+<style id="pro-css">
+.pro{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;margin-top:16px;padding:18px;border-radius:24px;border:1px solid rgba(167,139,250,.4);background:radial-gradient(120% 140% at 0% 0%,rgba(34,211,238,.18),transparent 60%),radial-gradient(100% 120% at 100% 100%,rgba(139,92,246,.22),transparent 60%),var(--panel);box-shadow:0 24px 60px -36px rgba(139,92,246,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.pro .av{flex:none;position:relative;width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#22d3ee,#a78bfa,#22d3ee);animation:putar 8s linear infinite}
+.pro .av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--panel2);animation:putar 8s linear infinite reverse}
+.pro .av svg{width:44px;height:44px;filter:drop-shadow(0 0 10px var(--glow))}
+.pro .bd{min-width:0;flex:1}
+.pro .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.14em;color:#c4b5fd;padding:3px 10px;border-radius:99px;border:1px solid rgba(167,139,250,.4);background:rgba(139,92,246,.12)}
+.pro h3{margin:8px 0 2px;font-size:1.25rem;font-weight:900;letter-spacing:-.01em}
+.pro .rl{margin:0 0 10px;font-size:.8rem}
+.pro .em{display:flex;align-items:center;gap:8px;min-width:0}
+.pro .em a{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem;font-weight:700;color:#a5f3fc;text-decoration:none;padding:8px 12px;border-radius:12px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.07)}
+#hz-home .pro .em button{flex:none;width:auto;margin:0;padding:8px 14px;font-size:.78rem;border-radius:12px;color:var(--ink);background:transparent;border:1px solid rgba(167,139,250,.55);box-shadow:none;animation:none}
+@media (max-width:420px){.pro{flex-direction:column;text-align:center}.pro .em{flex-direction:column;align-items:stretch}.pro .em a{text-align:center}}
+@media (prefers-reduced-motion:reduce){.pro .av,.pro .av>span{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -535,6 +550,11 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <div class="cdots" id="hh-dots" role="tablist" aria-label="Pilih slide"><button type="button" role="tab" aria-label="Slide 1" aria-current="true"></button><button type="button" role="tab" aria-label="Slide 2: Download APK" aria-current="false"></button></div>
 <p class="chint" id="hh-hint">Geser ke kanan untuk download aplikasi →</p>
 <div class="mq" aria-hidden="true"><div id="hh-mq"></div></div>
+<section class="pro" aria-label="Profil pembuat">
+<div class="av" aria-hidden="true"><span><svg viewBox="0 0 64 64"><defs><linearGradient id="hg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="url(#hg3)"/><path d="M17 17l15 30 15-30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="bd"><span class="tag">PEMBUAT</span><h3>RaihanAF</h3><p class="rl">Pembuat dan pengembang Vektora</p>
+<div class="em"><a href="mailto:raihanalfadhilah704@gmail.com" id="pro-mail">raihanalfadhilah704@gmail.com</a><button type="button" id="pro-copy">Salin</button></div></div>
+</section>
 <div class="hs rv"><h2>Apa saja isinya?</h2><p>Pilih kategori untuk langsung membuka tools-nya.</p></div>
 <div class="hg c2" id="hh-k"></div>
 <div class="hs rv"><h2>Hubungi pembuat</h2><p>Ada saran atau kendala? Chat atau ikuti RaihanAF.</p></div>
@@ -4851,6 +4871,15 @@ car.addEventListener('focusin',stop);car.addEventListener('focusout',play);
 document.addEventListener('visibilitychange',play);
 new MutationObserver(play).observe(home,{attributes:true,attributeFilter:['hidden']});
 car.tabIndex=0;mark();play();
+})();
+</script>
+<script>
+(function(){
+var b=document.getElementById('pro-copy'),m=document.getElementById('pro-mail');if(!b||!m)return;
+var v=m.textContent.trim(),t;
+function ok(x){b.textContent=x;clearTimeout(t);t=setTimeout(function(){b.textContent='Salin'},1800)}
+function fb(){var a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok(document.execCommand('copy')?'Tersalin ✓':'Gagal')}catch(e){ok('Gagal')}a.remove()}
+b.onclick=function(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(function(){ok('Tersalin ✓')},fb);else fb()};
 })();
 </script>
 </body>
