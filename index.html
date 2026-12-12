@@ -616,6 +616,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-dl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Unduh Video</span></button>
 <button role="tab" id="t-sl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></svg><span>Bypass Link</span></button>
 <button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button>
+<button role="tab" id="t-yt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a4 4 0 014-4h10a4 4 0 014 4 4 4 0 01-4 4H7a4 4 0 01-4-4z"/><path d="M10 9.500v5l4.500-2.500z"/></svg><span>YouTube</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="ai" aria-label="AI dan hiburan">
 <button role="tab" id="t-qt" aria-selected="false"><span>❝ Quotes</span></button>
@@ -1316,6 +1317,21 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button id="pw-copy" class="alt">Salin</button>
 </div>
 </section>
+<section id="p-yt" hidden>
+ <div class="iq-hero"><div><small>▰ DOWNLOADER</small><h2>YouTube Downloader</h2><p>Tempel link YouTube, pilih kualitas video atau audio saja. Unduh hanya konten milikmu atau yang diizinkan pemiliknya.</p></div><span class="iq-ic" aria-hidden="true">▶️</span></div>
+ <label for="yt-u">Link YouTube</label>
+ <input type="url" id="yt-u" placeholder="https://youtu.be/..." inputmode="url" autocomplete="off">
+ <div class="row"><button id="yt-go">🔍 Cek video</button><button id="yt-pa" class="alt">Tempel link</button></div>
+ <p id="yt-s" role="status"></p>
+ <div id="yt-card" hidden style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)">
+  <img id="yt-th" alt="" referrerpolicy="no-referrer" style="display:block;width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover;background:var(--panel2)">
+  <div id="yt-ti" style="font-weight:700;margin:10px 0 2px;overflow-wrap:anywhere"></div>
+  <div id="yt-me" style="font-size:.8rem;color:var(--soft)"></div>
+  <div id="yt-out" class="three" style="grid-template-columns:1fr;margin-top:12px"></div>
+ </div>
+ <p style="font-size:.8rem">Kalau gagal, buka <a href="https://cobalt.tools/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">cobalt.tools</a> atau coba tab Unduh Video.</p>
+</section>
+
 <section id="p-brat" hidden>
  <div class="iq-hero"><div><small>▰ CREATIVE MAKER</small><h2>BRAT Generator</h2><p>Buat gambar teks gaya BRAT (PNG) atau GIF animasi kata demi kata. Diproses di perangkatmu, tanpa API.</p></div><span class="iq-ic" aria-hidden="true">✨</span></div>
  <label for="br-t">Teks</label>
@@ -4594,7 +4610,7 @@ function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.text
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Image to Vector v2','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace v2','Auto Trace v3']],
 ['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Ubah Nama Group','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
-['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK']],
+['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK','YouTube']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game','BRAT','Quote TikTok']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
 ws.forEach(function(w,i){var s=e('span','w',w);s.style.setProperty('--i',i);if(i>=ws.length-2)s.classList.add('g');T.append(s,' ')});
@@ -5175,6 +5191,51 @@ TAB.addEventListener('click',function(){
   SEC.hidden=false;TAB.setAttribute('aria-selected','true')});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
   if(!t||t.id==='t-qtt')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SEC=$('p-yt'),TAB=$('t-yt'),busy=false;
+function say(t){$('yt-s').textContent=t}
+function slug(t){return (t||'video').replace(/[\\/:*?"<>|\n\r]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'video'}
+function dur(n){n=+n||0;var h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+$('yt-pa').onclick=async function(){
+  try{var t=await navigator.clipboard.readText();if(t){$('yt-u').value=t.trim();say('Link ditempel.')}}
+  catch(e){say('Tidak bisa membaca clipboard. Tempel manual di kolom.')}
+};
+$('yt-go').onclick=async function(){
+  if(busy)return;
+  var u=$('yt-u').value.trim();
+  if(!/^https?:\/\/(www\.|m\.|music\.)?(youtube\.com|youtu\.be)\//i.test(u)){say('Tempel link YouTube lengkap, misalnya https://youtu.be/...');return}
+  busy=true;$('yt-go').disabled=true;$('yt-card').hidden=true;say('Mengambil data video...');
+  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},40000);
+  try{
+    var r=await fetch('/api/yt?url='+encodeURIComponent(u),{cache:'no-store',signal:ctl.signal});
+    var j=await r.json().catch(function(){return null});
+    if(!j)throw new Error('Server unduhan (/api/yt) belum terpasang atau tidak merespons. Pasang file api/yt.js di Vercel lalu deploy ulang.');
+    if(!r.ok||j.error)throw new Error(j&&j.error||'Gagal mengambil video.');
+    $('yt-th').src=j.thumb||'';$('yt-ti').textContent=j.title||'Video YouTube';
+    $('yt-me').textContent=[j.author,j.seconds?dur(j.seconds):''].filter(Boolean).join(' • ');
+    var out=$('yt-out');out.textContent='';
+    (j.items||[]).forEach(function(it){
+      var a=document.createElement('a');a.className='lk';
+      a.href='/api/yt?dl=1&url='+encodeURIComponent(u)+'&itag='+encodeURIComponent(it.itag)+'&n='+encodeURIComponent(slug(j.title));
+      a.download=slug(j.title)+'.'+it.ext;a.textContent=(it.audio?'🎧 ':'🎬 ')+it.label+' (.'+it.ext+')';
+      a.style.cssText='display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:700';
+      out.appendChild(a);
+    });
+    if(!out.children.length)throw new Error('Tidak ada format yang bisa diunduh dari video ini.');
+    $('yt-card').hidden=false;say('Pilih format di bawah. Unduhan dimulai setelah server selesai menyiapkan file.');
+  }catch(e){say(e.name==='AbortError'?'Server terlalu lama merespons. Coba lagi.':(e.message||String(e)))}
+  clearTimeout(tm);busy=false;$('yt-go').disabled=false;
+};
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true')});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-yt')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
 })();
 </script>
 </body>
