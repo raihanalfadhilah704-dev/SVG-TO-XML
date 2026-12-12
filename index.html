@@ -366,6 +366,9 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .vw-row .vw-n{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vw-row .vw-n[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border-color:var(--accent)}
 .vw-row .vw-e[aria-pressed=false]{opacity:.45}
+.vw-row input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:var(--accent)}
+#ll-list{margin-top:8px}
+#ll-bar[hidden]{display:none}
 .vw-chip{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.35)}
 .vw-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .vw-pad button{margin:0}
@@ -432,6 +435,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-an" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>SVG Animator</span></button>
 <button role="tab" id="t-xml" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/><path d="M5 20h6M15 4h4M17 4v4" /></svg><span>XML Cleaner</span></button>
 <button role="tab" id="t-kf" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 9-6 9-6-9z"/><path d="M3 12h3M18 12h3"/></svg><span>Keyframe Gen</span></button>
+<button role="tab" id="t-ll" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.500l9 5 9-5"/></svg><span>SVG Lossless Layer</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="util" aria-label="Utilitas">
 <button role="tab" id="t-qr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>QR Code</span></button>
@@ -966,6 +970,21 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <button id="vw-copy" class="alt">Salin kode SVG</button>
   <button id="vw-xml" class="alt">Lanjut ke SVG ke XML</button>
   <p id="vw-info" role="status"></p>
+</section>
+<section id="p-ll" hidden>
+  <p>SVG Lossless Layer: pecah satu SVG jadi layer terpisah tanpa mengubah angka path, warna, atau transform. Grup beropacity, filter, dan mask tetap utuh. Hasil digabung ulang lalu dibandingkan piksel demi piksel dengan aslinya.</p>
+  <label for="ll-file">Buka file SVG</label>
+  <input type="file" id="ll-file" accept=".svg,image/svg+xml">
+  <button id="ll-paste" class="alt">Tempel kode SVG</button>
+  <textarea id="ll-code" hidden placeholder="Tempel kode SVG di sini"></textarea>
+  <label for="ll-mode">Cara memecah</label>
+  <select id="ll-mode"><option value="shape" selected>Tiap bentuk jadi layer</option><option value="top">Tiap grup teratas jadi layer</option></select>
+  <button id="ll-go">Pecah jadi layer</button>
+  <p id="ll-info" role="status"></p>
+  <div class="three" id="ll-bar" hidden><button id="ll-all">Pilih semua</button><button id="ll-none">Kosongkan</button><button id="ll-dl">Unduh berlayer</button></div>
+  <div id="ll-list" role="list"></div>
+  <button id="ll-ws" class="alt" disabled>Edit di Vector Workspace</button>
+  <button id="ll-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -3925,6 +3944,131 @@ window.__ws={load:function(t){return ws.load(t)}};
 })();
 </script>
 <script>
+/* ===== SVG Lossless Layer ===== */
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg',XS=new XMLSerializer();
+function unduh(nama,teks){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([teks],{type:'image/svg+xml'}));a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function pindah(){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  $('p-ll').hidden=false;$('t-ll').setAttribute('aria-selected','true')}
+$('t-ll').addEventListener('click',pindah);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-ll')return;$('p-ll').hidden=true;$('t-ll').setAttribute('aria-selected','false')},true);
+
+var SK=/^(defs|style|title|desc|metadata|lineargradient|radialgradient|clippath|mask|filter|symbol|pattern|marker|script|namedview)$/i,
+    LEAF=/^(path|rect|circle|ellipse|line|polyline|polygon|text|image|use)$/i,
+    ST={doc:null,root:null,layers:[],ids:{},nama:'hasil',all:''};
+
+function bersih(r){
+  [].slice.call(r.querySelectorAll('script,foreignObject,iframe,object,embed')).forEach(function(n){n.remove()});
+  [].slice.call(r.querySelectorAll('*')).forEach(function(n){
+    if(n.localName==='style')n.textContent=n.textContent.replace(/@import[^;]*;?/gi,'');
+    [].slice.call(n.attributes).forEach(function(a){var nm=a.name.toLowerCase(),v=a.value;
+      if(nm.slice(0,2)==='on'||/^\s*javascript:/i.test(v))n.removeAttribute(a.name);
+      else if((nm==='href'||nm==='xlink:href')&&!/^\s*(#|data:image\/)/i.test(v))n.removeAttribute(a.name)})})}
+function atomic(g){
+  if(g.hasAttribute('filter')||g.hasAttribute('mask')||g.hasAttribute('mix-blend-mode'))return true;
+  var o=g.getAttribute('opacity');if(o!==null&&parseFloat(o)!==1)return true;
+  return /opacity|filter|mask|mix-blend|isolation/i.test(g.getAttribute('style')||'')}
+function nameOf(e){return e.getAttribute('id')||e.getAttribute('data-name')||e.getAttribute('inkscape:label')||e.localName}
+function colorOf(e){var n=e;while(n&&n.nodeType===1){var f=n.getAttribute('fill');if(f&&f!=='none'&&!/^url/.test(f))return f;var s=/fill:\s*([^;]+)/.exec(n.getAttribute('style')||'');if(s)return s[1].trim();n=n.parentNode}return null}
+
+function collect(root,mode){
+  var out=[];
+  if(mode==='top'){[].forEach.call(root.children,function(c){if(!SK.test(c.localName))out.push({el:c,chain:[]})});return out}
+  (function walk(n,chain){[].forEach.call(n.children,function(c){var ln=c.localName;
+    if(SK.test(ln))return;
+    if(LEAF.test(ln)){out.push({el:c,chain:chain.slice()});return}
+    if(/^(g|a|switch|svg)$/i.test(ln)){if(atomic(c))out.push({el:c,chain:chain.slice()});else walk(c,chain.concat([c]))}})})(root,[]);
+  return out}
+
+function shell(){var s=ST.doc.createElementNS(NS,'svg');
+  [].forEach.call(ST.root.attributes,function(a){if(/^xmlns(:|$)/.test(a.name))return;if(a.namespaceURI)s.setAttributeNS(a.namespaceURI,a.name,a.value);else s.setAttribute(a.name,a.value)});
+  s.setAttribute('xmlns',NS);return s}
+function inner(l){ // rantai grup (klon dangkal) + bentuk (klon penuh): atribut & transform asli utuh
+  var top=null,cur=null;
+  l.chain.forEach(function(g){var c=g.cloneNode(false);if(cur)cur.appendChild(c);else top=c;cur=c});
+  var leaf=l.el.cloneNode(true);if(cur){cur.appendChild(leaf);return top}return leaf}
+function deps(nodes){ // elemen defs/gradien/clip yang dirujuk (transitif), kecuali yang sudah ada di dalam nodes
+  var seen={},list=[],queue=nodes.map(function(n){return XS.serializeToString(n)});
+  while(queue.length){var s=queue.pop(),re=/url\(\s*['"]?#([^)'"\s]+)|href="#([^"]+)"/g,m;
+    while((m=re.exec(s))){var id=m[1]||m[2],e=ST.ids[id];if(!e||seen[id])continue;seen[id]=1;
+      if(nodes.some(function(n){return n===e||n.contains(e)}))continue;
+      list.push(e);queue.push(XS.serializeToString(e))}}
+  return list}
+function build(layers,wrapId){
+  var s=shell(),nodes=layers.map(function(l){return l.el}),d=ST.doc.createElementNS(NS,'defs'),i;
+  [].forEach.call(ST.root.querySelectorAll('style'),function(st){s.appendChild(st.cloneNode(true))});
+  var need=deps(nodes.concat(layers.reduce(function(a,l){return a.concat(l.chain)},[])));
+  need.forEach(function(e){d.appendChild(e.cloneNode(true))});
+  if(d.childNodes.length)s.appendChild(d);
+  layers.forEach(function(l){var x=inner(l);
+    if(wrapId){var g=ST.doc.createElementNS(NS,'g');g.setAttribute('id','ll-'+(l.i+1)+'-'+nameOf(l.el).replace(/[^\w.-]/g,'_'));g.appendChild(x);s.appendChild(g)}else s.appendChild(x)});
+  return XS.serializeToString(s)}
+
+/* ---- verifikasi piksel ---- */
+function sized(str,k){var d=new DOMParser().parseFromString(str,'image/svg+xml').documentElement,vb=(d.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number),w,h;
+  if(vb.length===4&&vb[2]>0&&vb[3]>0){w=vb[2];h=vb[3]}else{w=parseFloat(d.getAttribute('width'))||300;h=parseFloat(d.getAttribute('height'))||150}
+  var m=k/Math.max(w,h);d.setAttribute('width',Math.round(w*m));d.setAttribute('height',Math.round(h*m));
+  return{s:XS.serializeToString(d),w:Math.round(w*m),h:Math.round(h*m)}}
+async function raster(str){var o=sized(str,480),u=URL.createObjectURL(new Blob([o.s],{type:'image/svg+xml'})),im=new Image();
+  await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=u});
+  var c=document.createElement('canvas');c.width=o.w;c.height=o.h;var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,o.w,o.h);URL.revokeObjectURL(u);
+  return g.getImageData(0,0,o.w,o.h).data}
+async function banding(a,b){var A=await raster(a),B=await raster(b);if(A.length!==B.length)return null;
+  var diff=0,mx=0,N=A.length/4;for(var i=0;i<A.length;i+=4){var m=Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]),Math.abs(A[i+3]-B[i+3]));if(m){diff++;if(m>mx)mx=m}}
+  return{diff:diff,mx:mx,N:N}}
+
+/* ---- UI ---- */
+var src='';
+function btn(on){['ll-ws','ll-xml'].forEach(function(i){$(i).disabled=!on})}
+$('ll-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;ST.nama=f.name.replace(/\.svg$/i,'')||'hasil';
+  f.text().then(function(t){src=t;$('ll-info').textContent=f.name+' dimuat. Tekan Pecah jadi layer.'})});
+$('ll-paste').onclick=function(){$('ll-code').hidden=!$('ll-code').hidden};
+$('ll-code').addEventListener('input',function(){src=this.value});
+function pilih(){return ST.layers.filter(function(l){return l.on})}
+function daftar(){
+  var box=$('ll-list');box.textContent='';
+  ST.layers.slice(0,400).forEach(function(l){
+    var row=document.createElement('div'),cb=document.createElement('input'),chip=document.createElement('span'),nm=document.createElement('span'),b=document.createElement('button'),c=colorOf(l.el);
+    row.className='vw-row';row.setAttribute('role','listitem');
+    cb.type='checkbox';cb.checked=l.on;cb.setAttribute('aria-label','Sertakan layer '+(l.i+1));cb.onchange=function(){l.on=cb.checked;bar()};
+    chip.className='vw-chip';chip.style.background=c||'transparent';
+    nm.className='vw-n';nm.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem';nm.textContent=(l.i+1)+'. '+nameOf(l.el)+' <'+l.el.localName+'>'+(l.chain.length?' dalam '+l.chain.length+' grup':'');
+    b.type='button';b.textContent='SVG';b.setAttribute('aria-label','Unduh layer '+(l.i+1));b.onclick=function(){unduh(ST.nama+'-layer-'+(l.i+1)+'.svg',build([l],false))};
+    row.append(cb,chip,nm,b);box.append(row)});
+  if(ST.layers.length>400)box.append(Object.assign(document.createElement('p'),{textContent:'Menampilkan 400 layer pertama dari '+ST.layers.length+'. Semua tetap ikut saat diunduh.'}))}
+function bar(){var n=pilih().length;$('ll-bar').hidden=!ST.layers.length;btn(n>0);$('ll-dl').textContent='Unduh berlayer ('+n+')'}
+$('ll-all').onclick=function(){ST.layers.forEach(function(l){l.on=true});daftar();bar()};
+$('ll-none').onclick=function(){ST.layers.forEach(function(l){l.on=false});daftar();bar()};
+$('ll-go').onclick=async function(){
+  var info=$('ll-info');btn(false);ST.layers=[];$('ll-list').textContent='';$('ll-bar').hidden=true;
+  if(!src.trim()){info.textContent='Buka file SVG atau tempel kodenya dulu.';return}
+  this.disabled=true;
+  try{
+    var d=new DOMParser().parseFromString(src,'image/svg+xml'),r=d.documentElement;
+    if(!r||r.localName!=='svg'||d.querySelector('parsererror'))throw new Error('Kode SVG tidak valid.');
+    bersih(r);ST.doc=d;ST.root=r;ST.ids={};[].forEach.call(r.querySelectorAll('[id]'),function(e){ST.ids[e.getAttribute('id')]=e});
+    var L=collect(r,$('ll-mode').value);
+    if(!L.length)throw new Error('Tidak ada bentuk yang bisa dijadikan layer.');
+    L.forEach(function(l,i){l.i=i;l.on=true});ST.layers=L;
+    info.textContent=L.length+' layer ditemukan. Memverifikasi hasil...';await new Promise(function(r){setTimeout(r,30)});
+    ST.all=build(L,true);var msg='';
+    try{var v=await banding(XS.serializeToString(r),ST.all);
+      msg=!v?'Verifikasi dilewati (ukuran render beda).':v.diff===0?'Verifikasi: identik 100% dengan aslinya (0 piksel berbeda dari '+v.N+').':'Verifikasi: '+v.diff+' dari '+v.N+' piksel berbeda (selisih maks '+v.mx+'/255). Biasanya karena CSS di style yang bergantung pada struktur grup.'}
+    catch(e){msg='Verifikasi piksel dilewati: browser tidak bisa merender SVG ini.'}
+    info.textContent=L.length+' layer. Angka path, warna, dan transform tidak diubah.\n'+msg;
+    daftar();bar();
+  }catch(e){info.textContent=e.message||'Gagal memproses SVG.'}
+  this.disabled=false};
+$('ll-dl').onclick=function(){var s=pilih();if(s.length)unduh(ST.nama+'-berlayer.svg',build(s,true))};
+$('ll-ws').onclick=function(){var s=pilih();if(!s.length)return;$('t-vw').click();try{window.__ws.load(build(s,false));$('vw-info').textContent='Layer lossless dimuat: '+s.length+' layer.'}catch(e){$('ll-info').textContent=e.message}};
+$('ll-xml').onclick=function(){var s=pilih();if(!s.length)return;var out=build(s,true),m=out.match(/<svg[^>]*\sviewBox="[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+  $('code').value=out;$('file').value='';if(m){$('w').value=Math.round(m[1]);$('h').value=Math.round(m[2])}
+  $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})};
+})();
+</script>
+<script>
 (function(){
 var G=[].slice.call(document.querySelectorAll('nav[data-grp]')),C=[].slice.call(document.querySelectorAll('#cats button'));
 function show(k){G.forEach(function(n){n.hidden=n.dataset.grp!==k});C.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))})}
@@ -3946,7 +4090,7 @@ RM=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[].slice.call(docu
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace']],
-['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
+['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen','SVG Lossless Layer']],
 ['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
