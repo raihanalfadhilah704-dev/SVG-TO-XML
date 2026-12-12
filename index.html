@@ -471,17 +471,28 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 @media(prefers-reduced-motion:reduce){.pf-ring{animation:none}}
 </style>
 
-<style id="gapk-css">
-#p-gapk .ga-card{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
-#p-gapk .ga-row{display:flex;align-items:center;gap:12px}
-#p-gapk .ga-ico{flex:none;width:52px;height:52px;display:grid;place-items:center;font-size:1.6rem;border-radius:16px;background:linear-gradient(135deg,var(--accent),#b30f27);box-shadow:0 0 18px var(--glow)}
-#p-gapk .ga-row h3{margin:0;font-size:1.05rem}
-#p-gapk .ga-row small{color:var(--soft)}
-#p-gapk a.ga-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;padding:14px;border-radius:14px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.02em;background:linear-gradient(135deg,var(--accent),#c2102a);box-shadow:0 10px 26px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,filter .2s}
-#p-gapk a.ga-btn:hover{filter:brightness(1.12)}
-#p-gapk a.ga-btn:active{transform:scale(.97)}
-#p-gapk ol{margin:6px 0 0;padding-left:20px;color:var(--soft);font-size:.86rem}
-#p-gapk li{margin:4px 0}
+<style id="car-css">
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px}
+.car::-webkit-scrollbar{display:none}
+.car>.hh,.car>.hd{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;min-width:0}
+.hd{position:relative;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 26px;border-radius:28px;border:1px solid rgba(167,139,250,.45);background:radial-gradient(110% 80% at 50% 0%,rgba(139,92,246,.32),transparent 62%),radial-gradient(90% 90% at 0% 100%,rgba(34,211,238,.22),transparent 60%),var(--panel);backdrop-filter:blur(12px);box-shadow:0 30px 80px -40px rgba(139,92,246,.7),inset 0 1px 0 rgba(255,255,255,.1)}
+.hd::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/22px 22px;-webkit-mask:radial-gradient(70% 60% at 50% 30%,#000,transparent);mask:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+.hd>*{position:relative}
+.hd .kick{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.16em;color:#c4b5fd;padding:4px 12px;border-radius:99px;border:1px solid rgba(167,139,250,.4);background:rgba(139,92,246,.12)}
+.hd h2{margin:14px 0 8px;font-size:clamp(1.5rem,7vw,2.1rem);line-height:1.15;font-weight:900;letter-spacing:-.02em}
+.hd h2 em{font-style:normal;background:linear-gradient(90deg,#22d3ee,#a78bfa,#22d3ee);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.hd>p{max-width:42ch;margin:0 auto;font-size:.9rem}
+.hd .orb{margin:4px auto 18px}
+.hd .orb svg{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+.hd .dchips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+.hd .dchips span{font-size:.72rem;padding:5px 11px;border-radius:99px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);color:#a5f3fc}
+#hz-home .hd a.cta{text-decoration:none;color:#fff}
+.hd .note{margin:14px 0 0;font-size:.74rem;color:var(--soft)}
+.cdots{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+#hz-home .cdots button{width:9px;height:9px;min-width:0;margin:0;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.22);box-shadow:none;transition:width .3s,background .3s;animation:none}
+#hz-home .cdots button[aria-current=true]{width:26px;background:linear-gradient(90deg,#22d3ee,#a78bfa);box-shadow:0 0 12px rgba(167,139,250,.7)}
+.chint{text-align:center;margin:8px 0 0;font-size:.74rem;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.hd h2 em{animation:none}}
 </style>
 </head>
 <body>
@@ -500,12 +511,25 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <h3>Menu</h3><button data-m="home">🏠 Beranda</button><button data-m="anim">Animasi latar: nyala/mati</button><button data-m="full">Layar penuh</button><button data-m="share">Bagikan web</button><button data-m="top">Ke atas</button>
 <h3>Akun</h3><input id="hz-new" type="password" placeholder="Password baru (min. 6)" aria-label="Password baru"><button data-m="pass">Ganti password</button><button data-m="out">Logout</button><button data-m="hapus">Hapus akun</button><p id="hz-st" role="status"></p></aside>
 <div id="hz-home" hidden>
-<header class="hh"><div class="orb"><i></i><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="url(#hg1)"/><path d="M17 17l15 30 15-30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="car" id="hh-car" aria-roledescription="carousel" aria-label="Slide beranda">
+<header class="hh" aria-label="Slide 1 dari 2"><div class="orb"><i></i><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="url(#hg1)"/><path d="M17 17l15 30 15-30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <span class="by">by RaihanAF</span><span class="hello" id="hh-hi" hidden></span>
 <h1 class="ht" id="hh-t"></h1>
 <p>Kumpulan alat bantu buat kamu yang edit di Alight Motion: dari gambar, SVG, sampai XML siap impor.</p>
 <div class="st" id="hh-st"></div>
 <button type="button" class="cta" id="hh-go"><span>Masuk ke Tools</span><b>→</b></button></header>
+<section class="hd" aria-label="Slide 2 dari 2">
+<div class="orb"><i></i><i></i><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="17" y="5" width="30" height="54" rx="7" fill="url(#hg2)"/><rect x="21" y="11" width="22" height="38" rx="3" fill="#0a0e1c" fill-opacity=".55"/><circle cx="32" cy="54" r="1.8" fill="#fff" fill-opacity=".8"/><path d="M32 18v17m0 0l-7-7m7 7l7-7M25 42h14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<span class="kick">DOWNLOAD APP</span>
+<h2>Pakai <em>Vektora</em> langsung di HP kamu</h2>
+<p>Unduh aplikasi Android-nya, pasang sekali, lalu buka kapan saja tanpa perlu buka browser.</p>
+<div class="dchips"><span>Android</span><span>Format .APK</span><span>by RaihanAF</span></div>
+<a class="cta" id="hh-apk" href="https://sfl.gl/DgTI8" target="_blank" rel="noopener noreferrer"><span>Download APK</span><b>↓</b></a>
+<p class="note">Setelah terunduh, buka file-nya lalu izinkan “Instal dari sumber tidak dikenal”.</p>
+</section>
+</div>
+<div class="cdots" id="hh-dots" role="tablist" aria-label="Pilih slide"><button type="button" role="tab" aria-label="Slide 1" aria-current="true"></button><button type="button" role="tab" aria-label="Slide 2: Download APK" aria-current="false"></button></div>
+<p class="chint" id="hh-hint">Geser ke kanan untuk download aplikasi →</p>
 <div class="mq" aria-hidden="true"><div id="hh-mq"></div></div>
 <div class="hs rv"><h2>Apa saja isinya?</h2><p>Pilih kategori untuk langsung membuka tools-nya.</p></div>
 <div class="hg c2" id="hh-k"></div>
@@ -546,7 +570,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-qr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>QR Code</span></button>
 <button role="tab" id="t-dl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Unduh Video</span></button>
 <button role="tab" id="t-sl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></svg><span>Bypass Link</span></button>
-<button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button><button role="tab" id="t-gapk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Download APK</span></button>
+<button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="ai" aria-label="AI dan hiburan">
 <button role="tab" id="t-qt" aria-selected="false"><span>❝ Quotes</span></button>
@@ -1244,20 +1268,6 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <p id="pw-st" role="status" style="margin:0;font-size:.8rem;text-align:center"></p>
 <button id="pw-copy" class="alt">Salin</button>
 </div>
-</section>
-<section id="p-gapk" hidden>
-<div class="iq-hero"><div><small>▰ DOWNLOAD</small><h2>Download APK</h2><p>Unduh aplikasi Android Vektora langsung ke HP kamu.</p></div><span class="iq-ic" aria-hidden="true">📲</span></div>
-<div class="ga-card">
-<div class="ga-row"><div class="ga-ico" aria-hidden="true">🤖</div><div><h3>Vektora untuk Android</h3><small>Format .apk · by RaihanAF</small></div></div>
-<a class="ga-btn" id="ga-go" href="https://sfl.gl/DgTI8" target="_blank" rel="noopener noreferrer">⬇ Download APK</a>
-</div>
-<label>Cara pasang</label>
-<ol>
-<li>Tekan tombol Download APK, lalu selesaikan halaman link sampai file terunduh.</li>
-<li>Buka file APK dari notifikasi atau folder Download.</li>
-<li>Jika diminta, izinkan "Instal dari sumber tidak dikenal" untuk browser kamu.</li>
-<li>Tekan Instal, lalu buka aplikasinya.</li>
-</ol>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -4500,7 +4510,7 @@ function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.text
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Image to Vector v2','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace v2','Auto Trace v3']],
 ['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Ubah Nama Group','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
-['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK','Download APK']],
+['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
 ws.forEach(function(w,i){var s=e('span','w',w);s.style.setProperty('--i',i);if(i>=ws.length-2)s.classList.add('g');T.append(s,' ')});
@@ -4811,14 +4821,19 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 </script>
 <script>
 (function(){
-var TAB=document.getElementById('t-gapk'),SEC=document.getElementById('p-gapk');
-if(!TAB||!SEC)return;
-TAB.addEventListener('click',function(){
-  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
-  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
-  SEC.hidden=false;TAB.setAttribute('aria-selected','true')});
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
-  if(!t||t.id==='t-gapk')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
+var car=document.getElementById('hh-car'),dots=[].slice.call(document.querySelectorAll('#hh-dots button')),hint=document.getElementById('hh-hint');
+if(!car||!dots.length)return;
+var n=dots.length;
+function cur(){return Math.max(0,Math.min(n-1,Math.round(car.scrollLeft/Math.max(1,car.clientWidth+14))))}
+function mark(){var i=cur();dots.forEach(function(d,k){d.setAttribute('aria-current',String(k===i))});
+  if(hint)hint.textContent=i===0?'Geser ke kanan untuk download aplikasi →':'← Geser kembali ke beranda'}
+function go(i){car.scrollTo({left:i*(car.clientWidth+14),behavior:'smooth'})}
+dots.forEach(function(d,k){d.onclick=function(){go(k)}});
+if(hint)hint.onclick=function(){go(cur()===0?1:0)};
+var t;car.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(mark,40)},{passive:true});
+addEventListener('resize',mark);
+car.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(Math.min(n-1,cur()+1));if(e.key==='ArrowLeft')go(Math.max(0,cur()-1))});
+car.tabIndex=0;mark();
 })();
 </script>
 </body>
