@@ -459,6 +459,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .pf-dev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 14px 0}.pf-dev span{display:block;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0}.pf-dev span[hidden]{display:none}.pf-dev small{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.pf-dev b{display:block;font-size:.86rem;overflow-wrap:anywhere}
 .pf-dev .on{color:#4ade80}.pf-dev .off{color:#fb7185}.pf-dev .on::before,.pf-dev .off::before{content:"● "}.pf-dev i{display:block;height:5px;margin-top:5px;border-radius:9px;background:var(--line);overflow:hidden}.pf-dev u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r1),#4ade80);transition:width .6s}
 .pf-dev .rl b{color:var(--r1)}
+.pf-card.owner .pf-nm::after{content:" 👑"}.pf-dev .rl.owner b{color:#fbbf24;text-shadow:0 0 12px rgba(251,191,36,.6)}.pf-card.owner{border-color:rgba(251,191,36,.55);box-shadow:0 0 30px -12px #fbbf24}
 #hz-side #hz-hi{display:none}
 @media(prefers-reduced-motion:reduce){.pf-ring{animation:none}}
 </style>
@@ -4515,20 +4516,20 @@ function paint(el,p){el.textContent='';el.style.background='';if(p.photo)el.styl
 function ring(av){return'<span class="pf-ring"><span class="pf-av" '+av+'></span></span>'}
 function card(cls){var c=document.createElement('section');c.className='pf-card '+cls;c.setAttribute('aria-label','Profil');
  c.innerHTML='<div class="pf-ban"></div><div class="pf-row"><button type="button" class="pf-avbtn" data-pf-edit aria-label="Ganti foto profil">'+ring('data-pf-av')+'<span class="pf-cam">'+CAM+'</span></button><div class="pf-t"><b class="pf-nm"></b><small class="pf-hd"></small></div></div><p class="pf-bi"></p>'+
- (cls==='pf-home'?'<div class="pf-dev"><span><small>Negara</small><b id="d-ne">-</b></span><span><small>Device</small><b id="d-dv">-</b></span><span><small>Browser</small><b id="d-br">-</b></span><span><small>Status</small><b id="d-st">-</b></span><span id="d-bw" hidden><small>Baterai</small><b id="d-bt"></b><i><u id="d-bu"></u></i></span><span class="rl"><small>Role</small><b>Member</b></span></div><div class="pf-stats"><div><b class="s-buka">0</b><small>Tools dibuka</small></div><div><b class="s-fav">0</b><small>Favorit</small></div><div><b class="s-since">-</b><small>Bergabung</small></div></div>':'')+
+ (cls==='pf-home'?'<div class="pf-dev"><span><small>Negara</small><b id="d-ne">-</b></span><span><small>Device</small><b id="d-dv">-</b></span><span><small>Browser</small><b id="d-br">-</b></span><span><small>Status</small><b id="d-st">-</b></span><span id="d-bw" hidden><small>Baterai</small><b id="d-bt"></b><i><u id="d-bu"></u></i></span><span class="rl"><small>Role</small><b id="d-rl">Member</b></span></div><div class="pf-stats"><div><b class="s-buka">0</b><small>Tools dibuka</small></div><div><b class="s-fav">0</b><small>Favorit</small></div><div><b class="s-since">-</b><small>Bergabung</small></div></div>':'')+
  '<div class="pf-lv"><span class="pf-lvn"></span><i><u></u></i></div><button type="button" class="pf-b pri" data-pf-edit>'+CAM+' Edit profil</button>';return c}
 function stats(){if(!P)return;var d=A.get('hz_d_'+user,{})||{},b=d.buka||0,l=Math.floor(b/8);
  Q('.s-buka').forEach(function(n){n.textContent=b});Q('.s-fav').forEach(function(n){n.textContent=(d.fav||[]).length});
  Q('.s-since').forEach(function(n){n.textContent=new Date(P.since).toLocaleDateString('id-ID',{month:'short',year:'numeric'})});
  Q('.pf-lvn').forEach(function(n){n.textContent='Lv.'+(l+1)+' · '+LV[Math.min(l,5)]+' ('+(b%8)+'/8 ke level berikutnya)'});
  Q('.pf-lv u').forEach(function(n){n.style.width=(b%8)/8*100+'%'})}
-function render(){if(!P)return;tv(document.documentElement,P.th);
+function render(){if(!P)return;var ow=OWNER.indexOf(String(user).toLowerCase())>=0;Q('.pf-card').forEach(function(c){c.classList.toggle('owner',ow)});var rl=$('d-rl');if(rl){rl.textContent=ow?'Owner':'Member';rl.parentNode.classList.toggle('owner',ow)}tv(document.documentElement,P.th);
  Q('[data-pf-av]').forEach(function(e){if(!e.closest('#pf-modal'))paint(e,P)});
  Q('.pf-nm').forEach(function(n){if(!n.closest('#pf-modal'))n.textContent=P.name});
  Q('.pf-hd').forEach(function(n){n.textContent=user.indexOf('@')>0?user:'@'+user});
  Q('.pf-bi').forEach(function(n){n.textContent=P.bio});
  var h=$('hz-hi'),t='Halo, '+P.name;if(h.textContent!==t)h.textContent=t;stats()}
-var side=$('hz-side'),home=document.querySelector('#hz-home .mq');
+var OWNER=['raihanalfadhilah704@gmail.com'],side=$('hz-side'),home=document.querySelector('#hz-home .mq');
 side.insertBefore(card('pf-side'),side.firstChild);home.parentNode.insertBefore(card('pf-home'),home);
 var fab=document.createElement('button');fab.type='button';fab.id='pf-fab';fab.className='pf-fab';fab.hidden=true;fab.setAttribute('data-pf-edit','');fab.setAttribute('aria-label','Profil saya');fab.innerHTML=ring('data-pf-av');document.body.append(fab);
 var m=document.createElement('div');m.id='pf-modal';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Edit profil');
@@ -4582,7 +4583,9 @@ function devinfo(){var ua=navigator.userAgent,t=function(i,v){$(i).textContent=v
  if(/^[A-Z]{2}$/.test(rg)){var fl=String.fromCodePoint(127397+rg.charCodeAt(0),127397+rg.charCodeAt(1));try{ne=fl+' '+new Intl.DisplayNames(['id'],{type:'region'}).of(rg)}catch(e){ne=fl+' '+rg}}
  t('d-ne',ne);t('d-dv',dv);t('d-br',br);
  function net(){var o=navigator.onLine,e=$('d-st');e.textContent=o?'Online':'Offline';e.className=o?'on':'off'}net();addEventListener('online',net);addEventListener('offline',net);
- if(navigator.getBattery)navigator.getBattery().then(function(b){function u(){var l=Math.round(b.level*100);$('d-bw').hidden=false;t('d-bt',(b.charging?'⚡ ':'')+l+'%');$('d-bu').style.width=l+'%'}u();b.onlevelchange=b.onchargingchange=u}).catch(function(){})}
+ if(navigator.getBattery){var bt=null;function bu(){if(!bt)return;var l=Math.round(bt.level*100);$('d-bw').hidden=false;t('d-bt',(bt.charging?'⚡ ':'')+l+'%'+(bt.charging?' (mengisi)':''));$('d-bu').style.width=l+'%'}
+  function bg(){navigator.getBattery().then(function(x){bt=x;bu();if(!x.__pf){x.__pf=1;['levelchange','chargingchange','chargingtimechange','dischargingtimechange'].forEach(function(n){x.addEventListener(n,bu)})}}).catch(function(){})}
+  bg();document.addEventListener('visibilitychange',function(){if(!document.hidden)bg()});addEventListener('focus',bg);addEventListener('pageshow',bg);setInterval(function(){if(!document.hidden)bg()},15000)}}
 devinfo();
 /* ----- sesi ----- */
 function start(n){user=n;var r=A.get(key(),null);P=Object.assign({name:defName(),bio:'',photo:'',emoji:'',th:0,since:Date.now(),saved:0},r||{});if(!r)try{A.set(key(),P)}catch(e){}
