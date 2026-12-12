@@ -354,6 +354,27 @@ button:active{transform:scale(.95);transition-duration:.12s}
 #hz-homebtn{display:none;position:fixed;top:12px;right:12px;z-index:55;width:auto;height:46px;margin:0;padding:0 18px;align-items:center;border-radius:99px;font-size:.84rem;font-weight:700;color:var(--ink);background:var(--panel);border:1px solid rgba(34,211,238,.45);box-shadow:0 0 24px -6px var(--glow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;animation:naik .7s var(--e) backwards}
 </style>
+<style>
+/* Vector Workspace + Auto Trace */
+#vw-host{position:relative;height:54vh;min-height:300px;max-height:620px;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:none;background:conic-gradient(#c8c8c8 25%,#fff 0 50%,#c8c8c8 0 75%,#fff 0) 0 0/20px 20px}
+#vw-host[data-bg="1"]{background:#fff}
+#vw-host[data-bg="2"]{background:#10131c}
+#vw-layers{max-height:210px;overflow:auto;margin-top:8px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+#vw-layers:empty::before{content:"Belum ada layer. Buka SVG, tambah bentuk, atau pakai Pena.";display:block;padding:10px;font-size:.8rem;color:var(--soft)}
+.vw-row{display:flex;gap:6px;align-items:center;margin:3px 0}
+.vw-row button{margin:0;box-shadow:none;background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:6px 9px;width:auto;font-size:.78rem;font-weight:600;animation:none}
+.vw-row .vw-n{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-row .vw-n[aria-pressed=true]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on);border-color:var(--accent)}
+.vw-row .vw-e[aria-pressed=false]{opacity:.45}
+.vw-chip{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.35)}
+.vw-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.vw-pad button{margin:0}
+#vw-code{min-height:140px;margin-top:8px}
+#at-cmp[hidden],#vw-smwrap[hidden]{display:none}
+#at-cmp{gap:10px}
+#at-cmp .pv{margin-top:6px}
+#at-cmp .pv img{display:block;width:100%;max-height:60vh;object-fit:contain}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -400,6 +421,8 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-bhd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.500L20 18M8 16.500L20 6M12 12h.01"/></svg><span>BG Remover HD</span></button>
 <button role="tab" id="t-hd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12M5 12h5M10 6v12M14 6h2.500a4.500 4.500 0 010 12H14z"/></svg><span>HD Foto</span></button>
 <button role="tab" id="t-pal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.600 0 2-1 1.600-2-.5-1.200.2-2.500 1.700-2.500H17a4 4 0 004-4C21 6.500 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></svg><span>Color Palette</span></button>
+<button role="tab" id="t-vw" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 5 19 5"/><rect x="3" y="17" width="4" height="4" rx=".8"/><rect x="17" y="3" width="4" height="4" rx=".8"/></svg><span>Vector Workspace</span></button>
+<button role="tab" id="t-at" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="am" aria-label="Alight Motion">
 <button role="tab" id="t-conv" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></svg><span>SVG ke XML</span></button>
@@ -859,6 +882,90 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <button id="iv-dl" disabled>Unduh SVG</button>
   <button id="iv-copy" class="alt" disabled>Salin kode SVG</button>
   <button id="iv-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
+</section>
+<section id="p-at" hidden>
+  <p>Auto Trace: unggah gambar, tool mengenali jenisnya (garis, logo, ilustrasi, foto), memilih pengaturan terbaik, lalu mengulang dengan detail lebih tinggi kalau hasilnya belum mirip. Semua diproses di perangkatmu.</p>
+  <label for="at-file">Gambar</label>
+  <input type="file" id="at-file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+  <div class="row">
+    <div><label for="at-kind">Jenis gambar</label><select id="at-kind"><option value="auto" selected>Deteksi otomatis</option><option value="bw">Garis / hitam-putih</option><option value="logo">Logo / ikon</option><option value="ilus">Ilustrasi</option><option value="foto">Foto</option></select></div>
+    <div><label for="at-q">Mode</label><select id="at-q"><option value="fast">Cepat (1 kali)</option><option value="auto" selected>Otomatis (maks 3 kali)</option><option value="max">Presisi (detail maksimal)</option></select></div>
+  </div>
+  <label class="check"><input type="checkbox" id="at-rm" checked> Hapus latar polos otomatis (jika terdeteksi)</label>
+  <button id="at-go">Auto Trace</button>
+  <p id="at-info" role="status"></p>
+  <div class="row" id="at-cmp" hidden>
+    <div><label>Asli</label><div class="pv checker" id="at-a"></div></div>
+    <div><label>Vector</label><div class="pv checker" id="at-b"></div></div>
+  </div>
+  <button id="at-ws" disabled>Edit di Vector Workspace</button>
+  <button id="at-dl" class="alt" disabled>Unduh SVG</button>
+  <button id="at-copy" class="alt" disabled>Salin kode SVG</button>
+  <button id="at-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
+</section>
+
+<section id="p-vw" hidden>
+  <p>Vector Workspace: buka SVG, pilih tiap layer, ganti warna, geser, putar, ubah ukuran, urutkan, atau gambar dengan Pena. Ekspor ke SVG atau lanjut ke XML Alight Motion.</p>
+  <label for="vw-file">Buka file SVG</label>
+  <input type="file" id="vw-file" accept=".svg,image/svg+xml">
+  <div class="three"><button id="vw-paste">Tempel kode</button><button id="vw-draw">Dari Gambar</button><button id="vw-blank">Kanvas kosong</button></div>
+  <textarea id="vw-code" hidden placeholder="Tempel kode SVG di sini"></textarea>
+  <button id="vw-load" hidden>Muat kode</button>
+
+  <div class="tools" id="vw-tb">
+    <button id="vw-pick" aria-pressed="true">Pilih</button><button id="vw-pen" aria-pressed="false">Pena</button><button id="vw-zo">Zoom −</button><button id="vw-zi">Zoom +</button><button id="vw-fit">Pas</button>
+  </div>
+  <div id="vw-host" data-bg="0"></div>
+  <div class="three"><button id="vw-undo">Urungkan</button><button id="vw-redo">Ulangi</button><button id="vw-bgm">Latar: kotak</button></div>
+
+  <div class="three" id="vw-penbar" hidden>
+    <button id="vw-pend">Selesai (garis)</button><button id="vw-penc">Selesai (tutup)</button><button id="vw-penx">Batal titik</button>
+  </div>
+  <label class="check" id="vw-smwrap" hidden><input type="checkbox" id="vw-smooth" checked> Haluskan jadi kurva</label>
+
+  <label>Tambah bentuk</label>
+  <div class="tools" id="vw-add">
+    <button data-s="rect">Kotak</button><button data-s="circle">Bulat</button><button data-s="tri">Segitiga</button><button data-s="star">Bintang</button><button data-s="heart">Hati</button>
+  </div>
+
+  <label>Layer: <output id="vw-count">0</output></label>
+  <div id="vw-layers" role="list"></div>
+
+  <div class="three" id="vw-sel" hidden>
+    <button data-a="up">Ke depan</button><button data-a="down">Ke belakang</button><button data-a="dup">Gandakan</button>
+    <button data-a="center">Pusatkan</button><button data-a="hide">Sembunyikan</button><button data-a="del">Hapus</button>
+  </div>
+
+  <div id="vw-props" hidden>
+    <div class="row">
+      <div><label for="vw-fill">Warna isi</label><input type="color" id="vw-fill" value="#22d3ee" style="height:46px"></div>
+      <div><label for="vw-stroke">Warna garis</label><input type="color" id="vw-stroke" value="#000000" style="height:46px"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="vw-nofill"> Tanpa isi</label>
+    <label class="check"><input type="checkbox" id="vw-usestroke"> Pakai garis tepi</label>
+    <label class="check"><input type="checkbox" id="vw-same"> Ganti semua layer yang warnanya sama sekaligus</label>
+    <label for="vw-sw">Tebal garis: <output id="vw-swv">4</output></label>
+    <input type="range" id="vw-sw" min="0" max="120" value="4">
+    <label for="vw-op">Transparansi: <output id="vw-opv">100</output>%</label>
+    <input type="range" id="vw-op" min="0" max="100" value="100">
+    <label for="vw-rot">Putar: <output id="vw-rotv">0</output>°</label>
+    <input type="range" id="vw-rot" min="-180" max="180" value="0">
+    <label for="vw-scl">Ukuran: <output id="vw-sclv">100</output>%</label>
+    <input type="range" id="vw-scl" min="10" max="300" value="100">
+    <div class="vw-pad"><button class="alt" data-n="l" aria-label="Geser kiri">◀</button><button class="alt" data-n="u" aria-label="Geser atas">▲</button><button class="alt" data-n="d" aria-label="Geser bawah">▼</button><button class="alt" data-n="r" aria-label="Geser kanan">▶</button></div>
+  </div>
+
+  <label>Kanvas</label>
+  <div class="row">
+    <input type="number" id="vw-cw" min="1" max="8000" value="1080" aria-label="Lebar kanvas">
+    <input type="number" id="vw-ch" min="1" max="8000" value="1080" aria-label="Tinggi kanvas">
+  </div>
+  <div class="three"><button id="vw-size">Terapkan ukuran</button><button id="vw-crop">Potong ke objek</button><button id="vw-merge">Gabung warna sama</button></div>
+
+  <button id="vw-dl">Unduh SVG</button>
+  <button id="vw-copy" class="alt">Salin kode SVG</button>
+  <button id="vw-xml" class="alt">Lanjut ke SVG ke XML</button>
+  <p id="vw-info" role="status"></p>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -3479,6 +3586,345 @@ g('side').addEventListener('click',async e=>{
 }
 </script>
 <script>
+/* ===== Auto Trace + Vector Workspace ===== */
+(function(){
+var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
+function el(t,a){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);return n}
+function tick(){return new Promise(function(r){setTimeout(r,40)})}
+function unduh(nama,teks){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([teks],{type:'image/svg+xml'}));a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function salin(teks,info,ok){try{navigator.clipboard.writeText(teks).then(function(){info.textContent=ok},function(){info.textContent='Gagal menyalin. Pakai tombol Unduh.'})}catch(e){info.textContent='Gagal menyalin. Pakai tombol Unduh.'}}
+function keXML(svg){var m=svg.match(/<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"/);
+  $('code').value=svg;$('file').value='';if(m){$('w').value=Math.round(m[1]);$('h').value=Math.round(m[2])}
+  $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})}
+
+/* ---------- pindah tab (mandiri) ---------- */
+var IDS=['at','vw'],ws;
+function pindah(k){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  $('p-'+k).hidden=false;$('t-'+k).setAttribute('aria-selected','true')}
+IDS.forEach(function(k){$('t-'+k).addEventListener('click',function(){pindah(k);if(k==='vw')ws.show()})});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');if(!t)return;
+  IDS.forEach(function(k){if(t.id!=='t-'+k){$('p-'+k).hidden=true;$('t-'+k).setAttribute('aria-selected','false')}})},true);
+
+/* =====================  AUTO TRACE  ===================== */
+var AT={svg:'',nama:'hasil',url:null};
+var NAMA={bw:'Garis / hitam-putih',logo:'Logo / ikon',ilus:'Ilustrasi',foto:'Foto'};
+var PS={bw:{n:2,detail:1600,smo:8,spk:20,hd:2,tg:94},logo:{n:5,detail:1600,smo:6,spk:12,hd:2,tg:93},
+  ilus:{n:10,detail:1800,smo:5,spk:8,hd:2,tg:90},foto:{n:16,detail:2000,smo:4,spk:5,hd:2,tg:86}};
+
+async function analisis(file){
+  var bmp=await createImageBitmap(file),m=160/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m)),
+    c=document.createElement('canvas');c.width=w;c.height=h;
+  var g=c.getContext('2d',{willReadFrequently:true});g.drawImage(bmp,0,0,w,h);
+  var big=Math.max(bmp.width,bmp.height);if(bmp.close)bmp.close();
+  var d=g.getImageData(0,0,w,h).data,N=w*h,bins=new Uint32Array(4096),hist=new Uint32Array(256),tr=0,tot=0,i,a,r,gg,b;
+  for(i=0;i<N;i++){a=d[i*4+3];if(a<250)tr++;if(a<20)continue;
+    r=((d[i*4]*a+255*(255-a))/255)|0;gg=((d[i*4+1]*a+255*(255-a))/255)|0;b=((d[i*4+2]*a+255*(255-a))/255)|0;
+    bins[(r>>4)<<8|(gg>>4)<<4|(b>>4)]++;hist[(r*.3+gg*.6+b*.1)|0]++;tot++}
+  tot=Math.max(1,tot);
+  var sig=0;for(i=0;i<4096;i++)if(bins[i]>=tot*.006)sig++;
+  var sum=0,sumB=0,wB=0,best=0,thr=128;for(i=0;i<256;i++)sum+=i*hist[i];
+  for(i=0;i<256;i++){wB+=hist[i];if(!wB)continue;var wF=tot-wB;if(!wF)break;sumB+=i*hist[i];
+    var mB=sumB/wB,mF=(sum-sumB)/wF,v=wB*wF*(mB-mF)*(mB-mF);if(v>best){best=v;thr=i}}
+  thr=Math.max(60,Math.min(200,thr));
+  var R=[],G=[],B=[];function s(x,y){var k=(y*w+x)*4;if(d[k+3]>=250){R.push(d[k]);G.push(d[k+1]);B.push(d[k+2])}}
+  for(i=0;i<w;i++){s(i,0);s(i,h-1)}for(i=0;i<h;i++){s(0,i);s(w-1,i)}
+  var bg=false,col='#fff';
+  if(tr<N*.02&&R.length>10){
+    var med=function(q){q=q.slice().sort(function(x,y){return x-y});return q[q.length>>1]},mr=med(R),mg=med(G),mb=med(B),ok=0;
+    for(i=0;i<R.length;i++)if(Math.abs(R[i]-mr)+Math.abs(G[i]-mg)+Math.abs(B[i]-mb)<=60)ok++;
+    bg=ok/R.length>=.9;col='rgb('+mr+','+mg+','+mb+')'}
+  return{sig:sig,thr:thr,bg:bg,bgc:col,alpha:tr>=N*.02,big:big,kind:sig<=2?'bw':sig<=6?'logo':sig<=14?'ilus':'foto'}}
+
+function pix(src,w,h,fill){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle=fill;g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);return g.getImageData(0,0,w,h).data}
+async function akurasi(file,svg,fill){
+  var bmp=await createImageBitmap(file),m=256/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m));
+  var a=pix(bmp,w,h,fill);if(bmp.close)bmp.close();
+  var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),im=new Image();
+  await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=url});
+  var b=pix(im,w,h,fill);URL.revokeObjectURL(url);
+  var d=0;for(var i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+  return Math.max(0,100-d/(a.length/4*3*255)*100*2)}
+
+function atBtn(on){['at-ws','at-dl','at-copy','at-xml'].forEach(function(i){$(i).disabled=!on})}
+$('at-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;AT.nama=f.name.replace(/\.[^.]+$/,'')||'hasil';
+  $('at-info').textContent=f.name+' dimuat. Tekan Auto Trace.';atBtn(false);$('at-cmp').hidden=true});
+$('at-go').onclick=async function(){
+  var f=$('at-file').files[0],info=$('at-info'),V=window.__vec;
+  atBtn(false);$('at-cmp').hidden=true;
+  if(!f){info.textContent='Pilih gambar dulu.';return}
+  if(!V){info.textContent='Mesin trace belum siap. Muat ulang halaman.';return}
+  this.disabled=true;
+  try{
+    info.textContent='Menganalisis gambar...';await tick();
+    var an=await analisis(f),sel=$('at-kind').value,kind=sel==='auto'?an.kind:sel,mode=$('at-q').value,p=Object.assign({},PS[kind]);
+    if(kind==='logo')p.n=Math.min(8,Math.max(4,an.sig+1));
+    if(kind==='ilus')p.n=Math.min(14,Math.max(8,an.sig+2));
+    if(an.big>=1600)p.hd=1;
+    if(mode==='max'){p.n=kind==='bw'?4:Math.min(32,Math.round(p.n*1.6));p.detail=2400;p.smo=Math.max(2,p.smo-2);p.spk=Math.max(2,Math.round(p.spk/2))}
+    var rm=$('at-rm').checked&&an.bg,fill=rm?an.bgc:'#fff',passes=mode==='fast'?1:mode==='max'?2:3,best=null,k;
+    for(k=0;k<passes;k++){
+      info.textContent='Pass '+(k+1)+' dari '+passes+': '+NAMA[kind]+', '+p.n+' warna, detail '+p.detail+'...\nMode HD butuh beberapa detik.';await tick();
+      var r=V.tracePhoto(await V.readBitmap(f),{n:p.n,detail:p.detail,thr:an.thr,smo:p.smo,spk:p.spk,mode:'stack',rmbg:rm,tol:80,hd:p.hd});
+      if(r.out.length){
+        var svg=V.svgDoc(r.out,r.W,r.H),ac=await akurasi(f,svg,fill);
+        if(!best||ac>best.ac)best={svg:svg,ac:ac,layers:r.out.length,pass:k+1,n:p.n};
+        if(ac>=p.tg)break}
+      if(k<passes-1){p.n=(kind==='bw'&&p.n===2)?4:Math.min(32,Math.round(p.n*1.5));p.detail=Math.min(2400,p.detail+300);p.smo=Math.max(2,p.smo-1);p.spk=Math.max(2,Math.round(p.spk/2))}}
+    if(!best)throw new Error('Tidak ada bentuk yang terdeteksi. Coba pilih jenis gambar lain atau matikan hapus latar.');
+    AT.svg=best.svg;
+    if(AT.url)URL.revokeObjectURL(AT.url);AT.url=URL.createObjectURL(f);
+    $('at-a').innerHTML='';var im=new Image();im.src=AT.url;im.alt='Gambar asli';$('at-a').append(im);
+    $('at-b').innerHTML=best.svg;$('at-cmp').hidden=false;atBtn(true);
+    info.textContent='Selesai: '+NAMA[kind]+(sel==='auto'?' (terdeteksi otomatis)':'')+', '+best.n+' warna, '+best.layers+' layer, '+Math.ceil(best.svg.length/1024)+' KB.\nAkurasi warna sekitar '+best.ac.toFixed(1)+'% (hasil terbaik dari pass ke-'+best.pass+').'+(rm?' Latar polos dihapus.':'')+(best.layers>500?'\nLayer cukup banyak. Di Vector Workspace pakai Gabung warna sama agar ringan di Alight Motion.':'')
+  }catch(e){info.textContent=e.message||'Gagal memproses gambar.'}
+  this.disabled=false};
+$('at-dl').onclick=function(){unduh(AT.nama+'-autotrace.svg',AT.svg)};
+$('at-copy').onclick=function(){salin(AT.svg,$('at-info'),'Kode SVG disalin.')};
+$('at-xml').onclick=function(){keXML(AT.svg)};
+$('at-ws').onclick=function(){try{$('t-vw').click();ws.load(AT.svg);$('vw-info').textContent='Hasil Auto Trace dimuat. Pilih layer untuk mengedit.'}catch(e){$('at-info').textContent=e.message}};
+
+/* =====================  VECTOR WORKSPACE  ===================== */
+ws=(function(){
+var host=$('vw-host'),sr=host.attachShadow({mode:'open'}),svg=el('svg',{preserveAspectRatio:'xMidYMid meet'}),art=el('g',{}),ov=el('g',{'pointer-events':'none'}),
+  doc={x:0,y:0,w:1080,h:1080},view={x:0,y:0,w:1080,h:1080},sel=null,mode='pick',pen=[],hist=[],hi=-1,bgm=0,needFit=true,P={},G=null;
+svg.style.cssText='display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none';
+svg.append(art,ov);sr.append(svg);
+var SKIP=/^(defs|style|title|desc|metadata|lineargradient|radialgradient|clippath|mask|filter|symbol|pattern|marker|script|namedview)$/i,
+    SHAPE='path,rect,circle,ellipse,polygon,polyline,line,text';
+var ID={a:1,b:0,c:0,d:1,e:0,f:0};
+function r1(n){return Math.round(n*10)/10}
+function f2(p){return r1(p[0])+' '+r1(p[1])}
+function layers(){return[].filter.call(art.children,function(n){return!SKIP.test(n.localName)})}
+function info(t){$('vw-info').textContent=t}
+function bb(n){try{var b=n.getBBox();return b}catch(e){return{x:0,y:0,width:0,height:0}}}
+function mat(n){try{return n.transform&&n.transform.baseVal.numberOfItems?n.transform.baseVal.consolidate().matrix:ID}catch(e){return ID}}
+function ap(m,x,y){return[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]}
+function corners(n){var b=bb(n),m=mat(n);return[ap(m,b.x,b.y),ap(m,b.x+b.width,b.y),ap(m,b.x+b.width,b.y+b.height),ap(m,b.x,b.y+b.height)]}
+function hex(c){var m=/rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(c||'');return m?'#'+[1,2,3].map(function(i){return('0'+(+m[i]).toString(16)).slice(-2)}).join(''):null}
+function shapesOf(n){return new RegExp('^('+SHAPE.replace(/,/g,'|')+')$').test(n.localName)?[n]:[].slice.call(n.querySelectorAll(SHAPE))}
+function fillOf(n){var s=shapesOf(n)[0]||n,c=getComputedStyle(s).fill;return c==='none'?'none':hex(c)}
+function strokeOf(n){var s=shapesOf(n)[0]||n,c=getComputedStyle(s).stroke;return c==='none'?'none':hex(c)}
+
+/* sanitasi SVG dari luar */
+function bersih(r){
+  [].slice.call(r.querySelectorAll('script,foreignObject,iframe,object,embed')).forEach(function(n){n.remove()});
+  [].slice.call(r.querySelectorAll('*')).forEach(function(n){
+    if(n.localName==='style')n.textContent=n.textContent.replace(/@import[^;]*;?/gi,'');
+    [].slice.call(n.attributes).forEach(function(a){var nm=a.name.toLowerCase(),v=a.value;
+      if(nm.slice(0,2)==='on'||/^\s*javascript:/i.test(v))n.removeAttribute(a.name);
+      else if((nm==='href'||nm==='xlink:href')&&!/^\s*(#|data:image\/)/i.test(v))n.removeAttribute(a.name)})})}
+
+/* status transform per layer: simpan di atribut data-ws agar ikut undo */
+function S(n){
+  if(n._s)return n._s;var s=null;try{s=JSON.parse(n.getAttribute('data-ws'))}catch(e){}
+  if(!s||typeof s!=='object'){var b=bb(n),c=ap(mat(n),b.x+b.width/2,b.y+b.height/2);s={x:0,y:0,r:0,s:1,o:n.getAttribute('transform')||'',cx:c[0],cy:c[1]}}
+  n._s=s;return s}
+function put(n){var s=S(n);n.setAttribute('data-ws',JSON.stringify(s));
+  var t=(s.x||s.y||s.r||s.s!==1)?'translate('+s.x+' '+s.y+') rotate('+s.r+' '+s.cx+' '+s.cy+') translate('+s.cx+' '+s.cy+') scale('+s.s+') translate('+(-s.cx)+' '+(-s.cy)+') ':'';
+  var all=(t+s.o).trim();if(all)n.setAttribute('transform',all);else n.removeAttribute('transform')}
+
+/* ---------- tampilan ---------- */
+function setView(){svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));drawOv()}
+function fit(){var cw=host.clientWidth,ch=host.clientHeight,r=cw&&ch?cw/ch:1,w=doc.w*1.12,h=doc.h*1.12;
+  if(w/h<r)w=h*r;else h=w/r;view={x:doc.x+doc.w/2-w/2,y:doc.y+doc.h/2-h/2,w:w,h:h};setView()}
+function pt(e){var m=svg.getScreenCTM();if(!m)return{x:0,y:0};return new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse())}
+function zoomAt(cx,cy,f){var m=svg.getScreenCTM();if(!m)return;var p=new DOMPoint(cx,cy).matrixTransform(m.inverse()),
+  nw=Math.min(doc.w*40,Math.max(doc.w*.02,view.w*f)),k=nw/view.w;view.x=p.x-(p.x-view.x)*k;view.y=p.y-(p.y-view.y)*k;view.w=nw;view.h*=k;setView()}
+function drawOv(){
+  ov.textContent='';var m=svg.getScreenCTM(),px=m&&m.a?1/m.a:1;
+  ov.append(el('rect',{x:doc.x,y:doc.y,width:doc.w,height:doc.h,fill:'none',stroke:'#22d3ee','stroke-opacity':.55,'stroke-dasharray':'8 6','vector-effect':'non-scaling-stroke'}));
+  if(sel&&sel.parentNode===art){var c=corners(sel).map(f2).join(' ');
+    ov.append(el('polygon',{points:c,fill:'none',stroke:'#fff','stroke-width':3,'vector-effect':'non-scaling-stroke'}),
+      el('polygon',{points:c,fill:'none',stroke:'#0891b2','stroke-width':1.5,'stroke-dasharray':'6 5','vector-effect':'non-scaling-stroke'}))}
+  if(mode==='pen'&&pen.length){
+    if(pen.length>1)ov.append(el('polyline',{points:pen.map(f2).join(' '),fill:'none',stroke:'#ff2d46','stroke-width':2,'vector-effect':'non-scaling-stroke'}));
+    pen.forEach(function(q,i){ov.append(el('circle',{cx:q[0],cy:q[1],r:(i?5:8)*px,fill:i?'#fff':'#22d3ee',stroke:'#ff2d46','stroke-width':2,'vector-effect':'non-scaling-stroke'}))})}}
+
+/* ---------- riwayat ---------- */
+function snap(){return{h:art.innerHTML,d:JSON.stringify(doc),si:layers().indexOf(sel)}}
+function commit(){hist.length=hi+1;hist.push(snap());if(hist.length>60)hist.shift();hi=hist.length-1;btnUndo()}
+function btnUndo(){$('vw-undo').disabled=hi<=0;$('vw-redo').disabled=hi>=hist.length-1}
+function restore(i){var h=hist[i];if(!h)return;hi=i;art.innerHTML=h.h;doc=JSON.parse(h.d);sel=layers()[h.si]||null;pen=[];refresh();btnUndo()}
+
+/* ---------- daftar layer & panel ---------- */
+function refresh(){renderList();syncProps();$('vw-cw').value=Math.round(doc.w);$('vw-ch').value=Math.round(doc.h);drawOv()}
+function renderList(){
+  var box=$('vw-layers'),L=layers();box.textContent='';$('vw-count').textContent=L.length;
+  for(var i=L.length-1;i>=Math.max(0,L.length-400);i--)(function(n,i){
+    var row=document.createElement('div'),eye=document.createElement('button'),chip=document.createElement('span'),nm=document.createElement('button'),f=fillOf(n),hid=n.style.display==='none';
+    row.className='vw-row';row.setAttribute('role','listitem');
+    eye.className='vw-e';eye.textContent='👁';eye.type='button';eye.setAttribute('aria-label','Tampilkan atau sembunyikan layer '+(i+1));eye.setAttribute('aria-pressed',String(!hid));
+    chip.className='vw-chip';chip.style.background=f&&f!=='none'?f:'transparent';
+    nm.className='vw-n';nm.type='button';nm.setAttribute('aria-pressed',String(n===sel));nm.textContent=(i+1)+'. '+(n.id||n.localName)+(f&&f!=='none'?' '+f:f==='none'?' (tanpa isi)':' (gradien)');
+    eye.onclick=function(){toggleHide(n)};nm.onclick=function(){select(n)};
+    row.append(eye,chip,nm);box.append(row)})(L[i],i);
+  if(L.length>400)box.append(Object.assign(document.createElement('p'),{textContent:'Menampilkan 400 layer teratas dari '+L.length+'.'}))}
+function select(n){sel=n;pen=[];refresh();if(n){var r=[].find.call($('vw-layers').children,function(x){var b=x.querySelector('.vw-n');return b&&b.getAttribute('aria-pressed')==='true'});if(r)r.scrollIntoView({block:'nearest'})}}
+function syncProps(){
+  var on=!!sel&&sel.parentNode===art;$('vw-sel').hidden=!on;$('vw-props').hidden=!on;if(!on)return;
+  var f=fillOf(sel),s=strokeOf(sel),st=S(sel),sh=shapesOf(sel)[0]||sel,sw=parseFloat(getComputedStyle(sh).strokeWidth)||0;
+  $('vw-nofill').checked=f==='none';if(f&&f!=='none')$('vw-fill').value=f;
+  $('vw-usestroke').checked=!!s&&s!=='none';if(s&&s!=='none')$('vw-stroke').value=s;
+  $('vw-sw').value=Math.min(120,Math.round(sw))||4;$('vw-swv').textContent=$('vw-sw').value;
+  var op=Math.round((parseFloat(sel.getAttribute('opacity'))||(sel.hasAttribute('opacity')?0:1))*100);$('vw-op').value=op;$('vw-opv').textContent=op;
+  $('vw-rot').value=Math.round(st.r);$('vw-rotv').textContent=Math.round(st.r);$('vw-scl').value=Math.round(st.s*100);$('vw-sclv').textContent=Math.round(st.s*100)}
+
+/* ---------- edit properti ---------- */
+function paint(n,prop,val){shapesOf(n).forEach(function(s){s.setAttribute(prop,val);s.style.removeProperty(prop);
+  if(val!=='none'&&/^#/.test(val)&&hex(getComputedStyle(s)[prop])!==val)s.style.setProperty(prop,val)})}
+function setFill(c){
+  var old=fillOf(sel),targets=[sel];
+  if($('vw-same').checked&&old&&old!=='none')targets=layers().filter(function(n){return fillOf(n)===old});
+  targets.forEach(function(n){paint(n,'fill',c)});renderList();drawOv()}
+function setStroke(){
+  var on=$('vw-usestroke').checked,c=$('vw-stroke').value,w=$('vw-sw').value;
+  shapesOf(sel).forEach(function(s){if(on){s.setAttribute('stroke',c);s.setAttribute('stroke-width',w);s.setAttribute('stroke-linejoin','round');s.setAttribute('stroke-linecap','round');s.style.removeProperty('stroke');s.style.removeProperty('stroke-width')}
+    else s.setAttribute('stroke','none')});drawOv()}
+function live(id,fn){var e=$(id);e.addEventListener('input',function(){if(!sel)return;fn.call(e);var o=$(id+'v');if(o)o.textContent=e.value});e.addEventListener('change',function(){if(sel)commit()})}
+live('vw-fill',function(){$('vw-nofill').checked=false;setFill(this.value)});
+$('vw-nofill').addEventListener('change',function(){if(!sel)return;if(this.checked)paint(sel,'fill','none');else paint(sel,'fill',$('vw-fill').value);renderList();commit()});
+live('vw-stroke',function(){$('vw-usestroke').checked=true;setStroke()});
+$('vw-usestroke').addEventListener('change',function(){if(!sel)return;setStroke();commit()});
+live('vw-sw',function(){$('vw-usestroke').checked=true;setStroke()});
+live('vw-op',function(){sel.setAttribute('opacity',this.value/100)});
+live('vw-rot',function(){S(sel).r=+this.value;put(sel);drawOv()});
+live('vw-scl',function(){S(sel).s=this.value/100;put(sel);drawOv()});
+$('vw-props').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b||!sel)return;
+  var k=Math.max(1,Math.round(Math.min(doc.w,doc.h)/100)),s=S(sel),n=b.dataset.n;
+  if(n==='l')s.x-=k;if(n==='r')s.x+=k;if(n==='u')s.y-=k;if(n==='d')s.y+=k;put(sel);drawOv();commit()});
+
+/* ---------- aksi layer ---------- */
+function toggleHide(n){n.style.display=n.style.display==='none'?'':'none';if(!n.getAttribute('style'))n.removeAttribute('style');renderList();drawOv();commit()}
+function aksi(a){
+  if(!sel||sel.parentNode!==art)return;
+  if(a==='up'){var nx=sel.nextElementSibling;if(nx)art.insertBefore(sel,nx.nextSibling)}
+  if(a==='down'){var pv=sel.previousElementSibling;if(pv)art.insertBefore(sel,pv)}
+  if(a==='dup'){var c=sel.cloneNode(true),k=Math.max(2,Math.round(Math.min(doc.w,doc.h)/50));art.insertBefore(c,sel.nextSibling);var s=S(c);s.x+=k;s.y+=k;put(c);sel=c}
+  if(a==='del'){var nx2=sel.previousElementSibling;sel.remove();sel=null;if(nx2&&!SKIP.test(nx2.localName))sel=nx2}
+  if(a==='hide'){toggleHide(sel);return}
+  if(a==='center'){var q=corners(sel),cx=(q[0][0]+q[2][0])/2,cy=(q[0][1]+q[2][1])/2,s2=S(sel);s2.x+=doc.x+doc.w/2-cx;s2.y+=doc.y+doc.h/2-cy;put(sel)}
+  refresh();commit()}
+$('vw-sel').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)aksi(b.dataset.a)});
+addEventListener('keydown',function(e){if($('p-vw').hidden||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();aksi('del')}});
+
+/* ---------- bentuk bawaan & pena ---------- */
+function bentuk(k){var c=[doc.x+doc.w/2,doc.y+doc.h/2],r=Math.min(doc.w,doc.h)*.15,x=c[0],y=c[1],d;
+  if(k==='rect')d='M'+f2([x-r,y-r])+'h'+r1(2*r)+'v'+r1(2*r)+'h'+r1(-2*r)+'Z';
+  if(k==='circle')d='M'+f2([x-r,y])+'A'+r1(r)+' '+r1(r)+' 0 1 1 '+f2([x+r,y])+'A'+r1(r)+' '+r1(r)+' 0 1 1 '+f2([x-r,y])+'Z';
+  if(k==='tri')d='M'+f2([x,y-r])+'L'+f2([x+r,y+r])+'L'+f2([x-r,y+r])+'Z';
+  if(k==='star'){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push(f2([x+q*Math.cos(a),y+q*Math.sin(a)]))}d='M'+p.join('L')+'Z'}
+  if(k==='heart')d='M'+f2([x,y+r*.9])+'C'+f2([x-r*1.4,y+r*.1])+' '+f2([x-r*1.1,y-r*.95])+' '+f2([x,y-r*.35])+'C'+f2([x+r*1.1,y-r*.95])+' '+f2([x+r*1.4,y+r*.1])+' '+f2([x,y+r*.9])+'Z';
+  var n=el('path',{d:d,fill:$('vw-fill').value});art.append(n);sel=n;refresh();commit()}
+$('vw-add').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)bentuk(b.dataset.s)});
+function smoothD(p,close){var n=p.length,d='M'+f2(p[0]),g=function(i){return close?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))]},cnt=close?n:n-1;
+  for(var i=0;i<cnt;i++){var a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);
+    d+='C'+f2([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])+' '+f2([c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6])+' '+f2(c)}
+  return d+(close?'Z':'')}
+function selesaiPena(close){
+  if(pen.length<2){info('Pena butuh minimal 2 titik. Ketuk kanvas untuk menambah titik.');return}
+  var d=$('vw-smooth').checked&&pen.length>2?smoothD(pen,close):'M'+pen.map(f2).join('L')+(close?'Z':''),c=$('vw-fill').value,
+    n=close?el('path',{d:d,fill:c}):el('path',{d:d,fill:'none',stroke:c,'stroke-width':Math.max(2,Math.round(doc.w/150)),'stroke-linecap':'round','stroke-linejoin':'round'});
+  art.append(n);pen=[];sel=n;refresh();commit();info('Bentuk dibuat. Ketuk kanvas lagi untuk bentuk berikutnya.')}
+$('vw-pend').onclick=function(){selesaiPena(false)};$('vw-penc').onclick=function(){selesaiPena(true)};
+$('vw-penx').onclick=function(){pen.pop();drawOv()};
+function setMode(m){mode=m;pen=[];$('vw-pick').setAttribute('aria-pressed',String(m==='pick'));$('vw-pen').setAttribute('aria-pressed',String(m==='pen'));
+  $('vw-penbar').hidden=$('vw-smwrap').hidden=m!=='pen';if(m==='pen'){sel=null;refresh();info('Mode Pena: ketuk kanvas untuk menaruh titik, geser untuk menggeser tampilan, lalu tekan Selesai.')}else drawOv()}
+$('vw-pick').onclick=function(){setMode('pick')};$('vw-pen').onclick=function(){setMode('pen')};
+
+/* ---------- pointer: pilih, geser layer, pan, pinch ---------- */
+function hitEl(t){while(t&&t!==svg){if(t.parentNode===art)return t;t=t.parentNode}return null}
+function dist2(){var k=Object.keys(P),a=P[k[0]],b=P[k[1]];return{d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+svg.addEventListener('pointerdown',function(e){
+  try{svg.setPointerCapture(e.pointerId)}catch(x){}
+  P[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(P).length===2){G={t:'pinch',l:dist2()};return}
+  G={t:'pan',sx:e.clientX,sy:e.clientY,vx:view.x,vy:view.y,moved:false};
+  if(mode==='pick'){var h=hitEl(e.target);if(h){if(h!==sel)select(h);var p=pt(e),s=S(h);G={t:'drag',el:h,px:p.x,py:p.y,x0:s.x,y0:s.y,sx:e.clientX,sy:e.clientY,moved:false}}}});
+svg.addEventListener('pointermove',function(e){
+  if(!P[e.pointerId])return;P[e.pointerId]={x:e.clientX,y:e.clientY};if(!G)return;
+  if(G.t==='pinch'&&Object.keys(P).length>=2){var n=dist2(),m=svg.getScreenCTM();
+    if(m&&G.l.d>0&&n.d>0){view.x-=(n.x-G.l.x)/m.a;view.y-=(n.y-G.l.y)/m.d;zoomAt(n.x,n.y,G.l.d/n.d)}G.l=n;return}
+  if(Math.hypot(e.clientX-G.sx,e.clientY-G.sy)>4)G.moved=true;
+  if(G.t==='drag'){if(!G.moved)return;var p=pt(e),s=S(G.el);s.x=G.x0+(p.x-G.px);s.y=G.y0+(p.y-G.py);put(G.el);drawOv()}
+  else if(G.t==='pan'&&G.moved){var m2=svg.getScreenCTM();if(!m2)return;view.x=G.vx-(e.clientX-G.sx)/m2.a;view.y=G.vy-(e.clientY-G.sy)/m2.d;setView()}});
+function up(e){
+  var had=!!P[e.pointerId];delete P[e.pointerId];if(!had||!G)return;
+  if(G.t==='pinch'){if(Object.keys(P).length<2)G=null;return}
+  if(G.t==='drag'&&G.moved)commit();
+  else if(G.t==='pan'&&!G.moved){
+    if(mode==='pen'){var p=pt(e);pen.push([r1(p.x),r1(p.y)]);drawOv()}else if(sel){sel=null;refresh()}}
+  G=null}
+svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',function(e){delete P[e.pointerId];G=null});
+svg.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY>0?1.12:1/1.12)},{passive:false});
+$('vw-zi').onclick=function(){var r=host.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.3)};
+$('vw-zo').onclick=function(){var r=host.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.3)};
+$('vw-fit').onclick=fit;
+addEventListener('resize',function(){if(!$('p-vw').hidden)setView()});
+$('vw-undo').onclick=function(){if(hi>0)restore(hi-1)};$('vw-redo').onclick=function(){if(hi<hist.length-1)restore(hi+1)};
+$('vw-bgm').onclick=function(){bgm=(bgm+1)%3;host.dataset.bg=bgm;this.textContent='Latar: '+['kotak','putih','gelap'][bgm]};
+
+/* ---------- muat & ekspor ---------- */
+function load(text){
+  var d=new DOMParser().parseFromString(text,'image/svg+xml'),r=d.documentElement;
+  if(!r||r.localName!=='svg'||d.querySelector('parsererror'))throw new Error('Kode SVG tidak valid.');
+  bersih(r);
+  var vb=(r.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+  if(vb.length!==4||vb.some(isNaN)||vb[2]<=0||vb[3]<=0){var w=parseFloat(r.getAttribute('width')),h=parseFloat(r.getAttribute('height'));vb=[0,0,w>0?w:1080,h>0?h:1080]}
+  doc={x:vb[0],y:vb[1],w:vb[2],h:vb[3]};art.textContent='';
+  [].slice.call(r.children).forEach(function(n){art.appendChild(document.importNode(n,true))});
+  for(var u=0;u<3;u++){var L=layers();if(L.length!==1||L[0].localName!=='g')break;var g=L[0],ok=true;
+    [].forEach.call(g.attributes,function(a){if(!/^(id|transform|data-name|inkscape:.*|xmlns.*)$/i.test(a.name))ok=false});if(!ok)break;
+    var t=g.getAttribute('transform')||'';
+    [].slice.call(g.children).forEach(function(c){if(t)c.setAttribute('transform',(t+' '+(c.getAttribute('transform')||'')).trim());art.insertBefore(c,g)});g.remove()}
+  sel=null;pen=[];hist=[];hi=-1;setMode('pick');refresh();commit();
+  if($('p-vw').hidden)needFit=true;else fit()}
+function keluar(){
+  var c=art.cloneNode(true),root=document.createElementNS(NS,'svg');
+  root.setAttribute('xmlns',NS);root.setAttribute('viewBox',[doc.x,doc.y,doc.w,doc.h].map(r1).join(' '));root.setAttribute('width',Math.round(doc.w));root.setAttribute('height',Math.round(doc.h));
+  [].slice.call(c.children).forEach(function(n){
+    if(n.style&&n.style.display==='none'&&!SKIP.test(n.localName))return;
+    [n].concat([].slice.call(n.querySelectorAll('[data-ws]'))).forEach(function(x){x.removeAttribute('data-ws')});
+    if(n.getAttribute('style')==='')n.removeAttribute('style');root.append(n)});
+  return new XMLSerializer().serializeToString(root).replace(/\n{2,}/g,'\n')}
+function cekAda(){if(!layers().length){info('Workspace masih kosong. Buka SVG atau tambah bentuk dulu.');return false}return true}
+$('vw-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;
+  f.text().then(function(t){try{load(t);info(f.name+' dimuat: '+layers().length+' layer.')}catch(e){info(e.message)}})});
+$('vw-paste').onclick=function(){var h=$('vw-code').hidden;$('vw-code').hidden=$('vw-load').hidden=!h};
+$('vw-load').onclick=function(){try{load($('vw-code').value);$('vw-code').hidden=$('vw-load').hidden=true;info('Kode dimuat: '+layers().length+' layer.')}catch(e){info(e.message)}};
+$('vw-draw').onclick=function(){
+  if(typeof toSVG!=='function'||typeof shapes==='undefined'||!shapes.length){info('Kanvas di tab Gambar masih kosong. Gambar dulu di sana.');return}
+  try{load(toSVG());info('Gambar dari tab Gambar dimuat: '+layers().length+' layer.')}catch(e){info(e.message)}};
+$('vw-blank').onclick=function(){load('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"></svg>');info('Kanvas kosong 1080 × 1080. Tambah bentuk atau pakai Pena.')};
+$('vw-size').onclick=function(){var w=+$('vw-cw').value,h=+$('vw-ch').value;if(!(w>0&&h>0)){info('Isi lebar dan tinggi dengan angka lebih dari 0.');return}
+  doc.w=w;doc.h=h;fit();refresh();commit();info('Ukuran kanvas '+w+' × '+h+'.')};
+$('vw-crop').onclick=function(){
+  var L=layers().filter(function(n){return n.style.display!=='none'});if(!L.length){info('Tidak ada objek untuk dipotong.');return}
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(function(n){corners(n).forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])})});
+  if(!(x1>x0&&y1>y0)){info('Ukuran objek tidak terbaca.');return}
+  doc={x:x0,y:y0,w:x1-x0,h:y1-y0};fit();refresh();commit();info('Kanvas dipotong pas ke objek: '+Math.round(doc.w)+' × '+Math.round(doc.h)+'.')};
+$('vw-merge').onclick=function(){
+  var L=layers(),n=0,i;
+  for(i=L.length-1;i>0;i--){var a=L[i-1],b=L[i];
+    if(a.localName==='path'&&b.localName==='path'&&!a.getAttribute('transform')&&!b.getAttribute('transform')&&!a.getAttribute('style')&&!b.getAttribute('style')&&
+      a.getAttribute('fill')===b.getAttribute('fill')&&(a.getAttribute('stroke')||'none')==='none'&&(b.getAttribute('stroke')||'none')==='none'&&
+      a.getAttribute('opacity')===b.getAttribute('opacity')&&a.getAttribute('fill-rule')===b.getAttribute('fill-rule')&&!a.id&&!b.id){
+      a.setAttribute('d',a.getAttribute('d')+' '+b.getAttribute('d'));if(sel===b)sel=a;b.remove();n++}}
+  if(!n){info('Tidak ada layer bersebelahan dengan warna sama yang bisa digabung.');return}
+  refresh();commit();info(n+' layer digabung. Sisa '+layers().length+' layer.')};
+$('vw-dl').onclick=function(){if(cekAda())unduh('workspace.svg',keluar())};
+$('vw-copy').onclick=function(){if(cekAda())salin(keluar(),$('vw-info'),'Kode SVG disalin.')};
+$('vw-xml').onclick=function(){if(cekAda())keXML(keluar())};
+
+btnUndo();
+return{load:load,show:function(){requestAnimationFrame(function(){if(needFit){needFit=false;fit()}else setView()})}}
+})();
+window.__ws={load:function(t){return ws.load(t)}};
+})();
+</script>
+<script>
 (function(){
 var G=[].slice.call(document.querySelectorAll('nav[data-grp]')),C=[].slice.call(document.querySelectorAll('#cats button'));
 function show(k){G.forEach(function(n){n.hidden=n.dataset.grp!==k});C.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))})}
@@ -3499,7 +3945,7 @@ var $=function(i){return document.getElementById(i)},H=$('hz-home'),M=document.q
 RM=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 var K=[
-['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Hapus Latar','BG Remover HD','HD Foto','Color Palette']],
+['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace']],
 ['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
 ['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
@@ -3538,6 +3984,12 @@ H.addEventListener('pointermove',function(ev){var c=ev.target.closest&&ev.target
 </script>
 <script>
 (function(){var h=document.createElement('button');h.id='hz-homebtn';h.type='button';h.textContent='‹ Beranda';h.onclick=function(){document.querySelector('[data-m=home]').click()};document.body.append(h)})();
+</script>
+<script>
+/* Mode offline: simpan halaman di perangkat setelah dibuka sekali saat online */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
 </script>
 </body>
 </html>
