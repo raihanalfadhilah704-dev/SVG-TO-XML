@@ -396,6 +396,21 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 #p-ai{background:rgba(8,10,24,.72);-webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%)}
 .c-top,.c-box,#p-ai #ai-tips button,.msg.a{border-color:rgba(255,255,255,.14)}.c-box,.msg.a{background:rgba(255,255,255,.08)}.msg.u{background:rgba(10,132,255,.6)}
 </style>
+<style>
+/* ===== Liquid Glass v2 + sentuhan halus ===== */
+:root{--gl:radial-gradient(260px circle at var(--lx,18%) var(--ly,0%),rgba(255,255,255,.3),transparent 62%),radial-gradient(120% 90% at 100% 100%,rgba(255,255,255,.09),transparent 55%),linear-gradient(rgba(255,255,255,.075),rgba(255,255,255,.03));--gs:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.6),inset -1px -1px 0 -.5px rgba(255,255,255,.22),inset 0 0 34px rgba(255,255,255,.07),0 24px 48px -18px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.18)}
+.hero,.hh,main>section,.cats,.chips span,.apicfg,.st div,#hz-home .hc,#hz-side,#hz-login form,#hz-burger,#hz-homebtn{-webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.1);backdrop-filter:blur(22px) saturate(210%) brightness(1.1);border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.38);border-left-color:rgba(255,255,255,.3)}
+.cats{border-radius:999px;box-shadow:var(--gs),0 0 0 .5px rgba(0,0,0,.25)}
+.tabs button svg,.tabs button .tile{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 52%),var(--g)}
+button{transition:transform .6s var(--sp),box-shadow .45s,filter .3s,background .45s,color .3s}
+button:active{transform:scale(.96);transition-duration:.14s}
+.tabs button svg,.tabs button .tile{transition:transform .65s var(--sp),box-shadow .5s}
+.tabs button:active svg,.tabs button:active .tile{transform:scale(.9);transition-duration:.14s}
+.cats button{transition:background .55s var(--sp),color .3s,transform .55s var(--sp),box-shadow .5s}
+.pencet{outline:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 4px rgba(10,132,255,.18)!important;transform:scale(.96)!important}
+.tabs button.pencet{box-shadow:none!important;transform:none!important}
+.riak{background:rgba(255,255,255,.26);animation-duration:.85s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -3532,8 +3547,8 @@ show('vec');
 <script>
 /* ===== ISI DI SINI: akun pembuat (url kosong = kartu tampil tanpa link) ===== */
 window.HZ_SOSMED={
- tt:{nama:'Belum diisi',url:''},   /* contoh url: https://www.tiktok.com/@namakamu */
- wa:{nama:'Belum diisi',url:''},   /* contoh url: https://wa.me/628123456789 */
+ tt:{nama:'@ceotoolsfree',url:'https://www.tiktok.com/@ceotoolsfree'},   /* contoh url: https://www.tiktok.com/@namakamu */
+ wa:{nama:'+62 889-9460-8866',url:'https://wa.me/6288994608866'},   /* contoh url: https://wa.me/628123456789 */
  yt:{nama:'Belum diisi',url:''}    /* contoh url: https://www.youtube.com/@namakamu */
 };
 (function(){
@@ -3587,6 +3602,13 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 var h=document.createElement('button');h.id='hz-homebtn';h.type='button';h.textContent='‹ Beranda';h.onclick=function(){document.querySelector('[data-m=home]').click()};document.body.append(h);
 var hh=document.querySelector('.hh'),lk=document.createElement('div'),d=document.createElement('small'),c=document.createElement('b');lk.className='lock';lk.append(d,c);hh.prepend(lk);
 function tick(){var n=new Date();d.textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});c.textContent=n.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':')}tick();setInterval(tick,15000);
+})();
+</script>
+<script>
+(function(){
+var G='.hero,.hh,main>section,.cats,.hc,#hz-side,.st div,#hz-homebtn,#hz-login form,#hz-burger';
+function L(e){var g=e.target.closest&&e.target.closest(G);if(!g)return;var r=g.getBoundingClientRect();g.style.setProperty('--lx',e.clientX-r.left+'px');g.style.setProperty('--ly',e.clientY-r.top+'px')}
+addEventListener('pointermove',L,{passive:true});addEventListener('pointerdown',L,{passive:true});
 })();
 </script>
 </body>
