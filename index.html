@@ -493,7 +493,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 #hz-home .cdots button{position:relative;overflow:hidden}
 #hz-home .cdots button[aria-current=true]{width:30px;box-shadow:0 0 12px rgba(167,139,250,.55)}
 #hz-home .cdots button[aria-current=true]::after{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a78bfa)}
-#hz-home .cdots.run button[aria-current=true]::after{transform-origin:left;animation:dotfill 5s linear forwards}
+#hz-home .cdots.run button[aria-current=true]::after{transform-origin:left;animation:dotfill 3s linear forwards}
 @keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .chint{text-align:center;margin:8px 0 0;font-size:.74rem;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.hd h2 em{animation:none}}
@@ -4827,7 +4827,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 (function(){
 var car=document.getElementById('hh-car'),dotsBox=document.getElementById('hh-dots'),dots=[].slice.call(document.querySelectorAll('#hh-dots button')),hint=document.getElementById('hh-hint'),home=document.getElementById('hz-home');
 if(!car||!dots.length)return;
-var n=dots.length,GAP=14,DELAY=5000,timer=0,hover=false;
+var n=dots.length,GAP=14,DELAY=3000,timer=0,hover=false;
 function cur(){return Math.max(0,Math.min(n-1,Math.round(car.scrollLeft/Math.max(1,car.clientWidth+GAP))))}
 function mark(){var i=cur();dots.forEach(function(d,k){d.setAttribute('aria-current',String(k===i))});
   if(hint)hint.textContent=i===0?'Geser ke kanan untuk download aplikasi →':'← Geser kembali ke beranda'}
