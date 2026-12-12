@@ -541,6 +541,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-iqc" aria-selected="false"><span>📱 IQC</span></button>
 <button role="tab" id="t-ai" aria-selected="false"><span>🤖 Tanya AI</span></button>
 <button role="tab" id="t-gm" aria-selected="false"><span>🎮 Mini Game</span></button>
+<button role="tab" id="t-pw" aria-selected="false"><span>🔑 Password</span></button>
 </nav>
 <section id="p-draw">
   <div class="three"><button id="undo">Urungkan</button><button id="redo">Ulangi</button><button id="clear">Kosongkan</button></div>
@@ -1214,6 +1215,23 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <button id="vw-copy" class="alt">Salin kode SVG</button>
   <button id="vw-xml" class="alt">Lanjut ke SVG ke XML</button>
   <p id="vw-info" role="status"></p>
+</section>
+<section id="p-pw" hidden>
+<div class="iq-hero"><div><small>▰ SECURITY TOOL</small><h2>Password Generator</h2><p>Buat password kuat dengan kontrol keamanan. Diacak lokal di perangkatmu, tidak dikirim ke mana pun.</p></div><span class="iq-ic" aria-hidden="true">🔑</span></div>
+<label for="pw-len">Panjang: <output id="pw-lv">14</output></label>
+<input type="range" id="pw-len" min="6" max="64" value="14">
+<label class="check"><input type="checkbox" id="pw-up" checked>Huruf besar (A-Z)</label>
+<label class="check"><input type="checkbox" id="pw-lo" checked>Huruf kecil (a-z)</label>
+<label class="check"><input type="checkbox" id="pw-nu" checked>Angka (0-9)</label>
+<label class="check"><input type="checkbox" id="pw-sy" checked>Simbol (!@#$%^&amp;*)</label>
+<label class="check"><input type="checkbox" id="pw-am">Hindari karakter mirip (O/0, l/1/I)</label>
+<button id="pw-go">🛡️ Generate</button>
+<div id="pw-box" style="margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)">
+<div id="pw-out" aria-live="polite" style="font:600 1.1rem/1.4 ui-monospace,Consolas,monospace;text-align:center;word-break:break-all;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)">-</div>
+<div style="height:6px;border-radius:99px;background:var(--line);margin:12px 0 6px;overflow:hidden"><i id="pw-bar" style="display:block;height:100%;width:0;border-radius:99px;transition:width .3s,background .3s"></i></div>
+<p id="pw-st" role="status" style="margin:0;font-size:.8rem;text-align:center"></p>
+<button id="pw-copy" class="alt">Salin</button>
+</div>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -4723,5 +4741,47 @@ $('ak-yd').onclick=function(){dl('build-apk.yml',new Blob([WF],{type:'text/yaml'
 })();
 </script>
 
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SEC=$('p-pw'),TAB=$('t-pw'),last='';
+var SET={up:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',lo:'abcdefghijklmnopqrstuvwxyz',nu:'0123456789',sy:'!@#$%^&*()-_=+[]{};:,.?/~'};
+var MIRIP=/[O0Il1|]/g;
+function rnd(n){var m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=m);return a[0]%n}
+function gen(){
+  var L=+$('pw-len').value,pools=[];
+  ['up','lo','nu','sy'].forEach(function(k){if($('pw-'+k).checked){var t=SET[k];if($('pw-am').checked)t=t.replace(MIRIP,'');if(t)pools.push(t)}});
+  if(!pools.length){$('pw-out').textContent='Pilih minimal satu jenis karakter';$('pw-st').textContent='';$('pw-bar').style.width='0';last='';return}
+  var all=pools.join(''),r=[];
+  pools.forEach(function(p){r.push(p[rnd(p.length)])});
+  while(r.length<L)r.push(all[rnd(all.length)]);
+  r=r.slice(0,Math.max(L,pools.length));
+  for(var i=r.length-1;i>0;i--){var j=rnd(i+1),t=r[i];r[i]=r[j];r[j]=t}
+  last=r.join('');$('pw-out').textContent=last;kuat(last.length,all.length);
+  $('pw-copy').textContent='Salin';
+}
+function kuat(l,n){
+  var bit=l*Math.log2(n),a,w,c;
+  if(bit<40){a='Lemah';w=25;c='#ff453a'}else if(bit<60){a='Cukup';w=50;c='#ff9f0a'}else if(bit<80){a='Kuat';w=75;c='#ffd60a'}else{a='Sangat kuat';w=100;c='#30d158'}
+  $('pw-bar').style.width=w+'%';$('pw-bar').style.background=c;$('pw-st').textContent=a+' · ±'+Math.round(bit)+' bit entropi';
+}
+$('pw-len').addEventListener('input',function(){$('pw-lv').textContent=this.value;gen()});
+['up','lo','nu','sy','am'].forEach(function(k){$('pw-'+k).addEventListener('change',gen)});
+$('pw-go').onclick=gen;
+$('pw-copy').onclick=function(){
+  var b=this;if(!last)return;
+  function ok(){b.textContent='Tersalin ✓'}
+  function fb(){var t=document.createElement('textarea');t.value=last;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')?ok():b.textContent='Gagal menyalin'}catch(e){b.textContent='Gagal menyalin'}t.remove()}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(last).then(ok,fb);else fb();
+};
+/* pindah tab (mandiri, sama seperti tool lain) */
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true');if(!last)gen()});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-pw')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
+})();
+</script>
 </body>
 </html>
