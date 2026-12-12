@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#03060f">
+<script>
+/* Tema terang/gelap: dipasang sebelum halaman tampil supaya tidak berkedip.
+   DEFAULT: 'dark' | 'light' | 'system' (dipakai kalau pengunjung belum pernah memilih) */
+(function(){var DEFAULT='dark',t=null;try{t=localStorage.getItem('vk_theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=DEFAULT==='system'?(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):(DEFAULT==='light'?'light':'dark')}
+document.documentElement.dataset.theme=t;
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#eef3fc':'#03060f'})();
+</script>
 <meta name="author" content="RaihanAF">
 <title>Vektora: Studio SVG untuk Alight Motion</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 3l25 14.500v29L32 61 7 46.500v-29z' fill='url(%23g)'/%3E%3Cpath d='M17 17l15 30 15-30' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -114,13 +122,76 @@ button:focus:not(:focus-visible),summary:focus:not(:focus-visible),a:focus:not(:
 #bh-cv,#pl-cv{touch-action:auto}
 #p-pal .pv{cursor:crosshair}
 
-.vv{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.62rem;font-weight:900;letter-spacing:.1em;font-style:normal;color:#fff;background:linear-gradient(135deg,var(--accent),#b30f27);box-shadow:0 0 10px var(--glow);vertical-align:middle}
-.tabs button[aria-selected=true] .vv{background:rgba(255,255,255,.25);box-shadow:none}
-#p-dp .dp-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;margin-top:6px;border:1px solid var(--line);border-radius:12px;font-size:.8rem;color:var(--soft)}
+.tabs button[aria-selected=true] #p-dp .dp-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;margin-top:6px;border:1px solid var(--line);border-radius:12px;font-size:.8rem;color:var(--soft)}
 #p-dp .dp-r a{color:var(--accent2);font-weight:700;text-decoration:none;word-break:break-all}
 #dp-st.err{color:#ff8d98}
 #dp-st{white-space:pre-line}
 #dp-done .lk{margin-top:14px}
+
+#p-fh .fh-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:12px;font-size:.8rem;color:var(--soft)}
+#p-fh .fh-r>div{min-width:0;flex:1}
+#p-fh .fh-r b{display:block;color:var(--ink);word-break:break-all}
+#p-fh .fh-r a{display:block;margin-top:3px;color:var(--accent2);font-weight:700;text-decoration:none;word-break:break-all}
+#p-fh .fh-r button{flex:none;width:auto;margin:0;padding:8px 12px;font-size:.78rem}
+#fh-st{white-space:pre-line}#fh-st.err{color:#ff8d98}
+
+#p-dp [hidden],#p-fh [hidden]{display:none!important}
+.dp-pf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dp-pf button{margin:0;padding:12px 4px;border-radius:14px;background:rgba(255,255,255,.03);color:var(--soft);border:1px solid var(--line);box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;font-size:.86rem}
+.dp-pf button small{font-size:.64rem;font-weight:600;opacity:.8;letter-spacing:.02em}
+.dp-pf button[aria-pressed=true]{color:var(--ink);background:rgba(255,45,70,.16);border-color:var(--accent)}
+.dp-dz{display:grid;place-items:center;gap:4px;text-align:center;padding:22px 14px;border:1.5px dashed var(--accent);border-radius:16px;background:rgba(255,45,70,.06);color:var(--soft);font-size:.86rem;cursor:pointer;transition:background .2s,transform .2s}
+.dp-dz b{color:var(--ink);font-size:.95rem}
+.dp-dz.on{background:rgba(255,45,70,.18);transform:scale(1.01)}
+.dp-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
+.dp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.dp-fl{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--soft);margin-top:6px;word-break:break-all}
+details.dp-dt{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:2px 12px}
+details.dp-dt summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:.84rem;color:var(--soft)}
+#dp-done .alt{margin-top:8px}
+
+#p-ck [hidden],#ck-chip[hidden]{display:none!important}
+#ck-chip{cursor:pointer;color:var(--ink);user-select:none}
+#ck-chip::before{display:none}
+#ck-chip.on{border-color:var(--accent2);color:var(--accent2)}
+.ck-top{display:flex;gap:16px;align-items:center;padding:16px;border-radius:22px;border:1px solid var(--line);background:radial-gradient(120% 140% at 0 0,rgba(255,122,69,.22),transparent 60%),var(--panel2)}
+.ck-ring{position:relative;flex:none;width:116px;height:116px}
+.ck-ring svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.ck-ring .bg{stroke:rgba(255,255,255,.09)}
+.ck-ring .fg{transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ck-num{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;line-height:1}
+.ck-num .fl{font-size:1.25rem;filter:grayscale(1);opacity:.55;transition:filter .4s,opacity .4s}
+.ck-num.on .fl{filter:none;opacity:1}
+.ck-num b{font-size:2.1rem;font-weight:900;margin-top:2px}
+.ck-num small{font-size:.62rem;letter-spacing:.16em;color:var(--soft);margin-top:3px}
+.ck-hi{min-width:0}
+.ck-hi h2{margin:0;font-size:1.12rem;line-height:1.25;font-weight:900;word-break:break-word}
+.ck-hi h2 em{font-style:normal;color:var(--accent2)}
+.ck-tag{display:inline-block;margin-top:7px;padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--soft)}
+.ck-hi p{margin:8px 0 0;font-size:.82rem;line-height:1.45}
+#ck-go{margin-top:14px}
+#ck-go:disabled{opacity:1;filter:none;background:rgba(255,255,255,.05);color:var(--soft);border:1px solid var(--line);box-shadow:none}
+#ck-msg{min-height:1.4em;margin:8px 0 0;text-align:center;font-weight:700;color:var(--accent2)}
+.ck-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+.ck-d{display:grid;justify-items:center;gap:6px;padding:9px 0;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:.66rem;font-weight:700;color:var(--soft)}
+.ck-d i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.72rem;border:1.5px dashed var(--line);color:var(--soft)}
+.ck-d.on i{border:0;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 0 12px var(--glow)}
+.ck-d.td{border-color:var(--accent);color:var(--ink)}
+.ck-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.ck-st div{padding:12px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:center}
+.ck-st b{display:block;font-size:1.35rem;font-weight:900;line-height:1.1}
+.ck-st small{display:block;margin-top:4px;font-size:.66rem;color:var(--soft)}
+.ck-bd{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:6px}
+.ck-b{text-align:center;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);opacity:.5;filter:grayscale(1);transition:opacity .3s,filter .3s}
+.ck-b.on{opacity:1;filter:none;border-color:var(--accent);background:rgba(255,45,70,.08)}
+.ck-b span{display:block;font-size:1.6rem}
+.ck-b b{display:block;margin-top:4px;font-size:.78rem}
+.ck-b small{display:block;margin-top:2px;font-size:.66rem;color:var(--soft)}
+#ck-rs{margin-top:16px}
+@keyframes ckpop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ck-pop{animation:ckpop .7s ease}
+@media (prefers-reduced-motion:reduce){.ck-pop{animation:none}.ck-ring .fg{transition:none}}
+@media (max-width:380px){.ck-top{flex-direction:column;text-align:center}}
 </style>
 <style>
 :root{--bg:#070102;--panel:rgba(24,6,10,.82);--panel2:rgba(48,10,18,.75);--line:#5c1824}
@@ -533,6 +604,131 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 @media (max-width:420px){.pro{flex-direction:column;text-align:center}.pro .em{flex-direction:column;align-items:stretch}.pro .em a{text-align:center}}
 @media (prefers-reduced-motion:reduce){.pro .av,.pro .av>span{animation:none}}
 </style>
+<style id="vk-theme-css">
+/* ===================================================================
+   SWITCH TEMA GELAP / TERANG
+   =================================================================== */
+:root{--vk-sp:cubic-bezier(.34,1.45,.5,1)}
+
+/* ---------- Tombol switch ---------- */
+.vk-sw{--seg:42px;--h:38px;--vk-on:#c4b5fd;--vk-off:#8ea6c8;position:relative;display:inline-grid;grid-template-columns:repeat(2,var(--seg));padding:4px;border-radius:16px;background:var(--panel);border:1px solid rgba(34,211,238,.4);box-shadow:0 0 24px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);isolation:isolate}
+.vk-sw::before{content:"";position:absolute;z-index:-1;top:4px;left:4px;width:var(--seg);height:var(--h);border-radius:12px;background:linear-gradient(135deg,rgba(167,139,250,.38),rgba(34,211,238,.2));box-shadow:inset 0 0 0 1px rgba(196,181,253,.4),0 6px 16px -8px rgba(124,58,237,.7);transition:transform .55s var(--vk-sp),background .4s,box-shadow .4s}
+html[data-theme="dark"] .vk-sw::before{transform:translateX(var(--seg))}
+html[data-theme="light"] .vk-sw::before{transform:none}
+.vk-sw .vk-o{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:var(--seg);height:var(--h);border-radius:12px;cursor:pointer;color:var(--vk-off);transition:color .35s;-webkit-tap-highlight-color:transparent;margin:0!important;animation:none!important;filter:none!important;box-shadow:none!important;transform:none!important;background:none!important;overflow:visible}
+.vk-sw .vk-o[aria-checked="true"]{color:var(--vk-on)}
+.vk-sw .vk-o:focus-visible{outline:2px solid var(--accent2)!important;outline-offset:1px}
+.vk-sw .vk-o.pencet{outline:0!important}
+.vk-sw .riak{display:none}
+.vk-o svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--vk-sp)}
+.vk-o:active svg{transform:scale(.82)}
+.vk-sun .vk-rays{transform-origin:12px 12px;transition:transform .8s var(--vk-sp),opacity .4s}
+.vk-sun .vk-core{transform-origin:12px 12px;transition:transform .6s var(--vk-sp)}
+.vk-o[aria-checked="true"] .vk-rays{transform:rotate(90deg)}
+.vk-o[aria-checked="true"] .vk-core{transform:scale(1.18)}
+.vk-o[aria-checked="false"] .vk-rays{transform:rotate(-30deg);opacity:.75}
+.vk-moon .vk-crescent{transform-origin:12px 12px;transition:transform .7s var(--vk-sp)}
+.vk-o[aria-checked="true"] .vk-crescent{transform:rotate(-18deg) scale(1.1)}
+.vk-o[aria-checked="false"] .vk-crescent{transform:rotate(14deg)}
+#vk-theme{position:fixed;top:12px;right:12px;z-index:58}
+body:has(#hz-login:not([hidden])) #vk-theme{z-index:110}
+#hz-login{padding-top:72px}
+#hz-homebtn{right:calc(12px + 94px + 8px)}
+.vk-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:8px 8px 8px 12px;border:1px solid rgba(34,211,238,.28);border-radius:14px}
+.vk-row>span{font-size:.82rem;font-weight:600;color:var(--ink)}
+.vk-row .vk-sw{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.03)}
+@media (max-width:360px){.vk-sw{--seg:38px;--h:34px}#hz-homebtn{right:calc(12px + 86px + 6px);padding:0 12px}}
+
+/* ---------- Transisi pergantian tema ---------- */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal;display:block}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+html.vk-fade,html.vk-fade *,html.vk-fade *::before,html.vk-fade *::after{transition:background-color .45s ease,border-color .45s ease,color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease!important}
+
+/* ===================================================================
+   TEMA TERANG
+   =================================================================== */
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#eef3fc;--panel:rgba(255,255,255,.86);--panel2:rgba(234,241,255,.95);
+ --ink:#0e1a36;--soft:#4b5f86;--line:#cdd8ee;
+ --accent:#0e7490;--accent2:#6d28d9;--on:#fff;--glow:rgba(79,70,229,.26);
+ --ai:linear-gradient(135deg,#0e7490,#4f46e5 58%,#7c3aed);
+}
+html[data-theme="light"] body::before{background:radial-gradient(60% 40% at 10% -5%,rgba(34,211,238,.3),transparent 70%),radial-gradient(55% 40% at 100% 10%,rgba(139,92,246,.2),transparent 70%),radial-gradient(70% 40% at 50% 112%,rgba(59,130,246,.16),transparent 70%),linear-gradient(rgba(30,58,120,.055) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(30,58,120,.055) 1px,transparent 1px) 0 0/32px 32px}
+html[data-theme="light"]::before{background:radial-gradient(circle,rgba(34,211,238,.24),transparent 65%)}
+html[data-theme="light"]::after{background:radial-gradient(circle,rgba(139,92,246,.18),transparent 65%)}
+
+/* switch di tema terang (mengikuti gambar referensi) */
+html[data-theme="light"] .vk-sw{--vk-on:#6d28d9;--vk-off:#4a4a78;background:#fff;border-color:#e2e8f6;box-shadow:0 8px 24px -10px rgba(60,40,130,.4)}
+html[data-theme="light"] .vk-sw::before{background:#dccffa;box-shadow:inset 0 0 0 1px rgba(124,58,237,.18)}
+html[data-theme="light"] .vk-row{border-color:var(--line)}
+html[data-theme="light"] .vk-row .vk-sw{background:#fff;box-shadow:none}
+
+/* kartu & panel */
+html[data-theme="light"] main>section{box-shadow:0 18px 50px -30px rgba(30,58,120,.4),inset 0 1px 0 rgba(255,255,255,.95)}
+html[data-theme="light"] :is(#preview,.pv){border-color:var(--line);box-shadow:0 14px 36px -24px rgba(30,58,120,.35)}
+html[data-theme="light"] .hh,html[data-theme="light"] .hd,html[data-theme="light"] .pro{box-shadow:0 24px 60px -36px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme="light"] .v2-wrap{background:rgba(30,58,120,.06)}
+
+/* isian tipis yang tadinya putih transparan */
+html[data-theme="light"] :is(.chips span,.check,.apicfg,.dp-pf button:not([aria-pressed=true]),.ck-d,.ck-st div,.ck-b:not(.on),.st div,#vw-layers,.pf-stats div,.pf-b:not(.pri),.pf-prev,.pf-sw button,.pf-dev span,.iq-st,.iq-st button,.iq-op button:not([aria-pressed=true])){background:rgba(30,58,120,.045)}
+html[data-theme="light"] .dp-bar{background:rgba(30,58,120,.1)}
+html[data-theme="light"] .ck-ring .bg{stroke:rgba(30,58,120,.12)}
+html[data-theme="light"] #ck-go:disabled{background:rgba(30,58,120,.06)}
+html[data-theme="light"] #hz-home .cdots button{background:rgba(30,58,120,.22)}
+html[data-theme="light"] [style*="rgba(255,255,255,.02)"]{background:rgba(30,58,120,.045)!important}
+
+/* teks pucat yang dibuat untuk latar gelap */
+html[data-theme="light"] :is(.hello,.mq span,.tg span,.hd .dchips span,.pro .em a,output,#hz-msg,.foot b,#hz-side h3,#hz-side .hz-t button:last-child){color:#0e7490}
+html[data-theme="light"] :is(.hd .kick,.pro .tag){color:#6d28d9;border-color:rgba(109,40,217,.35);background:rgba(124,58,237,.1)}
+html[data-theme="light"] .st b{color:var(--ink)}
+html[data-theme="light"] :is(#dp-st.err,#fh-st.err){color:#be123c}
+html[data-theme="light"] [style*="color:#22d3ee"]{color:#0e7490!important}
+html[data-theme="light"] .chips span[style*="ffb347"]{color:#b45309!important}
+html[data-theme="light"] h1 em,html[data-theme="light"] .ht .g,html[data-theme="light"] .hd:not(.warn) h2 em{background-image:linear-gradient(90deg,#0e7490,#6d28d9,#0e7490)}
+html[data-theme="light"] .hd.warn .kick{color:#be123c;border-color:rgba(225,29,72,.4);background:rgba(225,29,72,.08)}
+html[data-theme="light"] .hd.warn .dchips span{color:#be123c;border-color:rgba(225,29,72,.3);background:rgba(225,29,72,.06)}
+html[data-theme="light"] .hd.warn h2 em{background-image:linear-gradient(90deg,#e11d48,#ea580c,#e11d48)}
+html[data-theme="light"] .orb i{border-color:rgba(14,116,144,.5)}
+html[data-theme="light"] .orb i:nth-child(2){border-color:rgba(109,40,217,.45)}
+html[data-theme="light"] .orb i::before{background:#0891b2;box-shadow:0 0 14px #06b6d4}
+html[data-theme="light"] .orb i:nth-child(2)::before{background:#8b5cf6;box-shadow:0 0 14px #7c3aed}
+
+/* menu samping, login, game */
+html[data-theme="light"] #hz-side{background:rgba(255,255,255,.95);border-right-color:rgba(14,116,144,.5)}
+html[data-theme="light"] #hz-shade{background:rgba(14,26,54,.38)}
+html[data-theme="light"] #hz-side [data-m=hapus]{color:#be123c;border-color:rgba(225,29,72,.4)}
+html[data-theme="light"] #hz-side .hz-t button:first-child,html[data-theme="light"] #hz-side [data-m]{border-color:rgba(14,116,144,.3)}
+html[data-theme="light"] #hz-side [data-m=hapus]{border-color:rgba(225,29,72,.4)}
+html[data-theme="light"] #hz-login{background:radial-gradient(circle at 50% 20%,rgba(34,211,238,.32),rgba(238,243,252,.97) 70%)}
+html[data-theme="light"] #hz-login form{background:#fff;box-shadow:0 24px 60px -24px rgba(79,70,229,.5)}
+html[data-theme="light"] #qt-box{background:linear-gradient(135deg,#dbeafe,#ede9fe);border-color:#c7d2fe}
+html[data-theme="light"] #gm-end{background:rgba(255,255,255,.92)}
+html[data-theme="light"] #gm-end h2{text-shadow:0 0 22px rgba(124,58,237,.35)}
+html[data-theme="light"] :is(#iqc-c,#gm-c){box-shadow:0 18px 44px -18px rgba(79,70,229,.45)}
+
+/* profil */
+html[data-theme="light"] .pf-sheet{background:linear-gradient(180deg,#f7f9ff,#e9efff);border-color:rgba(14,116,144,.35)}
+html[data-theme="light"] .pf-foot{background:linear-gradient(transparent,#e9efff 28%)}
+html[data-theme="light"] .pf-scrim{background:rgba(14,26,54,.42)}
+html[data-theme="light"] #pf-toast{background:#fff}
+html[data-theme="light"] .pf-av{background-color:#e5ecff;border-color:#fff}
+html[data-theme="light"] .pf-cam{border-color:#fff}
+html[data-theme="light"] .pf-b.dng{color:#be123c;border-color:rgba(225,29,72,.4)}
+html[data-theme="light"] .pf-dev .on{color:#15803d}
+html[data-theme="light"] .pf-dev .off{color:#be123c}
+
+/* Tanya AI */
+html[data-theme="light"] #p-ai{background:#f4f7ff;color:var(--ink)}
+html[data-theme="light"] .msg.u{background:#e0e7ff}
+html[data-theme="light"] .msg.a,html[data-theme="light"] .c-box{background:#fff}
+html[data-theme="light"] .msg pre{background:#eef2fb;color:var(--ink)}
+html[data-theme="light"] #p-ai .msg button,html[data-theme="light"] .c-bot small{color:var(--soft)}
+html[data-theme="light"] :is(.c-top,.c-box,.msg.a),html[data-theme="light"] #p-ai #ai-tips button{border-color:var(--line)}
+
+@media (prefers-reduced-motion:reduce){.vk-sw::before,.vk-o svg,.vk-rays,.vk-core,.vk-crescent{transition:none!important}}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -543,10 +739,12 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <label class="check"><input type="checkbox" id="hz-rem" checked>Ingat saya</label>
 <button value="in">Masuk</button><button value="up">Daftar akun baru</button><p id="hz-msg" role="status"></p></form></div>
 <button id="hz-burger" aria-label="Buka menu">☰</button><div id="hz-shade" hidden></div>
+<div class="vk-sw" id="vk-theme" data-vk></div>
 <aside id="hz-side" aria-label="Menu"><h2 id="hz-hi"></h2><p id="hz-info"></p>
 <input id="hz-cari" placeholder="Cari tools..." aria-label="Cari tools">
 <h3>Tools (☆ = favorit)</h3><div id="hz-list"></div>
 <h3>Catatan pribadi</h3><textarea id="hz-note" placeholder="Tersimpan otomatis"></textarea>
+<h3>Tampilan</h3><div class="vk-row"><span>Mode terang / gelap</span><div class="vk-sw" data-vk></div></div>
 <h3>Menu</h3><button data-m="home">🏠 Beranda</button><button data-m="anim">Animasi latar: nyala/mati</button><button data-m="full">Layar penuh</button><button data-m="share">Bagikan web</button><button data-m="top">Ke atas</button>
 <h3>Akun</h3><input id="hz-new" type="password" placeholder="Password baru (min. 6)" aria-label="Password baru"><button data-m="pass">Ganti password</button><button data-m="out">Logout</button><button data-m="hapus">Hapus akun</button><p id="hz-st" role="status"></p></aside>
 <div id="hz-home" hidden>
@@ -596,7 +794,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="url(#rg)"/><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.500"/><path d="M17 17l15 30 15-30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div><span class="by">by RaihanAF</span><h1>Vektora <em>untuk Alight Motion</em></h1><p>Gambar, raster ke SVG, SVG ke XML, dan hapus latar dalam satu tempat.</p></div>
 </header>
-<div class="chips"><span>Mode online</span><span>Siap Alight Motion</span><span id="net-chip">Mengecek koneksi...</span></div>
+<div class="chips"><span>Mode online</span><span>Siap Alight Motion</span><span id="net-chip">Mengecek koneksi...</span><span id="ck-chip" role="button" tabindex="0" aria-label="Buka check-in harian">🔥 0 hari</span></div>
 <div id="cats" class="cats" aria-label="Kategori tools"><button type="button" data-k="vec" aria-pressed="false">🎨 Vector dan Gambar</button><button type="button" data-k="am" aria-pressed="false">🎬 Alight Motion</button><button type="button" data-k="util" aria-pressed="false">🧰 Utilitas</button><button type="button" data-k="ai" aria-pressed="false">🤖 AI dan Hiburan</button></div>
 <nav class="tabs" role="tablist" data-grp="vec" aria-label="Vector dan gambar">
 <button role="tab" id="t-draw" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Gambar</span></button>
@@ -620,12 +818,15 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-kf" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 9-6 9-6-9z"/><path d="M3 12h3M18 12h3"/></svg><span>Keyframe Gen</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="util" aria-label="Utilitas">
+<button role="tab" id="t-ck" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>Check-in</span></button>
+
 <button role="tab" id="t-qr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>QR Code</span></button>
 <button role="tab" id="t-dl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Unduh Video</span></button>
 <button role="tab" id="t-sl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></svg><span>Bypass Link</span></button>
 <button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button>
 <button role="tab" id="t-yt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a4 4 0 014-4h10a4 4 0 014 4 4 4 0 01-4 4H7a4 4 0 01-4-4z"/><path d="M10 9.500v5l4.500-2.500z"/></svg><span>YouTube</span></button>
-<button role="tab" id="t-dp" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Deploy Web <b class="vv">VVIP</b></span></button>
+<button role="tab" id="t-dp" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Deploy Web</span></button>
+<button role="tab" id="t-fh" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg><span>File Hosting</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="ai" aria-label="AI dan hiburan">
 <button role="tab" id="t-qt" aria-selected="false"><span>❝ Quotes</span></button>
@@ -1199,27 +1400,77 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 </section>
 
 <section id="p-dp" hidden>
-<div class="iq-hero"><div><small>▰ DEPLOY</small><h2>Deploy &amp; Update Web <b class="vv">VVIP</b></h2><p>Deploy ke Vercel atau Netlify, atau update project yang sudah ada.</p></div><span class="iq-ic" aria-hidden="true">🚀</span></div>
+<div class="iq-hero"><div><small>▰ DEPLOY</small><h2>Deploy Web</h2><p>Kirim web ke GitHub (auto-deploy), Vercel, atau Netlify. Bisa project baru atau update.</p></div><span class="iq-ic" aria-hidden="true" style="color:var(--accent)"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span></div>
 <label>Platform</label>
-<div class="iq-op" id="dp-pf"><button type="button" aria-pressed="true" data-p="vercel">▲ Vercel</button><button type="button" aria-pressed="false" data-p="netlify">◆ Netlify</button></div>
-<label for="dp-t">Token akses</label>
+<div class="dp-pf" id="dp-pf"><button type="button" aria-pressed="true" data-p="github"><b>GitHub</b><small>Auto-deploy</small></button><button type="button" aria-pressed="false" data-p="vercel"><b>▲ Vercel</b><small>Langsung</small></button><button type="button" aria-pressed="false" data-p="netlify"><b>◆ Netlify</b><small>Langsung</small></button></div>
+<label for="dp-t" id="dp-tl">Token</label>
 <input id="dp-t" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Tempel token API">
 <p id="dp-th"></p>
 <label class="check"><input type="checkbox" id="dp-rm">Ingat token di perangkat ini</label>
+<div id="dp-gh">
+<label for="dp-rp">Repo tujuan (pemilik/nama)</label>
+<input id="dp-rp" list="dp-rl" autocapitalize="none" spellcheck="false" placeholder="username/nama-repo"><datalist id="dp-rl"></datalist>
+<button type="button" class="alt" id="dp-lr">Muat repo saya</button>
+<div class="row"><div><label for="dp-br">Branch</label><input id="dp-br" autocapitalize="none" spellcheck="false" placeholder="otomatis (utama)"></div><div><label for="dp-fd">Folder tujuan</label><input id="dp-fd" autocapitalize="none" spellcheck="false" placeholder="kosong = akar repo"></div></div>
+<label for="dp-lv">Alamat situs live (opsional)</label><input id="dp-lv" type="url" autocapitalize="none" spellcheck="false" placeholder="https://situsmu.vercel.app">
+<label for="dp-cm">Pesan commit</label><input id="dp-cm" maxlength="100" value="Update web via Vektora">
+<label class="check"><input type="checkbox" id="dp-sy">Hapus file lama di folder tujuan yang tidak ada di pilihanku (hati-hati)</label>
+</div>
 <div id="dp-tw"><label for="dp-tm">Team ID Vercel (opsional)</label><input id="dp-tm" autocapitalize="none" spellcheck="false" placeholder="team_xxx, kosongkan untuk akun pribadi"></div>
+<div id="dp-tj">
 <label>Tujuan</label>
 <div class="iq-op" id="dp-md"><button type="button" aria-pressed="true" data-m="new">Project baru</button><button type="button" aria-pressed="false" data-m="upd">Update project lama</button></div>
 <div id="dp-new"><label for="dp-n">Nama project</label><input id="dp-n" maxlength="50" autocapitalize="none" spellcheck="false" placeholder="contoh: webku"></div>
 <div id="dp-old" hidden><label for="dp-s">Project yang diupdate</label><select id="dp-s"><option value="">Muat daftar dulu</option></select><button type="button" class="alt" id="dp-ld">Muat daftar project</button></div>
-<label for="dp-f">File web (boleh banyak)</label><input type="file" id="dp-f" multiple>
-<label for="dp-d">Atau pilih satu folder proyek</label><input type="file" id="dp-d" webkitdirectory>
-<label for="dp-z">Atau file ZIP situs</label><input type="file" id="dp-z" accept=".zip,application/zip">
-<label for="dp-c">Atau tempel kode HTML (jadi index.html)</label><textarea id="dp-c" placeholder="&lt;!DOCTYPE html&gt;..." spellcheck="false"></textarea>
-<p id="dp-i"></p>
-<label class="check" id="dp-mw"><input type="checkbox" id="dp-mg">Update sebagian (Netlify): file lama yang tidak kamu pilih tetap dipakai</label>
-<button type="button" id="dp-go" class="iq-go">🚀 Deploy sekarang</button><p id="dp-st" role="status"></p>
-<div id="dp-done" hidden><a class="lk" id="dp-lk" target="_blank" rel="noopener noreferrer"></a><button type="button" class="alt" id="dp-cp">Salin link</button></div>
+</div>
+<label>File web</label>
+<div class="dp-dz" id="dp-dz" tabindex="0" role="button" aria-label="Pilih atau tarik file"><span style="font-size:1.6rem" aria-hidden="true">📂</span><b>Tarik file, folder, atau ZIP ke sini</b><span>atau ketuk untuk memilih file</span></div>
+<details class="dp-dt"><summary>Pilihan lain: folder, ZIP, atau tempel HTML</summary>
+<label for="dp-f">File (boleh banyak)</label><input type="file" id="dp-f" multiple>
+<label for="dp-d">Satu folder proyek</label><input type="file" id="dp-d" webkitdirectory>
+<label for="dp-z">File ZIP situs</label><input type="file" id="dp-z" accept=".zip,application/zip">
+<label for="dp-c">Tempel kode HTML (jadi index.html)</label><textarea id="dp-c" placeholder="&lt;!DOCTYPE html&gt;..." spellcheck="false"></textarea>
+</details>
+<p id="dp-i"></p><div class="dp-fl" id="dp-fl"></div>
+<button type="button" class="alt" id="dp-cl">Kosongkan pilihan file</button>
+<label class="check" id="dp-mw"><input type="checkbox" id="dp-mg">Update sebagian: file lama yang tidak kamu pilih tetap dipakai</label>
+<button type="button" id="dp-go" class="iq-go">🚀 Deploy sekarang</button>
+<div class="dp-bar" id="dp-bar" hidden><i id="dp-bi"></i></div>
+<p id="dp-st" role="status"></p>
+<div id="dp-done" hidden><a class="lk" id="dp-lk" target="_blank" rel="noopener noreferrer"></a><a class="lk" id="dp-l2" target="_blank" rel="noopener noreferrer" hidden></a><button type="button" class="alt" id="dp-cp">Salin link</button></div>
 <div id="dp-hw" hidden><label>Riwayat deploy</label><div id="dp-h"></div><button type="button" class="alt" id="dp-hc">Hapus riwayat</button></div>
+</section>
+<section id="p-fh" hidden>
+<div class="iq-hero"><div><small>▰ HOST</small><h2>File Hosting</h2><p>Upload file, dapat link permanen.</p></div><span class="iq-ic" aria-hidden="true">☁️</span></div>
+<label>Metode</label>
+<div class="iq-op" id="fh-mt"><button type="button" aria-pressed="true" data-m="gh">GitHub (permanen)</button><button type="button" aria-pressed="false" data-m="cb">Catbox (tanpa akun)</button></div>
+<div id="fh-gh">
+<p id="fh-gt"></p>
+<label for="fh-tk">Token GitHub</label><input id="fh-tk" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="github_pat_...">
+<label class="check"><input type="checkbox" id="fh-rm">Ingat token di perangkat ini</label>
+<div class="row"><div><label for="fh-rp">Repo (pemilik/nama)</label><input id="fh-rp" autocapitalize="none" spellcheck="false" placeholder="username/hosting-file"></div><div><label for="fh-dr">Folder</label><input id="fh-dr" autocapitalize="none" spellcheck="false" value="files"></div></div>
+</div>
+<p id="fh-ct" hidden>Catbox menerima file sampai 200 MB tanpa akun. Kalau peramban memblokirnya, pakai metode GitHub.</p>
+<label for="fh-f">Pilih file (boleh banyak)</label><input type="file" id="fh-f" multiple>
+<p id="fh-i"></p>
+<button type="button" id="fh-go" class="iq-go">☁️ Upload dan ambil link</button><p id="fh-st" role="status"></p>
+<div id="fh-hw" hidden><label>Link kamu</label><div id="fh-h"></div><div class="row"><button type="button" class="alt" id="fh-ca">Salin semua link</button><button type="button" class="alt" id="fh-hc">Hapus riwayat</button></div></div>
+</section>
+<section id="p-ck" hidden>
+<div class="ck-top">
+<div class="ck-ring" id="ck-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ckg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ff2d46"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="9"/><circle class="fg" id="ck-fg" cx="60" cy="60" r="52" fill="none" stroke="url(#ckg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg><div class="ck-num" id="ck-num"><span class="fl" aria-hidden="true">🔥</span><b id="ck-n">0</b><small>HARI</small></div></div>
+<div class="ck-hi"><h2 id="ck-hi"></h2><span class="ck-tag" id="ck-tag"></span><p id="ck-ds"></p></div>
+</div>
+<button type="button" id="ck-go" class="iq-go">🔥 Check-in hari ini</button>
+<p id="ck-msg" role="status"></p>
+<label>7 hari terakhir</label>
+<div class="ck-wk" id="ck-wk"></div>
+<label>Statistik</label>
+<div class="ck-st"><div><b id="ck-s1">0</b><small>Streak terbaik</small></div><div><b id="ck-s2">0</b><small>Total check-in</small></div><div><b id="ck-s3">0</b><small>Bulan ini</small></div></div>
+<label>Lencana</label>
+<div class="ck-bd" id="ck-bd"></div>
+<p>Data check-in tersimpan di perangkat ini saja, terpisah untuk tiap akun login. Menghapus data browser akan mengatur ulang streak.</p>
+<button type="button" class="alt" id="ck-rs">Atur ulang data check-in</button>
 </section>
 <section id="p-apk" hidden>
 <div class="iq-hero"><div><small>▰ APK BUILDER</small><h2>HTML ke APK</h2><p>Ubah web HTML-mu jadi proyek aplikasi Android siap build.</p></div><span class="iq-ic" aria-hidden="true">📦</span></div>
@@ -2989,7 +3240,7 @@ side.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(
  if(m==='hapus'){if(b.dataset.yakin){delete a[user];set('hz_akun',a);set('hz_d_'+user,null);try{localStorage.removeItem('hz_d_'+user)}catch(x){}delete b.dataset.yakin;b.textContent='Hapus akun';keluar()}else{b.dataset.yakin=1;b.textContent='Tekan lagi untuk hapus'}}});
 if(get('hz_diam',false))document.documentElement.classList.add('hz-diam');
 window.hzApi={masuk:masuk,keluar:keluar,get:get,set:set,user:function(){return user}};var s0=window.HZ_FB_ON?null:sesi();if(s0&&Object.prototype.hasOwnProperty.call(akun(),s0))masuk(s0);else keluar();
-var c=g('bg'),x=c.getContext('2d'),N=[],W=0,H=0,D=Math.min(devicePixelRatio||1,1.5),mx=-999,my=-999,T0=0;
+var c=g('bg'),x=c.getContext('2d'),N=[],W=0,H=0,D=Math.min(devicePixelRatio||1,1.5),mx=-999,my=-999,T0=0,LT=document.documentElement.dataset.theme==='light';document.addEventListener('vk-theme',function(e){LT=e.detail==='light'});
 function ukur(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
  var n=Math.max(26,Math.min(64,Math.round(W*H/19000)));N=[];
  for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.5+.8,p:Math.random()*6.28})}
@@ -2997,17 +3248,17 @@ ukur();addEventListener('resize',ukur);
 addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY},{passive:true});
 addEventListener('pointerleave',function(){mx=my=-999});
 (function f(t){requestAnimationFrame(f);var dt=Math.min(40,t-T0||16)/16;T0=t;x.clearRect(0,0,W,H);
- for(var k=0;k<3;k++){x.beginPath();x.moveTo(0,H);for(var q=0;q<=W+20;q+=20)x.lineTo(q,H*(.78+k*.07)+Math.sin(q*.008+t*.0005+k*2)*24);x.lineTo(W,H);x.closePath();x.fillStyle=k==1?'rgba(139,92,246,.05)':'rgba(34,211,238,.05)';x.fill()}
+ for(var k=0;k<3;k++){x.beginPath();x.moveTo(0,H);for(var q=0;q<=W+20;q+=20)x.lineTo(q,H*(.78+k*.07)+Math.sin(q*.008+t*.0005+k*2)*24);x.lineTo(W,H);x.closePath();x.fillStyle=k==1?(LT?'rgba(124,58,237,.07)':'rgba(139,92,246,.05)'):(LT?'rgba(8,145,178,.07)':'rgba(34,211,238,.05)');x.fill()}
  var L=W<600?105:140,i,j,a,b,dx,dy,d;
  for(i=0;i<N.length;i++){a=N[i];a.x+=a.vx*dt;a.y+=a.vy*dt;
   if(a.x<-10)a.x=W+10;else if(a.x>W+10)a.x=-10;if(a.y<-10)a.y=H+10;else if(a.y>H+10)a.y=-10;
   for(j=i+1;j<N.length;j++){b=N[j];dx=a.x-b.x;dy=a.y-b.y;d=dx*dx+dy*dy;
-   if(d<L*L){x.strokeStyle='rgba(103,232,249,'+(.2*(1-Math.sqrt(d)/L)).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+   if(d<L*L){x.strokeStyle=(LT?'rgba(14,116,144,':'rgba(103,232,249,')+((LT?.3:.2)*(1-Math.sqrt(d)/L)).toFixed(3)+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
   dx=a.x-mx;dy=a.y-my;d=dx*dx+dy*dy;
-  if(d<150*150){x.strokeStyle='rgba(196,181,253,'+(.45*(1-Math.sqrt(d)/150)).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
+  if(d<150*150){x.strokeStyle=(LT?'rgba(109,40,217,':'rgba(196,181,253,')+(.45*(1-Math.sqrt(d)/150)).toFixed(3)+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mx,my);x.stroke()}
   var r=a.r*(1+.35*Math.sin(t*.002+a.p));
-  x.fillStyle='rgba(34,211,238,.12)';x.beginPath();x.arc(a.x,a.y,r*3.2,0,6.283);x.fill();
-  x.fillStyle='rgba(165,243,252,.85)';x.beginPath();x.arc(a.x,a.y,r,0,6.283);x.fill()}})();
+  x.fillStyle=LT?'rgba(8,145,178,.12)':'rgba(34,211,238,.12)';x.beginPath();x.arc(a.x,a.y,r*3.2,0,6.283);x.fill();
+  x.fillStyle=LT?'rgba(14,116,144,.7)':'rgba(165,243,252,.85)';x.beginPath();x.arc(a.x,a.y,r,0,6.283);x.fill()}})();
 })();
 </script>
 <script>
@@ -5274,43 +5525,50 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 (function(){
 var q=function(i){return document.getElementById(i)};
 var SEC=q('p-dp'),TAB=q('t-dp');
-var pf='vercel',md='new',busy=false,seq=0;
+var pf='github',md='new',busy=false,seq=0,dropList=[],dropZips=[];
 var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-var NM={vercel:'Vercel',netlify:'Netlify'};
-function say(t,err){var s=q('dp-st');s.textContent=t;s.className=err?'err':''}
+var NM={github:'GitHub',vercel:'Vercel',netlify:'Netlify'};
+function say(t,err){var s=q('dp-st');s.textContent=t;s.className=err?'err':'';s.style.whiteSpace='pre-line'}
+function prog(f){var b=q('dp-bar');if(f===null){b.hidden=true;return}b.hidden=false;q('dp-bi').style.width=Math.max(3,Math.min(100,Math.round(f*100)))+'%'}
 function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
 function slug(s){s=(s||'').toLowerCase();s=pf==='vercel'?s.replace(/[^a-z0-9._-]+/g,'-'):s.replace(/[^a-z0-9-]+/g,'-');return s.replace(/^-+|-+$/g,'').replace(/-{3,}/g,'--').slice(0,52)}
 function b64(u){var s='',c=0x8000;for(var i=0;i<u.length;i+=c)s+=String.fromCharCode.apply(null,u.subarray(i,i+c));return btoa(s)}
 async function sha1(d){if(!(window.crypto&&crypto.subtle))throw new Error('Peramban ini tidak mendukung hash SHA-1 (butuh https atau buka lewat browser).');var h=await crypto.subtle.digest('SHA-1',d);return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
 function wait(ms){return new Promise(function(z){setTimeout(z,ms)})}
+function cleanDir(d){return String(d||'').trim().replace(/\\/g,'/').replace(/^\/+|\/+$/g,'')}
+function cleanRepo(r){return String(r||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'')}
 
 /* ---------- Platform, tujuan, token ---------- */
 function hint(){
   var p=q('dp-th');p.textContent='';
   var a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--accent2)';
-  if(pf==='vercel'){a.href='https://vercel.com/account/tokens';a.textContent='vercel.com/account/tokens'}
-  else{a.href='https://app.netlify.com/user/applications#personal-access-tokens';a.textContent='app.netlify.com/user/applications'}
-  p.append('Buat token di ',a,'. Token dikirim langsung ke API '+NM[pf]+', tanpa lewat proxy lain.');
+  if(pf==='github'){a.href='https://github.com/settings/personal-access-tokens/new';a.textContent='github.com/settings/personal-access-tokens';
+    p.append('Buat token di ',a,' dengan izin Contents (Read and write) untuk repo tujuan. Repo harus sudah terhubung ke Vercel atau Netlify (Import Git Repository). Setelah itu, setiap kiriman file ke repo otomatis ter-deploy.')}
+  else if(pf==='vercel'){a.href='https://vercel.com/account/tokens';a.textContent='vercel.com/account/tokens';
+    p.append('Buat token di ',a,'. Token dikirim langsung ke API Vercel, tanpa lewat proxy lain. Setiap update mengganti seluruh isi deploy, jadi unggah semua file.')}
+  else{a.href='https://app.netlify.com/user/applications#personal-access-tokens';a.textContent='app.netlify.com/user/applications';
+    p.append('Buat token di ',a,'. Token dikirim langsung ke API Netlify, tanpa lewat proxy lain.')}
 }
 function setPf(p){
-  pf=p;
+  pf=p;LS.set('dp_pf',p);
   [].forEach.call(q('dp-pf').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.p===p))});
-  q('dp-t').value=LS.get('dp_tok_'+p,'');
-  q('dp-tw').hidden=p!=='vercel';q('dp-mw').hidden=p!=='netlify';
+  var tk=LS.get('dp_tok_'+p,'');if(!tk&&p==='github')tk=LS.get('fh_tok','');
+  q('dp-t').value=tk;q('dp-tl').textContent='Token '+NM[p];
+  q('dp-gh').hidden=p!=='github';q('dp-tw').hidden=p!=='vercel';q('dp-mw').hidden=p!=='netlify';q('dp-tj').hidden=p==='github';
   var s=q('dp-s');s.textContent='';var o=document.createElement('option');o.value='';o.textContent='Muat daftar dulu';s.append(o);
-  hint();
+  hint();refresh();
 }
 function setMd(m){
-  md=m;
-  [].forEach.call(q('dp-md').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.m===m))});
+  md=m;[].forEach.call(q('dp-md').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.m===m))});
   q('dp-new').hidden=m!=='new';q('dp-old').hidden=m!=='upd';
 }
 [].forEach.call(q('dp-pf').children,function(b){b.onclick=function(){if(!busy)setPf(b.dataset.p)}});
 [].forEach.call(q('dp-md').children,function(b){b.onclick=function(){if(!busy)setMd(b.dataset.m)}});
 q('dp-rm').checked=LS.get('dp_rm',false);
-q('dp-rm').onchange=function(){LS.set('dp_rm',q('dp-rm').checked);if(!q('dp-rm').checked){LS.del('dp_tok_vercel');LS.del('dp_tok_netlify')}};
+q('dp-rm').onchange=function(){LS.set('dp_rm',q('dp-rm').checked);if(!q('dp-rm').checked){LS.del('dp_tok_github');LS.del('dp_tok_vercel');LS.del('dp_tok_netlify')}};
+function saveTok(){if(q('dp-rm').checked)LS.set('dp_tok_'+pf,q('dp-t').value.trim())}
 
-/* ---------- Baca file: satuan, folder, ZIP, tempel ---------- */
+/* ---------- Baca file: satuan, folder, ZIP, tarik-lepas, tempel ---------- */
 async function unzip(buf){
   var u=new Uint8Array(buf),v=new DataView(buf),n=u.length,e=-1;
   for(var i=n-22;i>=Math.max(0,n-65557);i--){if(v.getUint32(i,true)===0x06054b50){e=i;break}}
@@ -5344,8 +5602,9 @@ async function collect(){
     }
     list.forEach(function(x){m.set(x.path,x.data)});
   }
-  var z=q('dp-z').files[0];
-  if(z)put(await unzip(await z.arrayBuffer()),true);
+  var zs=dropZips.slice(),z=q('dp-z').files[0];if(z)zs.unshift(z);
+  for(var a=0;a<zs.length;a++)put(await unzip(await zs[a].arrayBuffer()),true);
+  if(dropList.length)put(dropList.map(function(x){return{path:x.path,data:x.data}}),true);
   var d=q('dp-d').files;
   if(d&&d.length){var L=[];for(var i=0;i<d.length;i++)L.push({path:d[i].webkitRelativePath||d[i].name,data:new Uint8Array(await d[i].arrayBuffer())});put(L,true)}
   var f=q('dp-f').files;
@@ -5355,20 +5614,58 @@ async function collect(){
   return Array.from(m,function(e){return{path:e[0],data:e[1]}});
 }
 async function refresh(){
-  var my=++seq,i=q('dp-i');
+  var my=++seq,i=q('dp-i'),fl=q('dp-fl');
   try{
     var L=await collect();if(my!==seq)return;
-    if(!L.length){i.textContent='';return}
+    if(!L.length){i.textContent='';fl.textContent='';return}
     var tot=L.reduce(function(a,x){return a+x.data.length},0);
     var hasIdx=L.some(function(x){return x.path==='index.html'});
-    i.textContent=L.length+' file • '+fmt(tot)+(hasIdx?'':'\nPeringatan: tidak ada index.html di akar, halaman utama bisa menampilkan 404.');
+    i.textContent=L.length+' file • '+fmt(tot)+(pf!=='github'&&!hasIdx?'\nPeringatan: tidak ada index.html di akar, halaman utama bisa menampilkan 404.':'');
     i.style.whiteSpace='pre-line';
-  }catch(e){if(my===seq){i.textContent=e.message||String(e);i.style.whiteSpace='pre-line'}}
+    var S=L.slice().sort(function(a,b){return a.path<b.path?-1:1}),ln=S.slice(0,8).map(function(x){return x.path+'  ('+fmt(x.data.length)+')'});
+    if(L.length>8)ln.push('+ '+(L.length-8)+' file lainnya');
+    fl.textContent=ln.join('\n');fl.style.whiteSpace='pre-wrap';
+  }catch(e){if(my===seq){i.textContent=e.message||String(e);i.style.whiteSpace='pre-line';q('dp-fl').textContent=''}}
 }
 ['dp-f','dp-d','dp-z'].forEach(function(id){q(id).addEventListener('change',refresh)});
 q('dp-c').addEventListener('input',refresh);
+q('dp-cl').onclick=function(){['dp-f','dp-d','dp-z'].forEach(function(id){q(id).value=''});q('dp-c').value='';dropList=[];dropZips=[];refresh();say('Pilihan file dikosongkan.')};
 
-/* ---------- API ---------- */
+/* tarik-lepas */
+var dz=q('dp-dz');
+dz.onclick=function(){q('dp-f').click()};
+dz.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();q('dp-f').click()}};
+['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('on')})});
+['dragleave','dragend'].forEach(function(ev){dz.addEventListener(ev,function(){dz.classList.remove('on')})});
+function readEntry(en,path){return new Promise(function(res){
+  if(en.isFile){en.file(function(f){f.arrayBuffer().then(function(b){res([{path:path+f.name,data:new Uint8Array(b)}])}).catch(function(){res([])})},function(){res([])})}
+  else if(/^(\.git|node_modules)$/.test(en.name)){res([])}
+  else{var rd=en.createReader(),all=[];(function more(){rd.readEntries(async function(es){
+    if(!es.length){var out=[];for(var i=0;i<all.length;i++)out=out.concat(await readEntry(all[i],path+en.name+'/'));res(out);return}
+    all=all.concat([].slice.call(es));more()},function(){res([])})})()}
+})}
+dz.addEventListener('drop',async function(e){
+  e.preventDefault();dz.classList.remove('on');
+  var it=[].slice.call((e.dataTransfer&&e.dataTransfer.items)||[]),ens=[],fs=[].slice.call((e.dataTransfer&&e.dataTransfer.files)||[]);
+  it.forEach(function(x){ens.push(x.webkitGetAsEntry?x.webkitGetAsEntry():null)});
+  say('Membaca file yang ditarik...');
+  try{
+    if(ens.length&&ens.every(Boolean)){
+      for(var i=0;i<ens.length;i++){
+        if(ens[i].isFile&&/\.zip$/i.test(ens[i].name)){var zf=await new Promise(function(r,j){ens[i].file(r,j)});dropZips.push(zf)}
+        else dropList=dropList.concat(await readEntry(ens[i],''));
+      }
+    }else{
+      for(var k=0;k<fs.length;k++){
+        if(/\.zip$/i.test(fs[k].name))dropZips.push(fs[k]);
+        else dropList.push({path:fs[k].name,data:new Uint8Array(await fs[k].arrayBuffer())});
+      }
+    }
+    say('');await refresh();
+  }catch(er){say(er.message||String(er),true)}
+});
+
+/* ---------- Vercel & Netlify ---------- */
 async function api(url,opt){
   var r;
   try{r=await fetch(url,opt)}
@@ -5382,9 +5679,8 @@ async function api(url,opt){
   }
   return j;
 }
-function tkn(){var t=q('dp-t').value.trim();if(!t)throw new Error('Isi token akses dulu.');return t}
+function tkn(){var t=q('dp-t').value.trim();if(!t)throw new Error('Isi token '+NM[pf]+' dulu.');return t}
 function teamQ(){var t=q('dp-tm').value.trim();return t?'&teamId='+encodeURIComponent(t):''}
-
 async function listProjects(){
   var tok=tkn(),H={Authorization:'Bearer '+tok};
   if(pf==='vercel'){
@@ -5398,7 +5694,7 @@ q('dp-ld').onclick=async function(){
   if(busy)return;busy=true;this.disabled=true;say('Memuat daftar project...');
   try{
     var L=await listProjects(),s=q('dp-s');s.textContent='';
-    if(!L.length){var o=document.createElement('option');o.value='';o.textContent='Belum ada project';s.append(o);say('Belum ada project di akun ini. Pilih "Project baru".');}
+    if(!L.length){var o=document.createElement('option');o.value='';o.textContent='Belum ada project';s.append(o);say('Belum ada project di akun ini. Pilih "Project baru".')}
     else{
       var last=(LS.get('dp_h',[]).filter(function(h){return h.p===pf})[0]||{}).name;
       L.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name;if(p.name===last)o.selected=true;s.append(o)});
@@ -5408,20 +5704,18 @@ q('dp-ld').onclick=async function(){
   }catch(e){say(e.message||String(e),true)}
   busy=false;this.disabled=false;
 };
-function saveTok(){if(q('dp-rm').checked)LS.set('dp_tok_'+pf,q('dp-t').value.trim())}
-
 async function until(fn,ms){var t0=Date.now();while(Date.now()-t0<ms){var r=await fn();if(r)return r;await wait(2500)}return null}
 
 async function deployVercel(tok,L){
   var name=md==='upd'?q('dp-s').value:slug(q('dp-n').value);
   if(!name)throw new Error(md==='upd'?'Pilih project yang mau diupdate.':'Isi nama project (huruf kecil, angka, tanda -).');
   var tot=L.reduce(function(a,x){return a+x.data.length},0);
-  if(tot>25*1048576)throw new Error('Total file '+fmt(tot)+' terlalu besar untuk Vercel lewat browser (maks sekitar 25 MB). Kecilkan file atau pakai Netlify.');
-  say('Mengirim '+L.length+' file ke Vercel...');
+  if(tot>25*1048576)throw new Error('Total file '+fmt(tot)+' terlalu besar untuk Vercel lewat browser (maks sekitar 25 MB). Kecilkan file, pakai mode GitHub, atau pakai Netlify.');
+  say('Mengirim '+L.length+' file ke Vercel...');prog(.2);
   var H={Authorization:'Bearer '+tok,'Content-Type':'application/json'};
   var body={name:name,target:'production',projectSettings:{framework:null},files:L.map(function(x){return{file:x.path,data:b64(x.data),encoding:'base64'}})};
   var d=await api('https://api.vercel.com/v13/deployments?skipAutoDetectionConfirmation=1'+teamQ(),{method:'POST',headers:H,body:JSON.stringify(body)});
-  say('Vercel sedang membangun...');
+  say('Vercel sedang membangun...');prog(.5);
   var fin=await until(async function(){
     var j=await api('https://api.vercel.com/v13/deployments/'+encodeURIComponent(d.id)+(teamQ()?'?'+teamQ().slice(1):''),{headers:{Authorization:'Bearer '+tok}});
     if(j.readyState==='READY')return j;
@@ -5430,7 +5724,7 @@ async function deployVercel(tok,L){
   },180000);
   if(!fin)throw new Error('Deploy belum selesai setelah 3 menit. Cek status di dashboard Vercel.');
   var host=(fin.alias&&fin.alias[0])||fin.url||d.url;
-  return{name:name,url:'https://'+host};
+  return{name:name,url:'https://'+host,label:'🌐 Buka situs'};
 }
 
 async function deployNetlify(tok,L){
@@ -5446,7 +5740,7 @@ async function deployNetlify(tok,L){
     catch(e){if(e.status===422)throw new Error('Nama "'+name+'" sudah dipakai di Netlify. Ganti nama project.');throw e}
     name=site.name||name;
   }
-  say('Menghitung hash '+L.length+' file...');
+  say('Menghitung hash '+L.length+' file...');prog(.1);
   var map={},byHash={};
   for(var i=0;i<L.length;i++){var h=await sha1(L[i].data);map['/'+L[i].path]=h;(byHash[h]=byHash[h]||[]).push(L[i])}
   if(md==='upd'&&q('dp-mg').checked){
@@ -5454,15 +5748,15 @@ async function deployNetlify(tok,L){
     var old=await api('https://api.netlify.com/api/v1/sites/'+site.id+'/files',{headers:H});
     (old||[]).forEach(function(f){var p=f.path&&(f.path.charAt(0)==='/'?f.path:'/'+f.path),s=f.sha||f.id;if(p&&s&&!(p in map))map[p]=s});
   }
-  say('Menyiapkan deploy...');
+  say('Menyiapkan deploy...');prog(.2);
   var dep=await api('https://api.netlify.com/api/v1/sites/'+site.id+'/deploys',{method:'POST',headers:HJ,body:JSON.stringify({files:map})});
   var req=dep.required||[],todo=[];
   req.forEach(function(h){(byHash[h]||[]).forEach(function(f){todo.push(f)})});
   for(var k=0;k<todo.length;k++){
-    say('Mengunggah '+(k+1)+'/'+todo.length+': '+todo[k].path);
+    say('Mengunggah '+(k+1)+'/'+todo.length+': '+todo[k].path);prog(.2+.6*(k+1)/todo.length);
     await api('https://api.netlify.com/api/v1/deploys/'+dep.id+'/files/'+todo[k].path.split('/').map(encodeURIComponent).join('/'),{method:'PUT',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/octet-stream'},body:todo[k].data});
   }
-  say('Netlify sedang memproses...');
+  say('Netlify sedang memproses...');prog(.9);
   var fin=await until(async function(){
     var j=await api('https://api.netlify.com/api/v1/deploys/'+dep.id,{headers:H});
     if(j.state==='ready')return j;
@@ -5470,7 +5764,75 @@ async function deployNetlify(tok,L){
     return null;
   },180000);
   if(!fin)throw new Error('Deploy belum selesai setelah 3 menit. Cek status di dashboard Netlify.');
-  return{name:name,url:fin.ssl_url||fin.url||('https://'+name+'.netlify.app')};
+  return{name:name,url:fin.ssl_url||fin.url||('https://'+name+'.netlify.app'),label:'🌐 Buka situs'};
+}
+
+/* ---------- GitHub (satu commit, lalu auto-deploy oleh Vercel/Netlify) ---------- */
+async function gh(path,opt,tok){
+  var o=opt||{},r;
+  try{r=await fetch('https://api.github.com'+path,{method:o.method||'GET',body:o.body,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','Content-Type':'application/json'}})}
+  catch(e){throw new Error('Tidak bisa terhubung ke GitHub. Cek internet, atau buka file ini lewat browser (bukan pratinjau aplikasi).')}
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){
+    var m=j.message||('HTTP '+r.status);
+    if(r.status===401)m='Token ditolak. Cek token kamu.';
+    else if(r.status===404)m='Repo atau branch tidak ditemukan, atau token belum punya izin Contents (Read and write) untuk repo ini.';
+    else if(r.status===403)m='Akses ditolak atau kena batas GitHub: '+m;
+    else if(r.status===409)m='Konflik atau repo masih kosong: '+m;
+    else if(r.status===422)m='GitHub menolak data: '+m;
+    throw new Error(m);
+  }
+  return j;
+}
+q('dp-lr').onclick=async function(){
+  if(busy)return;busy=true;this.disabled=true;say('Memuat repo...');
+  try{
+    var tok=tkn(),j=await gh('/user/repos?per_page=100&sort=pushed&affiliation=owner,collaborator,organization_member',{},tok),dl=q('dp-rl');dl.textContent='';
+    j.forEach(function(r){var o=document.createElement('option');o.value=r.full_name;dl.append(o)});
+    say(j.length+' repo dimuat. Ketuk kolom repo untuk memilih.');saveTok();
+  }catch(e){say(e.message||String(e),true)}
+  busy=false;this.disabled=false;
+};
+async function deployGithub(tok,L){
+  var repo=cleanRepo(q('dp-rp').value),dir=cleanDir(q('dp-fd').value),br=q('dp-br').value.trim(),msg=q('dp-cm').value.trim()||'Update web via Vektora',live=q('dp-lv').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Error('Isi repo dengan format pemilik/nama, contoh: username/nama-repo.');
+  if(/[^\w\/.-]/.test(dir)||/(^|\/)\.\.?(\/|$)/.test(dir))throw new Error('Nama folder hanya boleh huruf, angka, titik, garis, dan /.');
+  if(q('dp-sy').checked&&!dir)throw new Error('Mode hapus file lama butuh folder tujuan, supaya isi repo lain tidak ikut terhapus.');
+  if(live&&!/^https?:\/\//i.test(live))throw new Error('Alamat situs live harus diawali https://');
+  say('Membaca repo '+repo+'...');prog(.05);
+  var info=await gh('/repos/'+repo,{},tok);
+  if(info.permissions&&info.permissions.push===false)throw new Error('Token ini tidak punya izin menulis ke repo tersebut.');
+  br=br||info.default_branch||'main';
+  var brEnc=br.split('/').map(encodeURIComponent).join('/');
+  var ref=await gh('/repos/'+repo+'/git/ref/heads/'+brEnc,{},tok),head=ref.object.sha;
+  var cm=await gh('/repos/'+repo+'/git/commits/'+head,{},tok),base=cm.tree.sha;
+  var pre=dir?dir+'/':'',tree=new Array(L.length),idx=0,done=0;
+  async function w(){
+    while(idx<L.length){
+      var i=idx++;
+      var b=await gh('/repos/'+repo+'/git/blobs',{method:'POST',body:JSON.stringify({content:b64(L[i].data),encoding:'base64'})},tok);
+      tree[i]={path:pre+L[i].path,mode:'100644',type:'blob',sha:b.sha};
+      done++;say('Mengunggah '+done+'/'+L.length+' file ke '+repo+'...');prog(.1+.7*done/L.length);
+    }
+  }
+  await Promise.all([w(),w(),w()]);
+  var removed=0;
+  if(q('dp-sy').checked){
+    say('Mencari file lama untuk dihapus...');
+    var t=await gh('/repos/'+repo+'/git/trees/'+base+'?recursive=1',{},tok);
+    if(t.truncated)throw new Error('Repo terlalu besar untuk mode hapus file lama.');
+    var keep={};tree.forEach(function(x){keep[x.path]=1});
+    (t.tree||[]).forEach(function(e){
+      if(e.type==='blob'&&e.path.indexOf(pre)===0&&!keep[e.path]&&e.path.indexOf('.github/')!==0){tree.push({path:e.path,mode:'100644',type:'blob',sha:null});removed++}
+    });
+  }
+  say('Membuat commit...');prog(.88);
+  var nt=await gh('/repos/'+repo+'/git/trees',{method:'POST',body:JSON.stringify({base_tree:base,tree:tree})},tok);
+  var nc=await gh('/repos/'+repo+'/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:nt.sha,parents:[head]})},tok);
+  await gh('/repos/'+repo+'/git/refs/heads/'+brEnc,{method:'PATCH',body:JSON.stringify({sha:nc.sha})},tok);
+  LS.set('dp_gh',{repo:repo,br:q('dp-br').value.trim(),dir:dir,live:live,msg:msg});
+  var cu='https://github.com/'+repo+'/commit/'+nc.sha;
+  return{name:repo,url:live||cu,label:live?'🌐 Buka situs':'🔗 Lihat commit',extra:live?cu:'',removed:removed,branch:br,auto:true};
 }
 
 /* ---------- Riwayat ---------- */
@@ -5478,7 +5840,7 @@ function drawHist(){
   var H=LS.get('dp_h',[]),box=q('dp-h');box.textContent='';q('dp-hw').hidden=!H.length;
   H.forEach(function(h){
     var r=document.createElement('div');r.className='dp-r';
-    var a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(h.p==='vercel'?'▲ ':'◆ ')+h.name;
+    var a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(h.p==='vercel'?'▲ ':h.p==='netlify'?'◆ ':'⌥ ')+h.name;
     var t=document.createElement('span');t.textContent=new Date(h.t).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'});
     r.append(a,t);box.append(r);
   });
@@ -5488,26 +5850,26 @@ q('dp-hc').onclick=function(){LS.del('dp_h');drawHist()};
 /* ---------- Deploy ---------- */
 q('dp-go').onclick=async function(){
   if(busy)return;
-  busy=true;this.disabled=true;q('dp-done').hidden=true;
+  busy=true;this.disabled=true;q('dp-done').hidden=true;prog(0.02);
   try{
     var tok=tkn();
     say('Membaca file...');
     var L=await collect();
-    if(!L.length)throw new Error('Belum ada file. Pilih file, folder, ZIP, atau tempel kode HTML.');
-    var r=pf==='vercel'?await deployVercel(tok,L):await deployNetlify(tok,L);
-    saveTok();
-    var lk=q('dp-lk');lk.href=r.url;lk.textContent='🌐 Buka '+r.url;
+    if(!L.length)throw new Error('Belum ada file. Tarik file ke kotak di atas, pilih folder/ZIP, atau tempel kode HTML.');
+    var r=pf==='github'?await deployGithub(tok,L):pf==='vercel'?await deployVercel(tok,L):await deployNetlify(tok,L);
+    saveTok();prog(1);
+    var lk=q('dp-lk');lk.href=r.url;lk.textContent=r.label+' '+r.url;
+    var l2=q('dp-l2');if(r.extra){l2.href=r.extra;l2.textContent='🔗 Lihat commit';l2.hidden=false}else l2.hidden=true;
     q('dp-done').hidden=false;
-    say('Selesai! '+L.length+' file ter-deploy ke '+NM[pf]+'.');
+    say('Selesai! '+L.length+' file terkirim ke '+NM[pf]+(r.removed?', '+r.removed+' file lama dihapus':'')+'.'+(r.auto?'\nKalau repo ini terhubung ke Vercel atau Netlify, deploy otomatis berjalan dan biasanya selesai dalam 30–90 detik.':''));
     var H=LS.get('dp_h',[]).filter(function(h){return h.url!==r.url});
     H.unshift({p:pf,name:r.name,url:r.url,t:Date.now()});LS.set('dp_h',H.slice(0,8));drawHist();
     lk.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(e){say(e.message||String(e),true)}
+  }catch(e){say(e.message||String(e),true);prog(null)}
   busy=false;this.disabled=false;
 };
 q('dp-cp').onclick=async function(){
-  var u=q('dp-lk').href;
-  try{await navigator.clipboard.writeText(u);say('Link disalin.')}catch(e){say('Tidak bisa menyalin otomatis. Tahan lalu salin link di atas.',true)}
+  try{await navigator.clipboard.writeText(q('dp-lk').href);say('Link disalin.')}catch(e){say('Tidak bisa menyalin otomatis. Tahan lalu salin link di atas.',true)}
 };
 
 /* ---------- Tab ---------- */
@@ -5521,7 +5883,290 @@ document.addEventListener('click',function(e){
   if(!t||t.id==='t-dp')return;
   SEC.hidden=true;TAB.setAttribute('aria-selected','false');
 },true);
-setPf('vercel');setMd('new');drawHist();
+var S0=LS.get('dp_gh',{});
+q('dp-rp').value=S0.repo||'';q('dp-br').value=S0.br||'';q('dp-fd').value=S0.dir||'';q('dp-lv').value=S0.live||'';q('dp-cm').value=S0.msg||'Update web via Vektora';
+setPf(LS.get('dp_pf','github'));setMd('new');drawHist();
+})();
+</script>
+<script>
+(function(){
+var q=function(i){return document.getElementById(i)};
+var SEC=q('p-fh'),TAB=q('t-fh'),mt='gh',busy=false;
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+function say(t,err){var s=q('fh-st');s.textContent=t;s.className=err?'err':''}
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+function safe(n){var i=n.lastIndexOf('.'),b=i>0?n.slice(0,i):n,e=i>0?n.slice(i).toLowerCase():'';
+  b=b.normalize('NFKD').replace(/[^\w.-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'file';e=e.replace(/[^\w.]/g,'').slice(0,10);
+  return b+'-'+Math.random().toString(36).slice(2,8)+e}
+function toB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'')};r.onerror=function(){rej(new Error('Gagal membaca '+f.name))};r.readAsDataURL(f)})}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);say(ok||'Link disalin.')}catch(e){say('Tidak bisa menyalin otomatis. Tahan lalu salin manual.',true)}}
+
+/* ---------- Metode ---------- */
+function hint(){
+  var p=q('fh-gt');p.textContent='';
+  var a=document.createElement('a');a.href='https://github.com/settings/personal-access-tokens/new';a.target='_blank';a.rel='noopener noreferrer';a.style.color='var(--accent2)';a.textContent='github.com/settings/personal-access-tokens';
+  p.append('Buat repo publik (misalnya hosting-file), lalu buat token di ',a,' dengan izin Contents: Read and write untuk repo itu. Link permanen selama repo tidak dihapus. Repo publik bisa dilihat siapa saja, jadi jangan upload file rahasia.');
+}
+function setMt(m){
+  mt=m;[].forEach.call(q('fh-mt').children,function(b){b.setAttribute('aria-pressed',String(b.dataset.m===m))});
+  q('fh-gh').hidden=m!=='gh';q('fh-ct').hidden=m!=='cb';
+}
+[].forEach.call(q('fh-mt').children,function(b){b.onclick=function(){if(!busy)setMt(b.dataset.m)}});
+q('fh-rm').checked=LS.get('fh_rm',false);
+q('fh-tk').value=q('fh-rm').checked?LS.get('fh_tok',''):'';
+q('fh-rp').value=LS.get('fh_repo','');
+q('fh-dr').value=LS.get('fh_dir','files');
+q('fh-rm').onchange=function(){LS.set('fh_rm',q('fh-rm').checked);if(!q('fh-rm').checked)LS.del('fh_tok')};
+q('fh-f').addEventListener('change',function(){
+  var f=q('fh-f').files,t=0;for(var i=0;i<f.length;i++)t+=f[i].size;
+  q('fh-i').textContent=f.length?f.length+' file • '+fmt(t):'';
+});
+
+/* ---------- Upload ---------- */
+async function ghUp(f,tok,repo,dir){
+  if(f.size>25*1048576)throw new Error(f.name+' lebih dari 25 MB, terlalu besar untuk GitHub lewat browser. Pakai metode Catbox.');
+  var name=safe(f.name),path=(dir?dir+'/':'')+name,enc=path.split('/').map(encodeURIComponent).join('/');
+  var body={message:'Upload '+name,content:await toB64(f)},r;
+  try{r=await fetch('https://api.github.com/repos/'+repo+'/contents/'+enc,{method:'PUT',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)})}
+  catch(e){throw new Error('Tidak bisa terhubung ke GitHub. Cek internet, atau buka file ini lewat browser (bukan pratinjau aplikasi).')}
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok){
+    var m=j.message||('HTTP '+r.status);
+    if(r.status===401)m='Token ditolak. Cek token kamu.';
+    else if(r.status===404)m='Repo tidak ditemukan, atau token belum punya izin Contents (Read and write) untuk repo itu.';
+    else if(r.status===403)m='Akses ditolak atau kena batas GitHub: '+m;
+    throw new Error(m);
+  }
+  var sha=j.commit&&j.commit.sha;if(!sha)throw new Error('GitHub tidak mengembalikan commit untuk '+f.name+'.');
+  return{name:f.name,url:'https://cdn.jsdelivr.net/gh/'+repo+'@'+sha+'/'+enc,raw:'https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+enc};
+}
+async function cbUp(f){
+  var fd=new FormData(),r;fd.append('reqtype','fileupload');fd.append('fileToUpload',f,f.name);
+  try{r=await fetch('https://catbox.moe/user/api.php',{method:'POST',body:fd})}
+  catch(e){throw new Error('Catbox diblokir peramban atau tidak bisa dijangkau. Pakai metode GitHub.')}
+  var t=(await r.text()).trim();
+  if(!r.ok||!/^https?:\/\//.test(t))throw new Error('Catbox menolak: '+t.slice(0,120));
+  return{name:f.name,url:t};
+}
+
+/* ---------- Riwayat ---------- */
+function draw(){
+  var H=LS.get('fh_h',[]),box=q('fh-h');box.textContent='';q('fh-hw').hidden=!H.length;
+  H.forEach(function(h){
+    var r=document.createElement('div');r.className='fh-r';
+    var d=document.createElement('div'),b=document.createElement('b');b.textContent=h.name+' • '+new Date(h.t).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'});
+    var a=document.createElement('a');a.href=h.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=h.url;
+    d.append(b,a);
+    if(h.raw){var a2=document.createElement('a');a2.href=h.raw;a2.target='_blank';a2.rel='noopener noreferrer';a2.textContent=h.raw;a2.style.fontWeight='500';a2.style.opacity='.8';d.append(a2)}
+    var c=document.createElement('button');c.type='button';c.className='alt';c.textContent='Salin';c.onclick=function(){copy(h.url)};
+    r.append(d,c);box.append(r);
+  });
+}
+q('fh-hc').onclick=function(){LS.del('fh_h');draw();say('Riwayat dihapus. File yang sudah di-upload tetap ada di hosting.')};
+q('fh-ca').onclick=function(){var H=LS.get('fh_h',[]);copy(H.map(function(h){return h.url}).join('\n'),H.length+' link disalin.')};
+
+q('fh-go').onclick=async function(){
+  if(busy)return;
+  var fs=[].slice.call(q('fh-f').files);
+  if(!fs.length){say('Pilih file dulu.',true);return}
+  var tok='',repo='',dir='';
+  if(mt==='gh'){
+    tok=q('fh-tk').value.trim();repo=q('fh-rp').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+    dir=q('fh-dr').value.trim().replace(/^\/+|\/+$/g,'');
+    if(!tok){say('Isi token GitHub dulu.',true);return}
+    if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){say('Isi repo dengan format pemilik/nama, contoh: raihan/hosting-file.',true);return}
+    if(/[^\w\/.-]/.test(dir)){say('Nama folder hanya boleh huruf, angka, titik, garis, dan /.',true);return}
+  }
+  busy=true;this.disabled=true;
+  var ok=0,gagal=[];
+  for(var i=0;i<fs.length;i++){
+    say('Mengunggah '+(i+1)+'/'+fs.length+': '+fs[i].name);
+    try{
+      var r=mt==='gh'?await ghUp(fs[i],tok,repo,dir):await cbUp(fs[i]);
+      var H=LS.get('fh_h',[]);H.unshift({name:r.name,url:r.url,raw:r.raw||'',t:Date.now()});LS.set('fh_h',H.slice(0,30));draw();ok++;
+    }catch(e){gagal.push(fs[i].name+': '+(e.message||e))}
+  }
+  if(mt==='gh'&&ok){LS.set('fh_repo',repo);LS.set('fh_dir',dir);if(q('fh-rm').checked)LS.set('fh_tok',tok)}
+  say((ok?'Selesai: '+ok+' file ter-upload. Link ada di bawah.':'Tidak ada file yang berhasil.')+(gagal.length?'\nGagal:\n'+gagal.join('\n'):''),!ok);
+  if(ok)q('fh-hw').scrollIntoView({behavior:'smooth',block:'start'});
+  busy=false;this.disabled=false;
+};
+
+/* ---------- Tab ---------- */
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true');
+});
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-fh')return;
+  SEC.hidden=true;TAB.setAttribute('aria-selected','false');
+},true);
+hint();setMt('gh');draw();
+})();
+</script>
+<script>
+(function(){
+var q=function(i){return document.getElementById(i)};
+var SEC=q('p-ck'),TAB=q('t-ck'),CH=q('ck-chip');
+var MS=[{d:3,n:'Pemanasan',e:'🌱'},{d:7,n:'Konsisten',e:'⚡'},{d:14,n:'Membara',e:'🔥'},{d:30,n:'Gigih',e:'💎'},{d:100,n:'Legenda',e:'👑'}];
+var DAY=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],C=326.73,mem={},who=null,lastDay='';
+function get(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]||null)}catch(e){return mem[k]||null}}
+function set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+function pad(n){return n<10?'0'+n:''+n}
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function nm(){var n=who!==null?who:(q('hi')?q('hi').textContent.replace(/^Halo,\s*/,'').trim():'');return n||'Tamu'}
+function key(){return 'ck_'+nm().toLowerCase()}
+function load(){var s=get(key());return(s&&typeof s==='object')?{streak:s.streak|0,best:s.best|0,total:s.total|0,last:s.last||'',days:s.days||{}}:{streak:0,best:0,total:0,last:'',days:{}}}
+function dayAgo(n){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-n)}
+function render(){
+  var s=load(),now=new Date(),today=ymd(now),yd=ymd(dayAgo(1));lastDay=today;
+  var checked=!!s.last&&s.last>=today,alive=s.last===yd,st=(checked||alive)?s.streak:0;
+  var h=now.getHours(),sap=h>=4&&h<11?'pagi':h>=11&&h<15?'siang':h>=15&&h<18?'sore':'malam';
+  var hi=q('ck-hi');hi.textContent='';var em=document.createElement('em');em.textContent=nm();hi.append('Selamat '+sap+', ',em);
+  var ttl='Pendatang baru';MS.forEach(function(m){if(s.best>=m.d)ttl=m.e+' '+m.n});q('ck-tag').textContent=ttl;
+  var nx=null,pv=0;MS.forEach(function(m){if(m.d<=st)pv=m.d;else if(!nx)nx=m});
+  var frac=nx?(st-pv)/(nx.d-pv):1;
+  q('ck-fg').style.strokeDashoffset=String(C*(1-frac));
+  q('ck-n').textContent=st;q('ck-num').classList.toggle('on',checked);
+  var nxt=nx?(nx.d-st)+' hari lagi menuju lencana '+nx.n+' '+nx.e+'.':'Semua lencana sudah terbuka. Kamu legenda!';
+  var ds;
+  if(checked)ds='Sudah check-in hari ini. '+nxt;
+  else if(alive&&st>0)ds='Check-in hari ini supaya streak '+st+' hari tidak putus. '+nxt;
+  else if(s.best>0)ds='Streak sempat putus. Mulai lagi hari ini, rekor terbaikmu '+s.best+' hari.';
+  else ds='Mulai streak pertamamu hari ini. '+nxt;
+  q('ck-ds').textContent=ds;
+  var go=q('ck-go');go.disabled=checked;go.textContent=checked?'✓ Sudah check-in hari ini':'🔥 Check-in hari ini';
+  CH.textContent='🔥 '+st+' hari'+(checked?' ✓':'');CH.classList.toggle('on',checked);
+  var wk=q('ck-wk');wk.textContent='';
+  for(var i=6;i>=0;i--){
+    var d=dayAgo(i),k=ymd(d),on=!!s.days[k],c=document.createElement('div');
+    c.className='ck-d'+(on?' on':'')+(i===0?' td':'');
+    var lb=document.createElement('span');lb.textContent=DAY[d.getDay()];
+    var ic=document.createElement('i');ic.textContent=on?'✓':d.getDate();
+    c.append(lb,ic);wk.append(c);
+  }
+  q('ck-s1').textContent=s.best;q('ck-s2').textContent=s.total;
+  var mo=today.slice(0,7);q('ck-s3').textContent=Object.keys(s.days).filter(function(k){return k.slice(0,7)===mo}).length;
+  var bd=q('ck-bd');bd.textContent='';
+  MS.forEach(function(m){
+    var b=document.createElement('div');b.className='ck-b'+(s.best>=m.d?' on':'');
+    var e=document.createElement('span');e.textContent=m.e;
+    var t=document.createElement('b');t.textContent=m.n;
+    var g=document.createElement('small');g.textContent=m.d+' hari';
+    b.append(e,t,g);bd.append(b);
+  });
+}
+q('ck-go').onclick=function(){
+  var s=load(),now=new Date(),today=ymd(now),yd=ymd(dayAgo(1));
+  if(s.last&&s.last>=today)return;
+  s.streak=s.last===yd?s.streak+1:1;if(s.streak>s.best)s.best=s.streak;
+  s.total++;s.last=today;s.days[today]=1;
+  var ks=Object.keys(s.days).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(function(k){delete s.days[k]});
+  set(key(),s);
+  var got=MS.filter(function(m){return m.d===s.streak})[0];
+  render();
+  q('ck-msg').textContent=got?'🎉 Lencana '+got.n+' '+got.e+' terbuka!':'Check-in tercatat. Streak kamu '+s.streak+' hari.';
+  var r=q('ck-ring');r.classList.remove('ck-pop');void r.offsetWidth;r.classList.add('ck-pop');
+};
+var armed=0;
+q('ck-rs').onclick=function(){
+  var b=q('ck-rs');
+  if(!armed){armed=setTimeout(function(){armed=0;b.textContent='Atur ulang data check-in'},4000);b.textContent='Ketuk lagi untuk menghapus semua data check-in';return}
+  clearTimeout(armed);armed=0;del(key());b.textContent='Atur ulang data check-in';q('ck-msg').textContent='Data check-in diatur ulang.';render();
+};
+document.addEventListener('hz-user',function(e){who=(e&&e.detail)||'';render()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)render()});
+setInterval(function(){if(ymd(new Date())!==lastDay)render()},60000);
+function open(){TAB.click()}
+CH.addEventListener('click',open);
+CH.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true');q('ck-msg').textContent='';render();
+});
+document.addEventListener('click',function(e){
+  var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-ck')return;
+  SEC.hidden=true;TAB.setAttribute('aria-selected','false');
+},true);
+render();
+})();
+</script>
+<script>
+/* ===== Switch tema gelap / terang ===== */
+(function(){
+  var KEY='vk_theme',root=document.documentElement;
+  var ICON={
+    light:'<svg class="vk-sun" viewBox="0 0 24 24" aria-hidden="true"><circle class="vk-core" cx="12" cy="12" r="4"/><g class="vk-rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',
+    dark:'<svg class="vk-moon" viewBox="0 0 24 24" aria-hidden="true"><path class="vk-crescent" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+  };
+  function current(){return root.dataset.theme==='light'?'light':'dark'}
+  function build(box){
+    box.setAttribute('role','radiogroup');box.setAttribute('aria-label','Tema tampilan');
+    box.textContent='';
+    [['light','Tema terang'],['dark','Tema gelap']].forEach(function(o){
+      var b=document.createElement('button');
+      b.type='button';b.className='vk-o';b.dataset.t=o[0];
+      b.setAttribute('role','radio');b.setAttribute('aria-label',o[1]);b.title=o[1];
+      b.innerHTML=ICON[o[0]];box.append(b);
+    });
+  }
+  function sync(){
+    var t=current();
+    [].forEach.call(document.querySelectorAll('.vk-sw'),function(sw){
+      sw.setAttribute('data-v',t);
+      [].forEach.call(sw.querySelectorAll('.vk-o'),function(b){
+        var on=b.dataset.t===t;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1;
+      });
+    });
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#eef3fc':'#03060f';
+  }
+  function paint(t){
+    root.dataset.theme=t;sync();
+    document.dispatchEvent(new CustomEvent('vk-theme',{detail:t}));
+  }
+  function choose(t,x,y){
+    if(t===current())return;
+    try{localStorage.setItem(KEY,t)}catch(e){}
+    var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(calm){paint(t);return}
+    if(!document.startViewTransition){
+      root.classList.add('vk-fade');paint(t);
+      setTimeout(function(){root.classList.remove('vk-fade')},520);return;
+    }
+    var vt=document.startViewTransition(function(){paint(t)});
+    vt.ready.then(function(){
+      var r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+      root.animate(
+        {clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+r+'px at '+x+'px '+y+'px)']},
+        {duration:680,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::view-transition-new(root)'}
+      );
+    }).catch(function(){});
+  }
+  [].forEach.call(document.querySelectorAll('[data-vk]'),build);
+  sync();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.vk-o');if(!b)return;
+    var r=b.getBoundingClientRect();choose(b.dataset.t,r.left+r.width/2,r.top+r.height/2);
+  });
+  document.addEventListener('keydown',function(e){
+    var sw=e.target.closest&&e.target.closest('.vk-sw');if(!sw)return;
+    var k=e.key,t=null;
+    if(k==='ArrowLeft'||k==='ArrowUp'||k==='Home')t='light';
+    else if(k==='ArrowRight'||k==='ArrowDown'||k==='End')t='dark';
+    if(!t)return;
+    e.preventDefault();
+    var b=sw.querySelector('.vk-o[data-t='+t+']'),r=b.getBoundingClientRect();
+    choose(t,r.left+r.width/2,r.top+r.height/2);b.focus();
+  });
+  addEventListener('storage',function(e){
+    if(e.key===KEY&&(e.newValue==='light'||e.newValue==='dark')&&e.newValue!==current())paint(e.newValue);
+  });
+  window.vkTheme={get:current,set:function(t){if(t==='light'||t==='dark'){var r=(document.getElementById('vk-theme')||document.body).getBoundingClientRect();choose(t,r.left+r.width/2,r.top+r.height/2)}}};
 })();
 </script>
 </body>
