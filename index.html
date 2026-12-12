@@ -471,6 +471,18 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 @media(prefers-reduced-motion:reduce){.pf-ring{animation:none}}
 </style>
 
+<style id="gapk-css">
+#p-gapk .ga-card{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+#p-gapk .ga-row{display:flex;align-items:center;gap:12px}
+#p-gapk .ga-ico{flex:none;width:52px;height:52px;display:grid;place-items:center;font-size:1.6rem;border-radius:16px;background:linear-gradient(135deg,var(--accent),#b30f27);box-shadow:0 0 18px var(--glow)}
+#p-gapk .ga-row h3{margin:0;font-size:1.05rem}
+#p-gapk .ga-row small{color:var(--soft)}
+#p-gapk a.ga-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;padding:14px;border-radius:14px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.02em;background:linear-gradient(135deg,var(--accent),#c2102a);box-shadow:0 10px 26px -10px var(--glow),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,filter .2s}
+#p-gapk a.ga-btn:hover{filter:brightness(1.12)}
+#p-gapk a.ga-btn:active{transform:scale(.97)}
+#p-gapk ol{margin:6px 0 0;padding-left:20px;color:var(--soft);font-size:.86rem}
+#p-gapk li{margin:4px 0}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -534,7 +546,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-qr" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>QR Code</span></button>
 <button role="tab" id="t-dl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Unduh Video</span></button>
 <button role="tab" id="t-sl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/></svg><span>Bypass Link</span></button>
-<button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button>
+<button role="tab" id="t-apk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span>HTML ke APK</span></button><button role="tab" id="t-gapk" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg><span>Download APK</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="ai" aria-label="AI dan hiburan">
 <button role="tab" id="t-qt" aria-selected="false"><span>❝ Quotes</span></button>
@@ -1232,6 +1244,20 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <p id="pw-st" role="status" style="margin:0;font-size:.8rem;text-align:center"></p>
 <button id="pw-copy" class="alt">Salin</button>
 </div>
+</section>
+<section id="p-gapk" hidden>
+<div class="iq-hero"><div><small>▰ DOWNLOAD</small><h2>Download APK</h2><p>Unduh aplikasi Android Vektora langsung ke HP kamu.</p></div><span class="iq-ic" aria-hidden="true">📲</span></div>
+<div class="ga-card">
+<div class="ga-row"><div class="ga-ico" aria-hidden="true">🤖</div><div><h3>Vektora untuk Android</h3><small>Format .apk · by RaihanAF</small></div></div>
+<a class="ga-btn" id="ga-go" href="https://sfl.gl/DgTI8" target="_blank" rel="noopener noreferrer">⬇ Download APK</a>
+</div>
+<label>Cara pasang</label>
+<ol>
+<li>Tekan tombol Download APK, lalu selesaikan halaman link sampai file terunduh.</li>
+<li>Buka file APK dari notifikasi atau folder Download.</li>
+<li>Jika diminta, izinkan "Instal dari sumber tidak dikenal" untuk browser kamu.</li>
+<li>Tekan Instal, lalu buka aplikasinya.</li>
+</ol>
 </section>
 </main>
 <div id="sandbox" aria-hidden="true"></div>
@@ -4474,7 +4500,7 @@ function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.text
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Image to Vector v2','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace v2','Auto Trace v3']],
 ['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Ubah Nama Group','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
-['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK']],
+['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link','HTML ke APK','Download APK']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
 ws.forEach(function(w,i){var s=e('span','w',w);s.style.setProperty('--i',i);if(i>=ws.length-2)s.classList.add('g');T.append(s,' ')});
@@ -4781,6 +4807,18 @@ TAB.addEventListener('click',function(){
   SEC.hidden=false;TAB.setAttribute('aria-selected','true');if(!last)gen()});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
   if(!t||t.id==='t-pw')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
+})();
+</script>
+<script>
+(function(){
+var TAB=document.getElementById('t-gapk'),SEC=document.getElementById('p-gapk');
+if(!TAB||!SEC)return;
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true')});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-gapk')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
 })();
 </script>
 </body>
