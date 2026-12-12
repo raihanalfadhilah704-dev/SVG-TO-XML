@@ -4456,5 +4456,85 @@ $('gn-dl').onclick=function(){var a=document.createElement('a');a.href=URL.creat
 $('gn-copy').onclick=function(){try{navigator.clipboard.writeText(keluar()).then(function(){$('gn-info').textContent='XML disalin.'},function(){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'})}catch(e){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'}};
 })();
 </script>
+
+<!-- Motion system: GSAP + ScrollTrigger + Lenis -->
+<style id="vektora-motion-reset">
+/* Matikan seluruh animasi/transisi CSS lama. Animasi baru dikendalikan GSAP. */
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.rv,.rv:not(.in){opacity:1!important;filter:none!important}
+#hz-bg{display:none!important}
+.hero::after,.hh::after,html::before,html::after{display:none!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap || !window.ScrollTrigger || !window.Lenis) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* Smooth scroll */
+  const lenis = new Lenis({duration:1.15,smoothWheel:true,syncTouch:false});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time)=>lenis.raf(time*1000));
+  gsap.ticker.lagSmoothing(0);
+
+  /* Judul beranda muncul per kata saat masuk area scroll */
+  function animateWords(){
+    const title=document.querySelector('#hh-t');
+    if(title){
+      const words=title.querySelectorAll('.w');
+      if(words.length){
+        gsap.fromTo(words,{y:34,opacity:0,filter:'blur(7px)'},{
+          y:0,opacity:1,filter:'blur(0px)',duration:.7,stagger:.12,ease:'power3.out',
+          scrollTrigger:{trigger:title,start:'top 88%',once:true}
+        });
+      }
+    }
+  }
+
+  /* Judul section muncul saat discroll */
+  gsap.utils.toArray('#hz-home .hs h2, main > section > p:first-child, .hero h1').forEach((el)=>{
+    gsap.fromTo(el,{y:24,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out',
+      scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+  });
+
+  /* Card masuk saat discroll */
+  gsap.utils.toArray('#hz-home .hc').forEach((card,i)=>{
+    gsap.fromTo(card,{y:34,opacity:0,scale:.97},{y:0,opacity:1,scale:1,
+      duration:.65,delay:(i%4)*.08,ease:'power3.out',
+      scrollTrigger:{trigger:card,start:'top 92%',once:true}});
+    card.addEventListener('pointerenter',()=>{
+      if(matchMedia('(hover:hover)').matches) gsap.to(card,{y:-6,scale:1.015,duration:.22,ease:'power2.out',overwrite:true});
+    });
+    card.addEventListener('pointerleave',()=>{
+      gsap.to(card,{y:0,scale:1,duration:.28,ease:'power2.out',overwrite:true});
+    });
+  });
+
+  /* Card sosial dan panel utama juga punya hover ringan */
+  gsap.utils.toArray('.sos, main > section').forEach((card)=>{
+    card.addEventListener('pointerenter',()=>{
+      if(matchMedia('(hover:hover)').matches) gsap.to(card,{y:-3,duration:.2,ease:'power2.out',overwrite:true});
+    });
+    card.addEventListener('pointerleave',()=>gsap.to(card,{y:0,duration:.25,ease:'power2.out',overwrite:true}));
+  });
+
+  /* Beranda dapat dibuat setelah login, jadi jalankan ulang saat terlihat */
+  const home=document.getElementById('hz-home');
+  if(home){
+    const mo=new MutationObserver(()=>{
+      if(!home.hidden){
+        animateWords();
+        ScrollTrigger.refresh();
+      }
+    });
+    mo.observe(home,{attributes:true,attributeFilter:['hidden']});
+  }
+  animateWords();
+  window.addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
+})();
+</script>
+
 </body>
 </html>
