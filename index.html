@@ -375,6 +375,28 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 #at-cmp .pv{margin-top:6px}
 #at-cmp .pv img{display:block;width:100%;max-height:60vh;object-fit:contain}
 </style>
+<style id="v2-css">
+.v2m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.v2m button{margin:0;padding:10px 6px;font-size:.84rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.v2m button[aria-pressed=true]{background:var(--ai,linear-gradient(135deg,var(--accent),var(--accent2)));color:var(--on);border-color:var(--accent)}
+.v2-wrap{margin-top:12px;max-height:72vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.25);-webkit-overflow-scrolling:touch}
+.v2-stage{position:relative;width:100%;user-select:none;-webkit-user-select:none;cursor:col-resize;line-height:0}
+.v2-lay{position:absolute;inset:0;pointer-events:none}
+.v2-lay img,.v2-lay svg{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;-webkit-user-drag:none}
+.v2-stage.bg-checker .v2-lay{background:conic-gradient(#c8c8c8 25%,#fff 0 50%,#c8c8c8 0 75%,#fff 0) 0 0/20px 20px}
+.v2-stage.bg-white .v2-lay{background:#fff}
+.v2-stage.bg-black .v2-lay{background:#000}
+.v2-hnd{position:absolute;top:0;bottom:0;left:50%;width:48px;margin-left:-24px;z-index:3;cursor:ew-resize;touch-action:none;outline:0}
+.v2-hnd[hidden]{display:none}
+.v2-hnd::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.55)}
+.v2-hnd span{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--ai,var(--accent));border:3px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.55);display:grid;place-items:center;color:var(--on);font:800 15px/1 system-ui,sans-serif;letter-spacing:-1px}
+.v2-hnd span::after{content:"\25C0\25B6";font-size:11px;letter-spacing:2px}
+.v2-hnd:focus-visible span{outline:2px solid var(--accent2);outline-offset:3px}
+.v2-tag{position:absolute;top:8px;z-index:2;padding:3px 10px;border-radius:99px;font:700 11px/1.5 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.62);pointer-events:none}
+.v2-tag.l{left:8px}.v2-tag.r{right:8px}
+.v2-tag[hidden]{display:none}
+.v2-hint{font-size:.78rem}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -417,12 +439,13 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-draw" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Gambar</span></button>
 <button role="tab" id="t-r2s" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><span>Raster ke SVG</span></button>
 <button role="tab" id="t-i2v" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-5 3 3 2-2 3 4"/><circle cx="16" cy="9" r="1.200"/></svg><span>Image to Vector HD</span></button>
+<button role="tab" id="t-iv2" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M8 10l-2 2 2 2M16 10l2 2-2 2"/></svg><span>Image to Vector v2</span></button>
 <button role="tab" id="t-bg" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21h10M5 15l8-9a2 2 0 012.800-.2l2.400 2.400a2 2 0 010 2.800L11 19H8z"/></svg><span>Hapus Latar</span></button>
 <button role="tab" id="t-bhd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.500L20 18M8 16.500L20 6M12 12h.01"/></svg><span>BG Remover HD</span></button>
 <button role="tab" id="t-hd" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6v12M5 12h5M10 6v12M14 6h2.500a4.500 4.500 0 010 12H14z"/></svg><span>HD Foto</span></button>
 <button role="tab" id="t-pal" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.600 0 2-1 1.600-2-.5-1.200.2-2.500 1.700-2.500H17a4 4 0 004-4C21 6.500 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></svg><span>Color Palette</span></button>
 <button role="tab" id="t-vw" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 5 19 5"/><rect x="3" y="17" width="4" height="4" rx=".8"/><rect x="17" y="3" width="4" height="4" rx=".8"/></svg><span>Vector Workspace</span></button>
-<button role="tab" id="t-at" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace</span></button>
+<button role="tab" id="t-at" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace v2</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="am" aria-label="Alight Motion">
 <button role="tab" id="t-conv" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></svg><span>SVG ke XML</span></button>
@@ -883,14 +906,69 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <button id="iv-copy" class="alt" disabled>Salin kode SVG</button>
   <button id="iv-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
 </section>
+<section id="p-iv2" hidden>
+  <p><b>Image to Vector v2</b>: ubah gambar jadi vector SVG, lalu bandingkan <b>sebelum (asli)</b> dan <b>sesudah (vector)</b> dengan garis yang bisa digeser. Bisa di-zoom untuk memeriksa detail. Versi lama (Image to Vector HD) tetap ada. Semua diproses di perangkatmu.</p>
+  <label for="v2-file">Gambar</label>
+  <input type="file" id="v2-file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+  <label for="v2-pre">Preset kualitas</label>
+  <select id="v2-pre">
+    <option value="logo">Logo / ikon (4 warna, bersih)</option>
+    <option value="ilus">Ilustrasi (8 warna)</option>
+    <option value="foto" selected>Foto HD (16 warna, detail tinggi)</option>
+    <option value="ultra">Ultra HD (32 warna, paling mirip, lebih lambat)</option>
+  </select>
+  <details class="apicfg"><summary>Pengaturan lanjutan</summary>
+    <div class="row">
+      <div><label for="v2-ncol">Warna: <output id="v2-ncolval">16</output></label><input type="range" id="v2-ncol" min="2" max="48" value="16"></div>
+      <div><label for="v2-det">Detail: <output id="v2-detval">2000</output></label><input type="range" id="v2-det" min="300" max="3000" step="100" value="2000"></div>
+    </div>
+    <div class="row">
+      <div><label for="v2-smo">Kehalusan: <output id="v2-smoval">4</output></label><input type="range" id="v2-smo" min="1" max="20" value="4"></div>
+      <div><label for="v2-spk">Buang bintik: <output id="v2-spkval">6</output></label><input type="range" id="v2-spk" min="0" max="400" value="6"></div>
+    </div>
+    <div class="row">
+      <div><label for="v2-hd">HD otomatis</label><select id="v2-hd"><option value="1">Mati</option><option value="2" selected>2x</option><option value="3">3x</option></select></div>
+      <div><label for="v2-mode">Mode objek</label><select id="v2-mode"><option value="stack">Bertumpuk, tanpa celah</option><option value="color">Murni, mudah diedit</option></select></div>
+    </div>
+  </details>
+  <label class="check"><input type="checkbox" id="v2-rm"> Hapus latar polos</label>
+  <label class="check"><input type="checkbox" id="v2-auto"> Tingkatkan otomatis sampai akurasi 98% (lebih lama)</label>
+  <button id="v2-go">Konversi ke Vector v2</button>
+  <p id="v2-info" role="status"></p>
+  <div id="v2-cmp" hidden>
+    <div class="v2m" role="group" aria-label="Mode tampilan">
+      <button type="button" id="v2-m-geser" aria-pressed="true">Geser</button>
+      <button type="button" id="v2-m-asli" aria-pressed="false">Asli</button>
+      <button type="button" id="v2-m-vector" aria-pressed="false">Vector</button>
+    </div>
+    <div class="row">
+      <div><label for="v2-zoom">Zoom: <output id="v2-zoomval">1x</output></label><input type="range" id="v2-zoom" min="1" max="6" step=".5" value="1"></div>
+      <div><label for="v2-bg">Latar pratinjau</label><select id="v2-bg"><option value="checker">Kotak-kotak</option><option value="white">Putih</option><option value="black">Hitam</option></select></div>
+    </div>
+    <div class="v2-wrap" id="v2-wrap">
+      <div class="v2-stage bg-checker" id="v2-stage">
+        <div class="v2-lay" id="v2-a"></div>
+        <div class="v2-lay" id="v2-b"></div>
+        <span class="v2-tag l" id="v2-tl">Sebelum</span><span class="v2-tag r" id="v2-tr">Sesudah</span>
+        <div class="v2-hnd" id="v2-h" tabindex="0" role="slider" aria-label="Geser untuk membandingkan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+      </div>
+    </div>
+    <p class="v2-hint">Tarik lingkaran di garis untuk menggeser, atau ketuk di gambar untuk memindahkan garis. Saat di-zoom, geser gambar dengan jari di luar lingkaran.</p>
+  </div>
+  <button id="v2-dl" disabled>Unduh SVG</button>
+  <button id="v2-ws" class="alt" disabled>Edit di Vector Workspace</button>
+  <button id="v2-copy" class="alt" disabled>Salin kode SVG</button>
+  <button id="v2-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
+</section>
 <section id="p-at" hidden>
-  <p>Auto Trace: unggah gambar, tool mengenali jenisnya (garis, logo, ilustrasi, foto), memilih pengaturan terbaik, lalu mengulang dengan detail lebih tinggi kalau hasilnya belum mirip. Semua diproses di perangkatmu.</p>
+  <p><b>Auto Trace v2</b>: unggah gambar, tool mengenali jenisnya (garis, logo, ilustrasi, foto), lalu mengulang trace dengan detail dan jumlah warna yang makin tinggi sambil mengukur kemiripan dengan gambar asli, sampai mencapai target akurasi atau pengaturan maksimal. Angka akurasi yang tampil adalah hasil ukur sungguhan. Semua diproses di perangkatmu.</p>
   <label for="at-file">Gambar</label>
   <input type="file" id="at-file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
   <div class="row">
     <div><label for="at-kind">Jenis gambar</label><select id="at-kind"><option value="auto" selected>Deteksi otomatis</option><option value="bw">Garis / hitam-putih</option><option value="logo">Logo / ikon</option><option value="ilus">Ilustrasi</option><option value="foto">Foto</option></select></div>
     <div><label for="at-q">Mode</label><select id="at-q"><option value="fast">Cepat (1 kali)</option><option value="auto" selected>Otomatis (maks 3 kali)</option><option value="max">Presisi (detail maksimal)</option></select></div>
   </div>
+  <label for="at-target">Target akurasi</label><select id="at-target"><option value="95">95%</option><option value="97">97%</option><option value="98" selected>98%</option><option value="99">99% (berat, banyak layer)</option></select>
   <label class="check"><input type="checkbox" id="at-rm" checked> Hapus latar polos otomatis (jika terdeteksi)</label>
   <button id="at-go">Auto Trace</button>
   <p id="at-info" role="status"></p>
@@ -3545,6 +3623,109 @@ $('iv-xml').onclick=function(){var m=out.match(/viewBox="0 0 (\d+) (\d+)"/);
   $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})};
 })();
 </script>
+<script>
+/* ===== Image to Vector v2: pratinjau sebelum/sesudah yang bisa digeser (v1 tetap ada) ===== */
+(function(){
+var $=function(i){return document.getElementById(i)},S={svg:'',nama:'hasil',url:null,mode:'geser',pct:50,W:1,H:1};
+var PRE={logo:[4,1600,8,20,2],ilus:[8,1800,6,10,2],foto:[16,2000,4,6,2],ultra:[32,2400,3,3,2]},K=['ncol','det','smo','spk'];
+var TAB=$('t-iv2'),SEC=$('p-iv2'),stage=$('v2-stage'),hnd=$('v2-h');
+function nilai(){K.forEach(function(k){$('v2-'+k+'val').textContent=$('v2-'+k).value})}
+K.forEach(function(k){$('v2-'+k).addEventListener('input',nilai)});
+$('v2-pre').addEventListener('change',function(){var v=PRE[this.value];K.forEach(function(k,i){$('v2-'+k).value=v[i]});$('v2-hd').value=v[4];nilai()});
+
+/* pindah tab (mandiri, sama seperti tool lain) */
+TAB.addEventListener('click',function(){
+  [].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
+  SEC.hidden=false;TAB.setAttribute('aria-selected','true')});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');
+  if(!t||t.id==='t-iv2')return;SEC.hidden=true;TAB.setAttribute('aria-selected','false')},true);
+$('v2-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;S.nama=f.name.replace(/\.[^.]+$/,'')||'hasil';
+  $('v2-info').textContent=f.name+' dimuat. Pilih preset lalu tekan Konversi.'});
+
+/* ----- pembanding sebelum/sesudah ----- */
+function terap(){
+  var m=S.mode,p=m==='asli'?100:m==='vector'?0:S.pct;
+  $('v2-b').style.clipPath='inset(0 0 0 '+p+'%)';
+  hnd.style.left=p+'%';hnd.hidden=m!=='geser';
+  $('v2-tl').hidden=m==='vector';$('v2-tr').hidden=m==='asli';
+  $('v2-tl').textContent=m==='asli'?'Asli':'Sebelum (asli)';$('v2-tr').textContent=m==='vector'?'Vector':'Sesudah (vector)';
+  if(m==='vector'){$('v2-tr').style.right='8px'}
+  hnd.setAttribute('aria-valuenow',String(Math.round(S.pct)));
+  ['geser','asli','vector'].forEach(function(k){$('v2-m-'+k).setAttribute('aria-pressed',String(k===m))})}
+function pos(x){var r=stage.getBoundingClientRect();S.pct=Math.max(0,Math.min(100,(x-r.left)/r.width*100));terap()}
+['geser','asli','vector'].forEach(function(k){$('v2-m-'+k).onclick=function(){S.mode=k;terap()}});
+var drag=false;
+hnd.addEventListener('pointerdown',function(e){drag=true;try{hnd.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();e.stopPropagation()});
+hnd.addEventListener('pointermove',function(e){if(drag)pos(e.clientX)});
+['pointerup','pointercancel'].forEach(function(ev){hnd.addEventListener(ev,function(){drag=false})});
+hnd.addEventListener('click',function(e){e.stopPropagation()});
+hnd.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?-2:e.key==='ArrowRight'?2:0;if(!d)return;S.pct=Math.max(0,Math.min(100,S.pct+d));terap();e.preventDefault()});
+stage.addEventListener('click',function(e){if(S.mode==='geser')pos(e.clientX)});
+$('v2-zoom').addEventListener('input',function(){var z=+this.value;$('v2-zoomval').textContent=z+'x';stage.style.width=z*100+'%'});
+$('v2-bg').addEventListener('change',function(){stage.className='v2-stage bg-'+this.value});
+
+/* ----- ukur akurasi (100 - rata-rata selisih warna) ----- */
+function pix(src,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);return g.getImageData(0,0,w,h).data}
+async function acuan(file){
+  var bmp=await createImageBitmap(file),m=384/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m));
+  var a=pix(bmp,w,h);if(bmp.close)bmp.close();return{a:a,w:w,h:h}}
+async function skor(ref,svg){
+  var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),im=new Image();
+  try{await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=url})}finally{URL.revokeObjectURL(url)}
+  var b=pix(im,ref.w,ref.h),a=ref.a,d=0,i;
+  for(i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+  return Math.max(0,100-d/(a.length/4*3*255)*100)}
+function tombol(on){['v2-dl','v2-ws','v2-copy','v2-xml'].forEach(function(i){$(i).disabled=!on})}
+
+$('v2-go').onclick=async function(){
+  var f=$('v2-file').files[0],info=$('v2-info'),V=window.__vec,btn=this;
+  tombol(false);$('v2-cmp').hidden=true;
+  if(!f){info.textContent='Pilih gambar dulu.';return}
+  if(!V){info.textContent='Mesin trace belum siap. Muat ulang halaman.';return}
+  btn.disabled=true;
+  try{
+    info.textContent='Memproses '+f.name+'... mode HD butuh beberapa detik.';await new Promise(function(r){setTimeout(r,40)});
+    var b0={n:+$('v2-ncol').value,detail:+$('v2-det').value,smo:+$('v2-smo').value,spk:+$('v2-spk').value,hd:+$('v2-hd').value},
+      rungs=[b0],ref=await acuan(f),best=null,prev=-1,k,p,r,svg,ac,rm=$('v2-rm').checked,mode=$('v2-mode').value;
+    if($('v2-auto').checked)rungs.push(
+      {n:Math.min(48,Math.round(b0.n*1.5)),detail:Math.min(3000,b0.detail+400),smo:Math.max(2,b0.smo-1),spk:Math.max(2,Math.round(b0.spk/2)),hd:b0.hd},
+      {n:Math.min(48,b0.n*2),detail:3000,smo:2,spk:2,hd:b0.hd});
+    for(k=0;k<rungs.length;k++){
+      p=rungs[k];
+      if(rungs.length>1)info.textContent='Pass '+(k+1)+' dari maks '+rungs.length+': '+p.n+' warna, detail '+p.detail+'\n'+(best?'Akurasi terbaik sejauh ini '+best.ac.toFixed(1)+'% (target 98%)\n':'')+'Mode HD butuh beberapa detik.';
+      await new Promise(function(r2){setTimeout(r2,40)});
+      r=V.tracePhoto(await V.readBitmap(f),{n:p.n,detail:p.detail,thr:128,smo:p.smo,spk:p.spk,mode:mode,rmbg:rm,tol:80,hd:p.hd});
+      if(!r.out.length)continue;
+      svg=V.svgDoc(r.out,r.W,r.H);ac=await skor(ref,svg);
+      if(!best||ac>best.ac)best={svg:svg,ac:ac,layers:r.out.length,n:p.n,W:r.W,H:r.H,pass:k+1};
+      if(ac>=98)break;
+      if(k>=1&&best.ac-prev<0.1)break;
+      prev=best.ac}
+    if(!best)throw new Error('Tidak ada bentuk yang terdeteksi. Coba naikkan Warna atau turunkan Buang bintik.');
+    S.svg=best.svg;S.W=best.W;S.H=best.H;
+    if(S.url)URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(f);
+    var im=new Image();im.src=S.url;im.alt='Gambar asli';im.draggable=false;
+    $('v2-a').innerHTML='';$('v2-a').append(im);$('v2-b').innerHTML=best.svg;
+    stage.style.aspectRatio=best.W+' / '+best.H;
+    S.mode='geser';S.pct=50;terap();$('v2-cmp').hidden=false;tombol(true);
+    info.textContent='Selesai: '+best.layers+' layer, '+best.n+' warna, '+Math.ceil(best.svg.length/1024)+' KB.\nAkurasi terukur '+best.ac.toFixed(1)+'% (100 dikurangi rata-rata selisih warna).'
+      +(best.pass>1?' Hasil terbaik dari pass ke-'+best.pass+'.':'')+'\nGeser garis untuk membandingkan sebelum dan sesudah.'
+      +(best.ac<98&&!$('v2-auto').checked?' Kurang mirip? Aktifkan peningkatan otomatis atau pilih Ultra HD.':'');
+    $('v2-cmp').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){info.textContent=e.message||'Gagal memproses gambar.'}
+  btn.disabled=false};
+$('v2-dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([S.svg],{type:'image/svg+xml'}));
+  a.download=S.nama+'-vector-v2.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)};
+$('v2-copy').onclick=async function(){try{await navigator.clipboard.writeText(S.svg);$('v2-info').textContent='Kode SVG disalin.'}catch(e){$('v2-info').textContent='Gagal menyalin. Pakai tombol Unduh.'}};
+$('v2-ws').onclick=function(){try{$('t-vw').click();window.__ws.load(S.svg);$('vw-info').textContent='Hasil Image to Vector v2 dimuat. Pilih layer untuk mengedit.'}catch(e){$('v2-info').textContent=e.message||'Vector Workspace belum siap.'}};
+$('v2-xml').onclick=function(){var m=S.svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+  $('code').value=S.svg;$('file').value='';if(m){$('w').value=m[1];$('h').value=m[2]}
+  $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})};
+terap();
+})();
+</script>
 <script type="module">
 const C=window.HZ_FIREBASE,$=i=>document.getElementById(i),g=i=>$('hz-'+i),A=window.hzApi,say=t=>{g('msg').textContent=t};
 if(window.HZ_FB_ON&&A){try{await run()}catch(e){say('Firebase gagal dimuat. Cek koneksi dan konfigurasi.')}}
@@ -3622,8 +3803,17 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 /* =====================  AUTO TRACE  ===================== */
 var AT={svg:'',nama:'hasil',url:null};
 var NAMA={bw:'Garis / hitam-putih',logo:'Logo / ikon',ilus:'Ilustrasi',foto:'Foto'};
-var PS={bw:{n:2,detail:1600,smo:8,spk:20,hd:2,tg:94},logo:{n:5,detail:1600,smo:6,spk:12,hd:2,tg:93},
-  ilus:{n:10,detail:1800,smo:5,spk:8,hd:2,tg:90},foto:{n:16,detail:2000,smo:4,spk:5,hd:2,tg:86}};
+/* ----- Auto Trace v2: tangga pengaturan dari ringan ke presisi ----- */
+function jepit(v,a,b){return Math.max(a,Math.min(b,v))}
+function tangga(kind,an){
+  var big=an.big>=1600?1:2,sg=an.sig,T=an.thr,L=[],i,rung;
+  var DET=[1600,1900,2200,2500,2800,3000],SMO=[6,5,4,3,3,2],SPK=[12,8,5,4,3,2],NS,TH=[T,T-18,T+18,T,T,T];
+  if(kind==='bw'){NS=[2,2,2,2,4,6];DET=[1600,2200,2800,3000,2800,3000];SMO=[8,6,4,3,3,3];SPK=[20,10,6,3,3,2]}
+  else if(kind==='logo')NS=[jepit(sg+1,4,8),jepit(sg+3,6,12),14,20,28,40];
+  else if(kind==='ilus')NS=[12,18,26,34,42,48];
+  else NS=[20,28,36,44,48,48];
+  for(i=0;i<6;i++)L.push({n:NS[i],detail:DET[i],thr:jepit(TH[i],40,220),smo:SMO[i],spk:SPK[i],hd:big});
+  return L}
 
 async function analisis(file){
   var bmp=await createImageBitmap(file),m=160/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m)),
@@ -3651,15 +3841,15 @@ async function analisis(file){
 
 function pix(src,w,h,fill){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle=fill;g.fillRect(0,0,w,h);g.drawImage(src,0,0,w,h);return g.getImageData(0,0,w,h).data}
-async function akurasi(file,svg,fill){
-  var bmp=await createImageBitmap(file),m=256/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m));
-  var a=pix(bmp,w,h,fill);if(bmp.close)bmp.close();
+async function acuan(file,fill){
+  var bmp=await createImageBitmap(file),m=384/Math.max(bmp.width,bmp.height),w=Math.max(8,Math.round(bmp.width*m)),h=Math.max(8,Math.round(bmp.height*m));
+  var a=pix(bmp,w,h,fill);if(bmp.close)bmp.close();return{a:a,w:w,h:h}}
+async function skor(ref,svg){
   var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),im=new Image();
-  await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=url});
-  var b=pix(im,w,h,fill);URL.revokeObjectURL(url);
-  var d=0;for(var i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
-  return Math.max(0,100-d/(a.length/4*3*255)*100*2)}
-
+  try{await new Promise(function(ok,no){im.onload=ok;im.onerror=no;im.src=url})}finally{URL.revokeObjectURL(url)}
+  var b=pix(im,ref.w,ref.h,ref.fill),a=ref.a,d=0,i;
+  for(i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+  return Math.max(0,100-d/(a.length/4*3*255)*100)}
 function atBtn(on){['at-ws','at-dl','at-copy','at-xml'].forEach(function(i){$(i).disabled=!on})}
 $('at-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;AT.nama=f.name.replace(/\.[^.]+$/,'')||'hasil';
   $('at-info').textContent=f.name+' dimuat. Tekan Auto Trace.';atBtn(false);$('at-cmp').hidden=true});
@@ -3671,29 +3861,33 @@ $('at-go').onclick=async function(){
   this.disabled=true;
   try{
     info.textContent='Menganalisis gambar...';await tick();
-    var an=await analisis(f),sel=$('at-kind').value,kind=sel==='auto'?an.kind:sel,mode=$('at-q').value,p=Object.assign({},PS[kind]);
-    if(kind==='logo')p.n=Math.min(8,Math.max(4,an.sig+1));
-    if(kind==='ilus')p.n=Math.min(14,Math.max(8,an.sig+2));
-    if(an.big>=1600)p.hd=1;
-    if(mode==='max'){p.n=kind==='bw'?4:Math.min(32,Math.round(p.n*1.6));p.detail=2400;p.smo=Math.max(2,p.smo-2);p.spk=Math.max(2,Math.round(p.spk/2))}
-    var rm=$('at-rm').checked&&an.bg,fill=rm?an.bgc:'#fff',passes=mode==='fast'?1:mode==='max'?2:3,best=null,k;
-    for(k=0;k<passes;k++){
-      info.textContent='Pass '+(k+1)+' dari '+passes+': '+NAMA[kind]+', '+p.n+' warna, detail '+p.detail+'...\nMode HD butuh beberapa detik.';await tick();
-      var r=V.tracePhoto(await V.readBitmap(f),{n:p.n,detail:p.detail,thr:an.thr,smo:p.smo,spk:p.spk,mode:'stack',rmbg:rm,tol:80,hd:p.hd});
-      if(r.out.length){
-        var svg=V.svgDoc(r.out,r.W,r.H),ac=await akurasi(f,svg,fill);
-        if(!best||ac>best.ac)best={svg:svg,ac:ac,layers:r.out.length,pass:k+1,n:p.n};
-        if(ac>=p.tg)break}
-      if(k<passes-1){p.n=(kind==='bw'&&p.n===2)?4:Math.min(32,Math.round(p.n*1.5));p.detail=Math.min(2400,p.detail+300);p.smo=Math.max(2,p.smo-1);p.spk=Math.max(2,Math.round(p.spk/2))}}
+    var an=await analisis(f),sel=$('at-kind').value,kind=sel==='auto'?an.kind:sel,mode=$('at-q').value,target=+$('at-target').value||98,
+      rm=$('at-rm').checked&&an.bg,fill=rm?an.bgc:'#fff',lad=tangga(kind,an),
+      rungs=mode==='fast'?lad.slice(0,1):mode==='max'?lad.slice(2):lad.slice(0,4),
+      ref=await acuan(f,fill),best=null,prev=-1,k,p,r,svg,ac,hist=[];
+    ref.fill=fill;
+    for(k=0;k<rungs.length;k++){
+      p=rungs[k];
+      info.textContent='Pass '+(k+1)+' dari maks '+rungs.length+': '+NAMA[kind]+', '+p.n+' warna, detail '+p.detail+'\n'+(hist.length?'Akurasi terbaik sejauh ini '+best.ac.toFixed(1)+'% (target '+target+'%)\n':'')+'Mode HD butuh beberapa detik.';await tick();
+      r=V.tracePhoto(await V.readBitmap(f),{n:p.n,detail:p.detail,thr:p.thr,smo:p.smo,spk:p.spk,mode:'stack',rmbg:rm,tol:80,hd:p.hd});
+      if(!r.out.length)continue;
+      svg=V.svgDoc(r.out,r.W,r.H);ac=await skor(ref,svg);hist.push(ac);
+      if(!best||ac>best.ac)best={svg:svg,ac:ac,layers:r.out.length,pass:k+1,n:p.n};
+      if(ac>=target)break;
+      if(mode==='auto'&&k>=2&&best.ac-prev<0.1)break;   /* sudah mentok, jangan buang waktu */
+      prev=best.ac}
     if(!best)throw new Error('Tidak ada bentuk yang terdeteksi. Coba pilih jenis gambar lain atau matikan hapus latar.');
     AT.svg=best.svg;
     if(AT.url)URL.revokeObjectURL(AT.url);AT.url=URL.createObjectURL(f);
     $('at-a').innerHTML='';var im=new Image();im.src=AT.url;im.alt='Gambar asli';$('at-a').append(im);
     $('at-b').innerHTML=best.svg;$('at-cmp').hidden=false;atBtn(true);
-    info.textContent='Selesai: '+NAMA[kind]+(sel==='auto'?' (terdeteksi otomatis)':'')+', '+best.n+' warna, '+best.layers+' layer, '+Math.ceil(best.svg.length/1024)+' KB.\nAkurasi warna sekitar '+best.ac.toFixed(1)+'% (hasil terbaik dari pass ke-'+best.pass+').'+(rm?' Latar polos dihapus.':'')+(best.layers>500?'\nLayer cukup banyak. Di Vector Workspace pakai Gabung warna sama agar ringan di Alight Motion.':'')
+    var cap=best.ac>=target;
+    info.textContent='Selesai: '+NAMA[kind]+(sel==='auto'?' (terdeteksi otomatis)':'')+', '+best.n+' warna, '+best.layers+' layer, '+Math.ceil(best.svg.length/1024)+' KB.\nAkurasi terukur '+best.ac.toFixed(1)+'% (pass ke-'+best.pass+', target '+target+'% '+(cap?'tercapai':'belum tercapai')+').'
+      +(cap?'':'\nCoba mode Presisi, atau pilih jenis gambar yang pas. Foto penuh gradasi memang sulit menyentuh target tinggi dengan jumlah warna terbatas.')
+      +(rm?'\nLatar polos dihapus.':'')+(best.layers>500?'\nLayer cukup banyak. Di Vector Workspace pakai Gabung warna sama agar ringan di Alight Motion.':'')
   }catch(e){info.textContent=e.message||'Gagal memproses gambar.'}
   this.disabled=false};
-$('at-dl').onclick=function(){unduh(AT.nama+'-autotrace.svg',AT.svg)};
+$('at-dl').onclick=function(){unduh(AT.nama+'-autotrace-v2.svg',AT.svg)};
 $('at-copy').onclick=function(){salin(AT.svg,$('at-info'),'Kode SVG disalin.')};
 $('at-xml').onclick=function(){keXML(AT.svg)};
 $('at-ws').onclick=function(){try{$('t-vw').click();ws.load(AT.svg);$('vw-info').textContent='Hasil Auto Trace dimuat. Pilih layer untuk mengedit.'}catch(e){$('at-info').textContent=e.message}};
@@ -3958,7 +4152,7 @@ var $=function(i){return document.getElementById(i)},H=$('hz-home'),M=document.q
 RM=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 var K=[
-['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace']],
+['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Image to Vector v2','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace v2']],
 ['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
 ['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
