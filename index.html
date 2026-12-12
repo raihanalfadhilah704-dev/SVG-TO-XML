@@ -456,6 +456,9 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .pf-stage{position:relative;width:min(300px,100%);margin:16px auto 0;aspect-ratio:1;border-radius:18px;overflow:hidden;touch-action:none;background:#000}.pf-stage canvas{display:block;width:100%;height:100%;cursor:grab}
 .pf-stage i{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent calc(50% - 1px),rgba(2,6,16,.8) 50%)}.pf-stage i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
 .pf-view[hidden]{display:none}#pf-toast{position:fixed;left:50%;bottom:26px;z-index:130;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:#06101f;border:1px solid var(--accent);box-shadow:0 0 24px -4px var(--glow);font-size:.84rem;font-weight:700;animation:pfin .35s both}
+.pf-dev{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 14px 0}.pf-dev span{display:block;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);min-width:0}.pf-dev span[hidden]{display:none}.pf-dev small{display:block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}.pf-dev b{display:block;font-size:.86rem;overflow-wrap:anywhere}
+.pf-dev .on{color:#4ade80}.pf-dev .off{color:#fb7185}.pf-dev .on::before,.pf-dev .off::before{content:"● "}.pf-dev i{display:block;height:5px;margin-top:5px;border-radius:9px;background:var(--line);overflow:hidden}.pf-dev u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--r1),#4ade80);transition:width .6s}
+.pf-dev .rl b{color:var(--r1)}
 #hz-side #hz-hi{display:none}
 @media(prefers-reduced-motion:reduce){.pf-ring{animation:none}}
 </style>
@@ -4512,7 +4515,7 @@ function paint(el,p){el.textContent='';el.style.background='';if(p.photo)el.styl
 function ring(av){return'<span class="pf-ring"><span class="pf-av" '+av+'></span></span>'}
 function card(cls){var c=document.createElement('section');c.className='pf-card '+cls;c.setAttribute('aria-label','Profil');
  c.innerHTML='<div class="pf-ban"></div><div class="pf-row"><button type="button" class="pf-avbtn" data-pf-edit aria-label="Ganti foto profil">'+ring('data-pf-av')+'<span class="pf-cam">'+CAM+'</span></button><div class="pf-t"><b class="pf-nm"></b><small class="pf-hd"></small></div></div><p class="pf-bi"></p>'+
- (cls==='pf-home'?'<div class="pf-stats"><div><b class="s-buka">0</b><small>Tools dibuka</small></div><div><b class="s-fav">0</b><small>Favorit</small></div><div><b class="s-since">-</b><small>Bergabung</small></div></div>':'')+
+ (cls==='pf-home'?'<div class="pf-dev"><span><small>Negara</small><b id="d-ne">-</b></span><span><small>Device</small><b id="d-dv">-</b></span><span><small>Browser</small><b id="d-br">-</b></span><span><small>Status</small><b id="d-st">-</b></span><span id="d-bw" hidden><small>Baterai</small><b id="d-bt"></b><i><u id="d-bu"></u></i></span><span class="rl"><small>Role</small><b>Member</b></span></div><div class="pf-stats"><div><b class="s-buka">0</b><small>Tools dibuka</small></div><div><b class="s-fav">0</b><small>Favorit</small></div><div><b class="s-since">-</b><small>Bergabung</small></div></div>':'')+
  '<div class="pf-lv"><span class="pf-lvn"></span><i><u></u></i></div><button type="button" class="pf-b pri" data-pf-edit>'+CAM+' Edit profil</button>';return c}
 function stats(){if(!P)return;var d=A.get('hz_d_'+user,{})||{},b=d.buka||0,l=Math.floor(b/8);
  Q('.s-buka').forEach(function(n){n.textContent=b});Q('.s-fav').forEach(function(n){n.textContent=(d.fav||[]).length});
@@ -4570,6 +4573,17 @@ cv.onpointermove=function(e){if(!ptr)return;var k=S0/cv.getBoundingClientRect().
 cv.onpointerup=cv.onpointercancel=function(){ptr=null};
 $('pf-back').onclick=function(){view(1)};
 $('pf-use').onclick=function(){var c=document.createElement('canvas');c.width=c.height=360;comp(c.getContext('2d'),360);D.photo=c.toDataURL('image/jpeg',.88);D.emoji='';view(1);pv();say('Foto siap. Tekan Simpan profil.')};
+function devinfo(){var ua=navigator.userAgent,t=function(i,v){$(i).textContent=v},
+ dv=/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iOS':/Windows/.test(ua)?'Windows':/Mac/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Perangkat',
+ br=/Edg\//.test(ua)?'Edge':/OPR\/|Opera/.test(ua)?'Opera':/SamsungBrowser/.test(ua)?'Samsung Internet':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'Browser',
+ tz='',rg=((navigator.language||'').split('-')[1]||'').toUpperCase(),ne='-';
+ try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ if(/^Asia\/(Jakarta|Makassar|Jayapura|Pontianak)$/.test(tz))rg='ID';
+ if(/^[A-Z]{2}$/.test(rg)){var fl=String.fromCodePoint(127397+rg.charCodeAt(0),127397+rg.charCodeAt(1));try{ne=fl+' '+new Intl.DisplayNames(['id'],{type:'region'}).of(rg)}catch(e){ne=fl+' '+rg}}
+ t('d-ne',ne);t('d-dv',dv);t('d-br',br);
+ function net(){var o=navigator.onLine,e=$('d-st');e.textContent=o?'Online':'Offline';e.className=o?'on':'off'}net();addEventListener('online',net);addEventListener('offline',net);
+ if(navigator.getBattery)navigator.getBattery().then(function(b){function u(){var l=Math.round(b.level*100);$('d-bw').hidden=false;t('d-bt',(b.charging?'⚡ ':'')+l+'%');$('d-bu').style.width=l+'%'}u();b.onlevelchange=b.onchargingchange=u}).catch(function(){})}
+devinfo();
 /* ----- sesi ----- */
 function start(n){user=n;var r=A.get(key(),null);P=Object.assign({name:defName(),bio:'',photo:'',emoji:'',th:0,since:Date.now(),saved:0},r||{});if(!r)try{A.set(key(),P)}catch(e){}
  fab.hidden=false;fab.classList.toggle('nudge',!P.saved);render()}
