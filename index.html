@@ -413,6 +413,13 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 #at3-heat{display:block;width:100%;height:100%}
 @media(max-width:420px){#at3-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
+<style id="gn-css">
+.gn-row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.gn-row input{flex:1;min-width:0;margin:0}
+.gn-i{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:700 .78rem system-ui,sans-serif;background:var(--panel2);border:1px solid var(--line)}
+.gn-row small{flex:none;color:var(--soft)}
+#gn-batch[hidden]{display:none}
+</style>
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -464,7 +471,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <button role="tab" id="t-at" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace v2</span></button><button role="tab" id="t-at3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace v3</span></button>
 </nav>
 <nav class="tabs" role="tablist" data-grp="am" aria-label="Alight Motion">
-<button role="tab" id="t-conv" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></svg><span>SVG ke XML</span></button>
+<button role="tab" id="t-conv" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></svg><span>SVG ke XML</span></button><button role="tab" id="t-gn" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/><path d="M8 14h8"/></svg><span>Ubah Nama Group</span></button>
 <button role="tab" id="t-r2x" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1.500"/><path d="M14 12h7m-3-3l3 3-3 3"/></svg><span>Raster ke XML</span></button>
 <button role="tab" id="t-opt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l6 6m0-5v5H5M20 20l-6-6m0 5v-5h5"/></svg><span>SVG Optimizer</span></button>
 <button role="tab" id="t-mg" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><span>Layer Merger</span></button>
@@ -1038,6 +1045,30 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
   <button id="at3-xml" class="alt" disabled>Lanjut ke SVG ke XML</button>
 </section>
 
+<section id="p-gn" hidden>
+  <p><b>Ubah Nama Group</b>: buka XML Alight Motion, lihat semua group di dalamnya, lalu ganti namanya satu per satu atau sekaligus. Isi layer tidak disentuh. Semua diproses di perangkatmu.</p>
+  <label for="gn-file">File XML</label>
+  <input type="file" id="gn-file" accept=".xml,text/xml,application/xml,text/plain">
+  <label for="gn-code">Atau tempel kode XML</label>
+  <textarea id="gn-code" placeholder="&lt;scene ...&gt;...&lt;/scene&gt;"></textarea>
+  <button id="gn-scan">Baca group</button>
+  <button id="gn-last" class="alt">Ambil hasil SVG ke XML terakhir</button>
+  <p id="gn-info" role="status"></p>
+  <div id="gn-list"></div>
+  <div id="gn-batch" hidden>
+    <label for="gn-base">Beri nama dan nomor semua group</label>
+    <input id="gn-base" placeholder="Contoh: Logo">
+    <button id="gn-num" class="alt">Terapkan nama dan nomor</button>
+    <div class="row">
+      <div><label for="gn-find">Cari teks</label><input id="gn-find"></div>
+      <div><label for="gn-repl">Ganti dengan</label><input id="gn-repl"></div>
+    </div>
+    <button id="gn-fr" class="alt">Ganti teks di semua nama</button>
+  </div>
+  <button id="gn-dl" disabled>Unduh XML</button>
+  <button id="gn-copy" class="alt" disabled>Salin XML</button>
+</section>
+
 <section id="p-vw" hidden>
   <p>Vector Workspace: buka SVG, pilih tiap layer, ganti warna, geser, putar, ubah ukuran, urutkan, atau gambar dengan Pena. Ekspor ke SVG atau lanjut ke XML Alight Motion.</p>
   <label for="vw-file">Buka file SVG</label>
@@ -1439,7 +1470,7 @@ $("go").onclick = () => {
       total: Math.round((+$("dur").value || 5) * 1000),
       bg: $("bg").value, holes: $("holes").checked, name: fileName
     });
-    xmlOut = r.xml;
+    xmlOut = window.__xmlOut = r.xml;
     $("preview").innerHTML = r.preview;
     $("preview").style.display = "block";
     $("info").textContent = [`Selesai: ${r.count} layer (otomatis dalam 1 grup). Pratinjau di bawah adalah perkiraan.`, ...r.warn].join("\n");
@@ -3892,7 +3923,7 @@ function keXML(svg){var m=svg.match(/<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="(
   $('t-conv').click();$('go').click();$('info').scrollIntoView({behavior:'smooth'})}
 
 /* ---------- pindah tab (mandiri) ---------- */
-var IDS=['at','at3','vw'],ws;
+var IDS=['at','at3','gn','vw'],ws;
 function pindah(k){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
   [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});
   $('p-'+k).hidden=false;$('t-'+k).setAttribute('aria-selected','true')}
@@ -4338,7 +4369,7 @@ RM=matchMedia('(prefers-reduced-motion:reduce)').matches,tabs=[].slice.call(docu
 function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.textContent=x;return n}
 var K=[
 ['vec','🎨','Vector dan Gambar','Gambar langsung di kanvas, ubah foto jadi SVG (otomatis), edit layer di Vector Workspace, hapus latar, dan ambil warna dari gambar.',['Gambar','Raster ke SVG','Image to Vector HD','Image to Vector v2','Hapus Latar','BG Remover HD','HD Foto','Color Palette','Vector Workspace','Auto Trace v2','Auto Trace v3']],
-['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
+['am','🎬','Alight Motion','Inti web ini: ubah SVG jadi XML yang bisa diimpor, rapikan layer, perkecil file, lalu buat animasi dan keyframe.',['SVG ke XML','Ubah Nama Group','Raster ke XML','SVG Optimizer','Layer Merger','SVG Animator','XML Cleaner','Keyframe Gen']],
 ['util','🧰','Utilitas','Alat bantu cepat: buat QR Code, unduh video, dan buka link yang dibatasi.',['QR Code','Unduh Video','Bypass Link']],
 ['ai','🤖','AI dan Hiburan','Tanya AI, bikin quotes dan gambar chat IQC, atau main mini game saat santai.',['Quotes','IQC','Tanya AI','Mini Game']]];
 var T=$('hh-t'),ws='Tools-Tools Ini Hanya Untuk Alight Motion'.split(' ');
@@ -4382,6 +4413,46 @@ H.addEventListener('pointermove',function(ev){var c=ev.target.closest&&ev.target
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 }
+</script>
+<script>
+/* ===== Ubah Nama Group: ganti label embedScene di XML Alight Motion tanpa menyentuh isi lainnya ===== */
+(function(){
+var $=function(i){return document.getElementById(i)},X={src:'',g:[],nama:'hasil'},
+  TAG=/<embedScene\b[^>]*>/g,LAB=/(\slabel=)(?:"([^"]*)"|'([^']*)')/;
+function unesc(s){return s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&')}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function baca(src){
+  var doc=new DOMParser().parseFromString(src,'application/xml'),els,tags=src.match(TAG)||[];
+  if(doc.getElementsByTagName('parsererror').length)throw new Error('XML tidak valid. Pastikan yang dipakai file XML Alight Motion yang utuh.');
+  if(!tags.length)throw new Error('Tidak ada group di XML ini.');
+  els=doc.getElementsByTagName('embedScene');
+  return tags.map(function(tg,i){var m=tg.match(LAB),sc=els[i]&&els[i].getElementsByTagName('scene')[0];
+    return{name:m?unesc(m[2]!==undefined?m[2]:m[3]):'',n:sc?sc.children.length:0}})}
+function gambar(){var h='';
+  X.g.forEach(function(g,i){h+='<div class="gn-row"><span class="gn-i">'+(i+1)+'</span><input data-i="'+i+'" value="'+esc(g.name)+'" aria-label="Nama group '+(i+1)+'"><small>'+g.n+' layer</small></div>'});
+  $('gn-list').innerHTML=h;
+  [].forEach.call($('gn-list').querySelectorAll('input'),function(x){x.oninput=function(){X.g[+x.dataset.i].name=x.value}})}
+function keluar(){var i=0;
+  return X.src.replace(TAG,function(tg){var g=X.g[i++];if(!g)return tg;var v=esc(g.name.trim()||'Group');
+    return LAB.test(tg)?tg.replace(LAB,function(m,a){return a+'"'+v+'"'}):tg.replace('<embedScene','<embedScene label="'+v+'"')})}
+function muat(src){var info=$('gn-info');$('gn-dl').disabled=$('gn-copy').disabled=true;$('gn-batch').hidden=true;$('gn-list').innerHTML='';
+  try{src=src.trim();if(!src){info.textContent='Pilih file XML atau tempel kodenya dulu.';return}
+    X.src=src;X.g=baca(src);gambar();$('gn-batch').hidden=false;$('gn-dl').disabled=$('gn-copy').disabled=false;
+    info.textContent='Ditemukan '+X.g.length+' group. Ganti namanya di bawah, lalu unduh XML.'}
+  catch(e){info.textContent=e.message}}
+$('gn-file').addEventListener('change',function(){var f=this.files[0];if(!f)return;X.nama=f.name.replace(/\.[^.]+$/,'')||'hasil';
+  f.text().then(function(s){$('gn-code').value=s;muat(s)},function(){$('gn-info').textContent='File tidak bisa dibaca.'})});
+$('gn-scan').onclick=function(){muat($('gn-code').value)};
+$('gn-last').onclick=function(){if(!window.__xmlOut){$('gn-info').textContent='Belum ada hasil. Konversi SVG ke XML dulu di tab SVG ke XML.';return}
+  $('gn-code').value=window.__xmlOut;muat(window.__xmlOut)};
+$('gn-num').onclick=function(){var b=$('gn-base').value.trim();if(!b){$('gn-info').textContent='Isi nama dasarnya dulu.';return}
+  X.g.forEach(function(g,i){g.name=X.g.length>1?b+' '+(i+1):b});gambar();$('gn-info').textContent='Nama group diperbarui.'};
+$('gn-fr').onclick=function(){var a=$('gn-find').value,b=$('gn-repl').value;if(!a){$('gn-info').textContent='Isi teks yang dicari dulu.';return}
+  var c=0;X.g.forEach(function(g){if(g.name.indexOf(a)>=0){c++;g.name=g.name.split(a).join(b)}});gambar();$('gn-info').textContent=c+' nama group diganti.'};
+$('gn-dl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([keluar()],{type:'application/xml'}));
+  a.download=X.nama+'-group.xml';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)};
+$('gn-copy').onclick=function(){try{navigator.clipboard.writeText(keluar()).then(function(){$('gn-info').textContent='XML disalin.'},function(){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'})}catch(e){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'}};
+})();
 </script>
 </body>
 </html>
