@@ -420,6 +420,46 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 .gn-row small{flex:none;color:var(--soft)}
 #gn-batch[hidden]{display:none}
 </style>
+<style id="pf-css">
+@property --pfa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes pfspin{to{--pfa:360deg}}@keyframes pfping{50%{transform:scale(1.6);opacity:.35}}@keyframes pfin{from{opacity:0;transform:translateY(14px)}}
+.pf-ring{--d:64px;display:inline-grid;padding:3px;border-radius:50%;background:conic-gradient(from var(--pfa),var(--r1),var(--r2),var(--r3),var(--r1));animation:pfspin 6s linear infinite;box-shadow:0 0 22px -4px var(--r1)}
+.pf-av{width:var(--d);height:var(--d);font-size:calc(var(--d)*.46);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:#0b1530 center/cover no-repeat;border:3px solid #050b1a}
+.pf-card{position:relative;margin:0 0 16px;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--panel);animation:pfin .6s both}
+.pf-ban{height:70px;background:var(--ban);position:relative}.pf-ban::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(255,255,255,.07) 14px 15px)}
+.pf-row{display:flex;align-items:flex-end;gap:12px;padding:0 14px;margin-top:-34px;position:relative}
+.pf-t{min-width:0;padding-bottom:4px}.pf-t b{display:block;font-size:1.05rem;line-height:1.2;overflow-wrap:anywhere}.pf-t small{color:var(--soft);font-size:.74rem;overflow-wrap:anywhere}
+.pf-bi{margin:10px 14px 0;font-size:.82rem;color:var(--soft)}.pf-bi:empty::before{content:"Belum ada bio. Ketuk Edit profil.";font-style:italic;opacity:.7}
+.pf-avbtn,.pf-fab{position:relative;width:auto;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;overflow:visible;cursor:pointer;flex:none}
+#hz-side .pf-avbtn,#hz-side .pf-b{margin:0}
+.pf-cam{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on);border:2px solid #050b1a}
+.pf-cam svg,.pf-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 14px 0}.pf-stats div{text-align:center;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}.pf-stats b{display:block;font-size:1.05rem}.pf-stats small{font-size:.68rem;color:var(--soft)}
+.pf-lv{margin:12px 14px 0;font-size:.74rem;color:var(--soft)}.pf-lv i{display:block;height:7px;margin-top:5px;border-radius:9px;background:var(--line);overflow:hidden}.pf-lv u{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--r1),var(--r2));transition:width .8s}
+.pf-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;margin:0;padding:11px 14px;border-radius:14px;font-size:.84rem;font-weight:700;letter-spacing:0;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none;cursor:pointer}
+.pf-b.pri{color:var(--on);border:0;background:linear-gradient(135deg,var(--r1),var(--r2));box-shadow:0 10px 28px -12px var(--r1)}.pf-b.dng{color:#fda4af;border-color:rgba(251,113,133,.45)}
+.pf-card>.pf-b{display:flex;width:calc(100% - 28px);margin:12px 14px 14px!important}
+.pf-home .pf-ring{--d:104px}.pf-home .pf-ban{height:96px}.pf-home .pf-row{margin-top:-52px}.pf-home .pf-t b{font-size:1.3rem}.pf-home{margin:16px 0}
+.pf-fab{position:fixed;top:9px;left:66px;z-index:60}.pf-fab[hidden]{display:none}.pf-fab .pf-ring{--d:40px}
+.pf-fab.nudge::after{content:"";position:absolute;top:0;right:0;width:11px;height:11px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2);animation:pfping 1.6s infinite}
+#pf-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}#pf-modal[hidden]{display:none}
+.pf-scrim{position:absolute;inset:0;background:rgba(2,6,16,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.pf-sheet{position:relative;width:min(520px,100%);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;padding:0 16px;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#0a1630,#050b1a);border:1px solid rgba(34,211,238,.35);transform:translateY(100%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#pf-modal.on .pf-scrim{opacity:1}#pf-modal.on .pf-sheet{transform:none}
+@media(min-width:600px){#pf-modal{align-items:center}.pf-sheet{border-radius:26px}}
+.pf-prev{margin:16px 0 0;border-radius:18px;overflow:hidden;text-align:center;background:rgba(255,255,255,.03);border:1px solid var(--line);padding-bottom:12px}.pf-prev .pf-ban{height:84px}.pf-prev .pf-ring{--d:116px;margin-top:-58px}.pf-prev b{display:block;margin-top:6px}
+.pf-prev .pf-avbtn{display:block;margin:0 auto}
+.pf-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.pf-acts .pf-b{padding:10px 4px;font-size:.78rem}
+.pf-sw{display:flex;flex-wrap:wrap;gap:8px}.pf-sw button{width:42px;height:42px;margin:0;padding:0;border-radius:12px;font-size:1.3rem;background:rgba(255,255,255,.06);border:2px solid transparent;box-shadow:none}
+.pf-sw.th button{border-radius:50%}.pf-sw button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--accent)}
+.pf-foot{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.5fr;gap:10px;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#050b1a 28%)}.pf-foot .pf-b{width:100%}
+.pf-stage{position:relative;width:min(300px,100%);margin:16px auto 0;aspect-ratio:1;border-radius:18px;overflow:hidden;touch-action:none;background:#000}.pf-stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.pf-stage i{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent calc(50% - 1px),rgba(2,6,16,.8) 50%)}.pf-stage i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)}
+.pf-view[hidden]{display:none}#pf-toast{position:fixed;left:50%;bottom:26px;z-index:130;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:#06101f;border:1px solid var(--accent);box-shadow:0 0 24px -4px var(--glow);font-size:.84rem;font-weight:700;animation:pfin .35s both}
+#hz-side #hz-hi{display:none}
+@media(prefers-reduced-motion:reduce){.pf-ring{animation:none}}
+</style>
+
 </head>
 <body>
 <canvas id="hz-bg" aria-hidden="true"></canvas>
@@ -2702,8 +2742,8 @@ function daftar(){
   f.onclick=function(){var z=data(),i=z.fav.indexOf(x.id);i<0?z.fav.push(x.id):z.fav.splice(i,1);simpan(z);daftar()};
   row.append(a,f);box.append(row)})}
 function info(){g('info').textContent='Tools dibuka dari menu: '+data().buka+' kali'}
-function masuk(n){user=n;g('login').hidden=true;g('burger').hidden=false;document.querySelector('main').inert=false;g('hi').textContent='Halo, '+n;g('note').value=data().note;info();daftar()}
-function keluar(){sesi(null);user=null;menu(false);g('login').hidden=false;g('burger').hidden=true;document.querySelector('main').inert=true;g('p').value=g('note').value=g('new').value='';g('st').textContent=''}
+function masuk(n){user=n;g('login').hidden=true;g('burger').hidden=false;document.querySelector('main').inert=false;g('hi').textContent='Halo, '+n;g('note').value=data().note;info();daftar();document.dispatchEvent(new CustomEvent('hz-user',{detail:n}))}
+function keluar(){sesi(null);user=null;menu(false);g('login').hidden=false;g('burger').hidden=true;document.querySelector('main').inert=true;g('p').value=g('note').value=g('new').value='';g('st').textContent='';document.dispatchEvent(new CustomEvent('hz-user',{detail:null}))}
 g('login').querySelector('form').onsubmit=function(e){e.preventDefault();
  if(window.HZ_FB_ON)return;
  var mode=e.submitter?e.submitter.value:'in',n=g('u').value.trim().toLowerCase(),p=g('p').value,a=akun(),has=Object.prototype.hasOwnProperty.call(a,n),m=g('msg');
@@ -2726,7 +2766,7 @@ side.addEventListener('click',function(e){var b=e.target.closest('[data-m]');if(
  if(m==='out')keluar();
  if(m==='hapus'){if(b.dataset.yakin){delete a[user];set('hz_akun',a);set('hz_d_'+user,null);try{localStorage.removeItem('hz_d_'+user)}catch(x){}delete b.dataset.yakin;b.textContent='Hapus akun';keluar()}else{b.dataset.yakin=1;b.textContent='Tekan lagi untuk hapus'}}});
 if(get('hz_diam',false))document.documentElement.classList.add('hz-diam');
-window.hzApi={masuk:masuk,keluar:keluar,get:get,set:set};var s0=window.HZ_FB_ON?null:sesi();if(s0&&Object.prototype.hasOwnProperty.call(akun(),s0))masuk(s0);else keluar();
+window.hzApi={masuk:masuk,keluar:keluar,get:get,set:set,user:function(){return user}};var s0=window.HZ_FB_ON?null:sesi();if(s0&&Object.prototype.hasOwnProperty.call(akun(),s0))masuk(s0);else keluar();
 var c=g('bg'),x=c.getContext('2d'),N=[],W=0,H=0,D=Math.min(devicePixelRatio||1,1.5),mx=-999,my=-999,T0=0;
 function ukur(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
  var n=Math.max(26,Math.min(64,Math.round(W*H/19000)));N=[];
@@ -4456,5 +4496,89 @@ $('gn-dl').onclick=function(){var a=document.createElement('a');a.href=URL.creat
 $('gn-copy').onclick=function(){try{navigator.clipboard.writeText(keluar()).then(function(){$('gn-info').textContent='XML disalin.'},function(){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'})}catch(e){$('gn-info').textContent='Gagal menyalin. Pakai tombol Unduh.'}};
 })();
 </script>
+<script>
+/* ===== Profil: foto bisa diganti (crop), nama, bio, tema, level ===== */
+(function(){
+var A=window.hzApi;if(!A)return;
+var $=function(i){return document.getElementById(i)},Q=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var TH=[['#22d3ee','#a78bfa','linear-gradient(120deg,#0e7490,#6d28d9)'],['#ff2d46','#ff9a6b','linear-gradient(120deg,#be123c,#ea580c)'],['#34d399','#22d3ee','linear-gradient(120deg,#047857,#0369a1)'],['#fbbf24','#f43f5e','linear-gradient(120deg,#b45309,#9f1239)'],['#f0abfc','#818cf8','linear-gradient(120deg,#a21caf,#4338ca)'],['#ffffff','#67e8f9','linear-gradient(120deg,#334155,#0f172a)']],
+EMO=['😎','🦊','🐼','🐯','🦄','🐲','👾','🤖','🎬','🎨','⚡','🔥'],LV=['Pemula','Kreator','Editor','Pro','Master','Legend'],S0=300,
+CAM='<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>',
+IMG='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>',
+user=null,P=null,D=null,opener=null,key=function(){return'hz_prof_'+user};
+function defName(){var n=String(user||'').split('@')[0];return n.charAt(0).toUpperCase()+n.slice(1)}
+function tv(el,t){var T=TH[t];el.style.setProperty('--r1',T[0]);el.style.setProperty('--r2',T[1]);el.style.setProperty('--r3',T[0]);el.style.setProperty('--ban',T[2])}
+function paint(el,p){el.textContent='';el.style.background='';if(p.photo)el.style.backgroundImage='url('+p.photo+')';else{el.style.background=TH[p.th][2];el.textContent=p.emoji||p.name.trim().charAt(0).toUpperCase()||'?'}}
+function ring(av){return'<span class="pf-ring"><span class="pf-av" '+av+'></span></span>'}
+function card(cls){var c=document.createElement('section');c.className='pf-card '+cls;c.setAttribute('aria-label','Profil');
+ c.innerHTML='<div class="pf-ban"></div><div class="pf-row"><button type="button" class="pf-avbtn" data-pf-edit aria-label="Ganti foto profil">'+ring('data-pf-av')+'<span class="pf-cam">'+CAM+'</span></button><div class="pf-t"><b class="pf-nm"></b><small class="pf-hd"></small></div></div><p class="pf-bi"></p>'+
+ (cls==='pf-home'?'<div class="pf-stats"><div><b class="s-buka">0</b><small>Tools dibuka</small></div><div><b class="s-fav">0</b><small>Favorit</small></div><div><b class="s-since">-</b><small>Bergabung</small></div></div>':'')+
+ '<div class="pf-lv"><span class="pf-lvn"></span><i><u></u></i></div><button type="button" class="pf-b pri" data-pf-edit>'+CAM+' Edit profil</button>';return c}
+function stats(){if(!P)return;var d=A.get('hz_d_'+user,{})||{},b=d.buka||0,l=Math.floor(b/8);
+ Q('.s-buka').forEach(function(n){n.textContent=b});Q('.s-fav').forEach(function(n){n.textContent=(d.fav||[]).length});
+ Q('.s-since').forEach(function(n){n.textContent=new Date(P.since).toLocaleDateString('id-ID',{month:'short',year:'numeric'})});
+ Q('.pf-lvn').forEach(function(n){n.textContent='Lv.'+(l+1)+' · '+LV[Math.min(l,5)]+' ('+(b%8)+'/8 ke level berikutnya)'});
+ Q('.pf-lv u').forEach(function(n){n.style.width=(b%8)/8*100+'%'})}
+function render(){if(!P)return;tv(document.documentElement,P.th);
+ Q('[data-pf-av]').forEach(function(e){if(!e.closest('#pf-modal'))paint(e,P)});
+ Q('.pf-nm').forEach(function(n){if(!n.closest('#pf-modal'))n.textContent=P.name});
+ Q('.pf-hd').forEach(function(n){n.textContent=user.indexOf('@')>0?user:'@'+user});
+ Q('.pf-bi').forEach(function(n){n.textContent=P.bio});
+ var h=$('hz-hi'),t='Halo, '+P.name;if(h.textContent!==t)h.textContent=t;stats()}
+var side=$('hz-side'),home=document.querySelector('#hz-home .mq');
+side.insertBefore(card('pf-side'),side.firstChild);home.parentNode.insertBefore(card('pf-home'),home);
+var fab=document.createElement('button');fab.type='button';fab.id='pf-fab';fab.className='pf-fab';fab.hidden=true;fab.setAttribute('data-pf-edit','');fab.setAttribute('aria-label','Profil saya');fab.innerHTML=ring('data-pf-av');document.body.append(fab);
+var m=document.createElement('div');m.id='pf-modal';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Edit profil');
+m.innerHTML='<div class="pf-scrim"></div><div class="pf-sheet"><div class="pf-view" id="pf-v1"><div class="pf-prev"><div class="pf-ban"></div><button type="button" class="pf-avbtn" id="pf-pick" aria-label="Pilih foto">'+ring('data-pf-av')+'<span class="pf-cam">'+CAM+'</span></button><b class="pf-nm"></b></div>'+
+'<div class="pf-acts"><button type="button" class="pf-b" id="pf-gal">'+IMG+' Galeri</button><button type="button" class="pf-b" id="pf-cam">'+CAM+' Kamera</button><button type="button" class="pf-b dng" id="pf-del">Hapus</button></div><p id="pf-msg" role="status"></p>'+
+'<label>Avatar cepat (tanpa foto)</label><div class="pf-sw" id="pf-emo"></div><label>Tema warna</label><div class="pf-sw th" id="pf-th"></div>'+
+'<label for="pf-name">Nama tampilan <output id="pf-cn">0</output></label><input id="pf-name" maxlength="24" autocomplete="off"><label for="pf-bio">Bio <output id="pf-cb">0</output></label><textarea id="pf-bio" maxlength="90" rows="2" style="min-height:64px;font:inherit"></textarea>'+
+'<div class="pf-foot"><button type="button" class="pf-b" id="pf-no">Batal</button><button type="button" class="pf-b pri" id="pf-ok">Simpan profil</button></div></div>'+
+'<div class="pf-view" id="pf-v2" hidden><p style="margin-top:16px;text-align:center">Geser untuk atur posisi, pakai slider untuk zoom.</p><div class="pf-stage"><canvas id="pf-cv" width="300" height="300"></canvas><i></i></div><input type="range" id="pf-z" min="1" max="4" step=".01" value="1" aria-label="Zoom"><div class="pf-foot"><button type="button" class="pf-b" id="pf-back">Kembali</button><button type="button" class="pf-b pri" id="pf-use">Pakai foto</button></div></div></div>'+
+'<input type="file" id="pf-f1" accept="image/*" hidden><input type="file" id="pf-f2" accept="image/*" capture="user" hidden>';document.body.append(m);
+var sheet=m.querySelector('.pf-sheet'),say=function(t){$('pf-msg').textContent=t};
+function sw(box,list,fn,mk){list.forEach(function(x,i){var b=document.createElement('button');b.type='button';mk(b,x,i);b.onclick=function(){fn(i)};box.append(b)})}
+sw($('pf-emo'),EMO,function(i){D.emoji=EMO[i];D.photo='';pv()},function(b,x){b.textContent=x;b.setAttribute('aria-label','Avatar '+x)});
+sw($('pf-th'),TH,function(i){D.th=i;pv()},function(b,x,i){b.style.background='linear-gradient(135deg,'+x[0]+','+x[1]+')';b.setAttribute('aria-label','Tema '+(i+1))});
+function pv(){tv(sheet,D.th);Q('#pf-emo button').forEach(function(b){b.setAttribute('aria-pressed',!D.photo&&b.textContent===D.emoji)});Q('#pf-th button').forEach(function(b,i){b.setAttribute('aria-pressed',i===D.th)});
+ paint(m.querySelector('[data-pf-av]'),D);m.querySelector('.pf-nm').textContent=D.name||defName()}
+function open(){if(!P)return;D=Object.assign({},P);opener=document.activeElement;$('pf-name').value=D.name;$('pf-bio').value=D.bio;cnt();say('');view(1);pv();m.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){m.classList.add('on')});$('pf-no').focus()}
+function close(){m.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){m.hidden=true},300);if(opener&&opener.focus)opener.focus()}
+function view(n){$('pf-v1').hidden=n!==1;$('pf-v2').hidden=n!==2;sheet.scrollTop=0}
+function cnt(){$('pf-cn').textContent=$('pf-name').value.length;$('pf-cb').textContent=$('pf-bio').value.length}
+function toast(t){var e=document.createElement('div');e.id='pf-toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(function(){e.remove()},2200)}
+$('pf-name').oninput=function(){D.name=this.value;cnt();pv()};$('pf-bio').oninput=function(){D.bio=this.value;cnt()};
+$('pf-gal').onclick=$('pf-pick').onclick=function(){$('pf-f1').click()};$('pf-cam').onclick=function(){$('pf-f2').click()};
+$('pf-del').onclick=function(){D.photo='';D.emoji='';pv();say('Foto dihapus. Tekan Simpan profil untuk menyimpan.')};
+$('pf-no').onclick=close;m.querySelector('.pf-scrim').onclick=close;
+$('pf-ok').onclick=function(){D.name=D.name.trim()||defName();D.bio=D.bio.trim();D.saved=1;P=D;try{A.set(key(),P)}catch(e){}render();fab.classList.remove('nudge');close();toast('Profil disimpan ✓')};
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)$('pf-v2').hidden?close():view(1)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pf-edit]');if(!b)return;if(side.classList.contains('buka'))$('hz-shade').click();open()});
+/* ----- crop ----- */
+var cv=$('pf-cv'),cx2=cv.getContext('2d'),src,iw,ih,z=1,ox=0,oy=0,ptr=null;
+function lim(){var b=Math.max(S0/iw,S0/ih)*z,mx=(iw*b-S0)/2,my=(ih*b-S0)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy))}
+function comp(c,s){var k=s/S0,b=Math.max(S0/iw,S0/ih)*z*k,w=iw*b,h=ih*b;c.fillStyle='#000';c.fillRect(0,0,s,s);c.drawImage(src,s/2+ox*k-w/2,s/2+oy*k-h/2,w,h)}
+function draw(){lim();comp(cx2,S0)}
+function pick(f){if(!f)return;if(!/^image\//.test(f.type)){say('File harus berupa gambar.');return}if(f.size>2e7){say('Ukuran foto maksimal 20 MB.');return}
+ var u=URL.createObjectURL(f),im=new Image();im.onload=function(){URL.revokeObjectURL(u);var w=im.naturalWidth||S0,h=im.naturalHeight||S0,k=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c;iw=c.width;ih=c.height;z=1;ox=oy=0;$('pf-z').value=1;say('');view(2);draw()};
+ im.onerror=function(){URL.revokeObjectURL(u);say('Foto tidak bisa dibuka. Coba format JPG atau PNG.')};im.src=u}
+$('pf-f1').onchange=$('pf-f2').onchange=function(){pick(this.files[0]);this.value=''};
+$('pf-z').oninput=function(){z=+this.value;draw()};
+cv.onwheel=function(e){e.preventDefault();z=Math.max(1,Math.min(4,z*(e.deltaY<0?1.08:.93)));$('pf-z').value=z;draw()};
+cv.onpointerdown=function(e){cv.setPointerCapture(e.pointerId);ptr={x:e.clientX,y:e.clientY}};
+cv.onpointermove=function(e){if(!ptr)return;var k=S0/cv.getBoundingClientRect().width;ox+=(e.clientX-ptr.x)*k;oy+=(e.clientY-ptr.y)*k;ptr={x:e.clientX,y:e.clientY};draw()};
+cv.onpointerup=cv.onpointercancel=function(){ptr=null};
+$('pf-back').onclick=function(){view(1)};
+$('pf-use').onclick=function(){var c=document.createElement('canvas');c.width=c.height=360;comp(c.getContext('2d'),360);D.photo=c.toDataURL('image/jpeg',.88);D.emoji='';view(1);pv();say('Foto siap. Tekan Simpan profil.')};
+/* ----- sesi ----- */
+function start(n){user=n;var r=A.get(key(),null);P=Object.assign({name:defName(),bio:'',photo:'',emoji:'',th:0,since:Date.now(),saved:0},r||{});if(!r)try{A.set(key(),P)}catch(e){}
+ fab.hidden=false;fab.classList.toggle('nudge',!P.saved);render()}
+document.addEventListener('hz-user',function(e){if(e.detail)start(e.detail);else{user=P=null;fab.hidden=true;if(!m.hidden){m.hidden=true;m.classList.remove('on');document.documentElement.style.overflow=''}}});
+new MutationObserver(render).observe($('hz-info'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(function(){if(P)render()}).observe($('hz-hi'),{childList:true,characterData:true,subtree:true});
+if(A.user&&A.user())start(A.user());
+})();
+</script>
+
 </body>
 </html>
