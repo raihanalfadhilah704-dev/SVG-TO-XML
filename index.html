@@ -553,7 +553,7 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 <section class="pro" aria-label="Profil pembuat">
 <div class="av" aria-hidden="true"><span><svg viewBox="0 0 64 64"><defs><linearGradient id="hg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><path d="M32 3l25 14.500v29L32 61 7 46.500v-29z" fill="url(#hg3)"/><path d="M17 17l15 30 15-30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <div class="bd"><span class="tag">PEMBUAT</span><h3>RaihanAF <span aria-hidden="true">👑</span></h3><p class="rl">Pembuat dan pengembang Vektora</p>
-<div class="em"><a href="mailto:raihanalfadhilah704@gmail.com" id="pro-mail">raihanalfadhilah704@gmail.com</a><button type="button" id="pro-copy">Salin</button></div></div>
+<div class="em"><a href="https://www.tiktok.com/@ceotoolsfree" target="_blank" rel="noopener noreferrer" id="pro-mail"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:currentColor;vertical-align:-2px;margin-right:6px"><path d="M16.5 3c.3 2.5 1.8 4.1 4.5 4.3v3.200c-1.700 0-3.200-.5-4.500-1.400V15a6.200 6.200 0 11-6.200-6.200c.3 0 .6 0 .9.1v3.300a2.900 2.900 0 102 2.800V3z"/></svg>@ceotoolsfree</a><button type="button" id="pro-copy">Salin</button></div></div>
 </section>
 <div class="hs rv"><h2>Apa saja isinya?</h2><p>Pilih kategori untuk langsung membuka tools-nya.</p></div>
 <div class="hg c2" id="hh-k"></div>
@@ -4876,7 +4876,7 @@ car.tabIndex=0;mark();play();
 <script>
 (function(){
 var b=document.getElementById('pro-copy'),m=document.getElementById('pro-mail');if(!b||!m)return;
-var v=m.textContent.trim(),t;
+var v=m.href,t;
 function ok(x){b.textContent=x;clearTimeout(t);t=setTimeout(function(){b.textContent='Salin'},1800)}
 function fb(){var a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{ok(document.execCommand('copy')?'Tersalin ✓':'Gagal')}catch(e){ok('Gagal')}a.remove()}
 b.onclick=function(){if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(function(){ok('Tersalin ✓')},fb);else fb()};
