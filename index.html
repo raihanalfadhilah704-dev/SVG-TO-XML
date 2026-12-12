@@ -497,6 +497,9 @@ body:has(#hz-login[hidden]):has(main:not([hidden])) #hz-homebtn{display:flex;ani
 @keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .chint{text-align:center;margin:8px 0 0;font-size:.74rem;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){.hd h2 em{animation:none}}
+.tabs.stg [role=tab]{opacity:0;animation:naik .5s var(--e) backwards;animation-delay:calc(var(--si,0)*.055s)}
+@media (prefers-reduced-motion:reduce){.tabs.stg [role=tab]{opacity:1;animation:none}}
+
 .hd.warn{border-color:rgba(255,45,70,.5);background:radial-gradient(110% 80% at 50% 0%,rgba(255,45,70,.26),transparent 62%),radial-gradient(90% 90% at 0% 100%,rgba(34,211,238,.16),transparent 60%),var(--panel)}
 .hd.warn .kick{color:#ff9aa3;border-color:rgba(255,45,70,.45);background:rgba(255,45,70,.14)}
 .hd.warn h2 em{background:linear-gradient(90deg,#ff2d46,#ff9a6b,#ff2d46);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
@@ -4532,9 +4535,13 @@ window.__ws={load:function(t){return ws.load(t)}};
 <script>
 (function(){
 var G=[].slice.call(document.querySelectorAll('nav[data-grp]')),C=[].slice.call(document.querySelectorAll('#cats button'));
-function show(k){G.forEach(function(n){n.hidden=n.dataset.grp!==k});C.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))})}
+var RMc=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function stg(n){if(RMc)return;var bt=[].slice.call(n.querySelectorAll('[role=tab]'));n.classList.remove('stg');bt.forEach(function(b){b.style.removeProperty('--si')});void n.offsetWidth;
+ bt.forEach(function(b,i){b.style.setProperty('--si',i)});n.classList.add('stg')}
+function show(k){G.forEach(function(n){var was=n.hidden;n.hidden=n.dataset.grp!==k;if(!n.hidden&&was)stg(n)});C.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===k))})}
 C.forEach(function(b){b.onclick=function(){show(b.dataset.k)}});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]'),n=t&&t.closest('nav[data-grp]');if(n)show(n.dataset.grp)},true);
+var v0=document.querySelector('nav[data-grp="vec"]');if(v0)stg(v0);
 show('vec');
 })();
 </script>
