@@ -1037,6 +1037,8 @@ html[data-theme="light"] :is(.c-top,.c-box,.msg.a),html[data-theme="light"] #p-a
 <button role="tab" id="t-b64" data-kw="base64 data uri gambar kode encode decode" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg><span>Gambar ↔ Base64</span></button>
 <button role="tab" id="t-shp" data-kw="bentuk shape poligon bintang bunga blob generator svg path sudut" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.800 6.400.7-4.800 4.300 1.400 6.300L12 17l-5.600 3.100 1.400-6.300L3 9.500l6.400-.7z"/></svg><span>Generator Bentuk</span></button>
 <button role="tab" id="t-ba" data-kw="before after sebelum sesudah perbandingan gabung dua foto kolase belah" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg><span>Before/After</span></button>
+<button role="tab" id="t-ais" data-kw="ai studio chat persona gambar ai image generator caption hashtag terjemah salin ulangi riwayat" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.800 4.700L18.500 9.500l-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800zM18 15l.9 2.100L21 18l-2.100.9L18 21l-.9-2.100L15 18l2.100-.9z"/></svg><span>AI Studio</span></button>
+<button role="tab" id="t-gmp" data-kw="game plus 2048 tebak kata wordle ranjau minesweeper suit batu gunting kertas tes tap skor tertinggi hiburan" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4M15.500 12h.01M18 14h.01"/></svg><span>Game Plus</span></button>
 <button role="tab" id="t-vw" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 5 19 5"/><rect x="3" y="17" width="4" height="4" rx=".8"/><rect x="17" y="3" width="4" height="4" rx=".8"/></svg><span>Vector Workspace</span></button>
 <button role="tab" id="t-at" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace v2</span></button><button role="tab" id="t-at3" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l9-9"/><path d="M14 4l1.2 2.3 2.3 1.2-2.3 1.2L14 11l-1.2-2.3-2.3-1.2 2.3-1.2zM19 13l.7 1.3 1.3.7-1.3.7-.7 1.3-.7-1.3-1.3-.7 1.3-.7z"/></svg><span>Auto Trace v3</span></button>
 </nav>
@@ -2290,6 +2292,23 @@ html[data-theme="light"] :is(.c-top,.c-box,.msg.a),html[data-theme="light"] #p-a
 <div class="pv checker" id="ba-pv" hidden></div>
 <button type="button" id="ba-go" disabled>Unduh PNG</button>
 <p class="ft-st" id="ba-s" role="status"></p>
+</section>
+<section id="p-ais" hidden>
+<div class="iq-hero"><div><small>▰ AI STUDIO</small><h2>AI Studio</h2><p>Chat AI dengan persona, tombol salin dan ulangi, riwayat tersimpan, plus pembuat gambar AI.</p></div><span class="iq-ic" aria-hidden="true">✨</span></div>
+<div class="row"><div><label for="as-p">Persona</label><select id="as-p"><option value="0">Umum</option><option value="1">Asisten Alight Motion</option><option value="2">Penerjemah ID ↔ EN</option><option value="3">Caption &amp; hashtag</option><option value="4">Guru singkat</option></select></div><div><label for="as-m">Mode</label><select id="as-m"><option value="c">Chat</option><option value="i">Gambar AI</option></select></div></div>
+<div id="as-chat"><div id="as-log" style="margin-top:12px;max-height:48vh;overflow:auto;display:grid;gap:8px"></div>
+<textarea id="as-in" placeholder="Tulis pesan…" style="min-height:70px;margin-top:10px"></textarea>
+<div class="row"><button type="button" id="as-go">Kirim</button><button type="button" id="as-re" class="alt">Ulangi</button><button type="button" id="as-cl" class="alt">Chat baru</button></div></div>
+<div id="as-img" hidden><label for="as-ip">Deskripsi gambar</label><textarea id="as-ip" placeholder="contoh: kucing astronot neon, gaya vektor" style="min-height:70px"></textarea>
+<div class="row"><div><label for="as-is">Ukuran</label><select id="as-is"><option value="1024x1024">Kotak 1:1</option><option value="768x1344">Vertikal 9:16</option><option value="1344x768">Horizontal 16:9</option></select></div></div>
+<button type="button" id="as-ig">Buat Gambar</button><div class="pv" id="as-ipv" hidden></div><a class="lk" id="as-il" target="_blank" rel="noopener" hidden>Buka / simpan gambar</a></div>
+<p class="ft-st" id="as-s" role="status"></p>
+</section>
+<section id="p-gmp" hidden>
+<div class="iq-hero"><div><small>▰ GAME PLUS</small><h2>Game Plus</h2><p>2048, Tebak Kata, Ranjau, Suit, Tes Tap, Tebak Angka, Refleks, Pukul Tikus, dan Hitung Cepat. Skor tertinggi tersimpan di perangkatmu.</p></div><span class="iq-ic" aria-hidden="true">🕹️</span></div>
+<label for="gp-s">Pilih game</label><select id="gp-s"><option value="g48">2048</option><option value="wd">Tebak Kata (5 huruf)</option><option value="ms">Ranjau</option><option value="rps">Suit lawan bot</option><option value="tap">Tes Tap 10 detik</option><option value="tb">Tebak Angka 1-100</option><option value="rf">Tes Refleks</option><option value="tk">Pukul Tikus</option><option value="ht">Hitung Cepat</option></select>
+<div id="gp-box" style="margin-top:12px"></div>
+<p class="ft-st" id="gp-st" role="status"></p>
 </section>
 <section id="p-his" hidden>
 <div class="iq-hero"><div><small>▰ HISTORY</small><h2>Riwayat Hasil</h2><p>File yang kamu unduh dari tool mana pun otomatis tersimpan di sini, jadi bisa diunduh lagi tanpa mengulang. Disimpan hanya di perangkat ini.</p></div><span class="iq-ic" aria-hidden="true">🕘</span></div>
@@ -8669,6 +8688,236 @@ pick(A,function(i){IA=i});pick(B,function(i){IB=i});
 $('ba-go').onclick=function(){if(C)blob(C,'image/png').then(function(b){save(b,'before-after.png')})};
 wire('t-ba','p-ba');
 })();
+})();
+</script>
+<style>
+.as-m{padding:9px 12px;border-radius:14px;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word;font-size:.9rem;line-height:1.5}
+.as-u{background:rgba(255,45,70,.14);justify-self:end;max-width:88%}.as-a{background:var(--panel2);max-width:96%}
+.as-m button{width:auto;margin:6px 0 0;padding:3px 10px;font-size:.7rem;border-radius:99px;background:transparent;color:var(--soft);border:1px solid var(--line);box-shadow:none}
+.gp-g{display:grid;gap:5px;margin:auto;max-width:360px;touch-action:none}
+.gp-g>*{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;margin:0!important;padding:0!important;font-weight:900;font-size:1.15rem;border:1px solid var(--line);background:var(--panel2);color:var(--ink);box-shadow:none}
+.gp-w{gap:5px;display:grid;max-width:300px;margin:auto}.gp-wr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.gp-wr b{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);font-size:1.3rem;text-transform:uppercase}
+.gp-ar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:220px;margin:10px auto 0}.gp-ar button{margin:0;padding:10px}
+</style>
+<script>
+/* VK-PLUS: AI Studio + Game Plus */
+(function(){
+var $=function(i){return document.getElementById(i)};
+function wire(id,secId){var T=$(id),S=$(secId);if(!T||!S)return;
+ T.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});
+  [].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});S.hidden=false;T.setAttribute('aria-selected','true')});
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');if(!t||t.id===id)return;S.hidden=true;T.setAttribute('aria-selected','false')},true)}
+function lsg(k){try{return localStorage.getItem(k)}catch(e){return null}}function lss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function copy(t,el){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){el.textContent='Tersalin ✓'},function(){el.textContent='Gagal'})}
+
+/* ===== AI Studio ===== */
+(function(){
+if(!$('as-go'))return;
+var PS=['Jawab dalam bahasa Indonesia yang jelas dan jujur.','Kamu asisten ahli Alight Motion: keyframe, easing, efek, import SVG, XML preset, dan ide konten. Jawab dalam bahasa Indonesia, singkat dan praktis, dengan langkah yang bisa langsung dicoba.','Kamu penerjemah. Jika teks bahasa Indonesia, terjemahkan ke Inggris; jika bahasa lain, terjemahkan ke Indonesia. Beri hanya hasil terjemahan, lalu satu baris alternatif yang lebih santai.','Kamu pembuat caption media sosial. Beri 3 pilihan caption bahasa Indonesia dengan gaya berbeda, lalu 8 hashtag relevan.','Kamu guru yang menjelaskan dengan singkat dan mudah dipahami dalam bahasa Indonesia, lengkap dengan satu contoh.'];
+var H=[],busy=false,K='vk_as_hist',log=$('as-log'),st=function(m){$('as-s').textContent=m};
+function add(role,text){var d=document.createElement('div');d.className='as-m '+(role==='user'?'as-u':'as-a');var t=document.createElement('span');t.textContent=text;d.appendChild(t);
+ if(role!=='user'){var b=document.createElement('button');b.type='button';b.textContent='Salin';b.onclick=function(){copy(text,b)};d.appendChild(document.createElement('br'));d.appendChild(b)}
+ log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function persist(){lss(K,JSON.stringify(H.slice(-30)))}
+try{H=JSON.parse(lsg(K)||'[]').filter(function(m){return m&&m.content});H.forEach(function(m){add(m.role,m.content)})}catch(e){H=[]}
+function ask(){busy=true;$('as-go').disabled=true;var w=add('assistant','…'),c=new AbortController(),to=setTimeout(function(){c.abort()},45000);
+ fetch('https://text.pollinations.ai/openai/v1/chat/completions',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',private:true,messages:[{role:'system',content:PS[+$('as-p').value]}].concat(H.slice(-16))})})
+ .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){clearTimeout(to);var a=d.choices[0].message.content;if(!a)throw 0;H.push({role:'assistant',content:a});persist();w.remove();add('assistant',a);st('')})
+ .catch(function(){clearTimeout(to);w.remove();st('AI sedang tidak bisa dijangkau. Coba lagi sebentar.');if(H.length&&H[H.length-1].role==='user'){}})
+ .then(function(){busy=false;$('as-go').disabled=false})}
+function send(){var t=$('as-in').value.trim();if(!t||busy)return;H.push({role:'user',content:t});add('user',t);$('as-in').value='';persist();ask()}
+$('as-go').onclick=send;$('as-in').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();send()}});
+$('as-re').onclick=function(){if(busy||!H.length)return;if(H[H.length-1].role==='assistant'){H.pop();var l=log.lastChild;if(l)l.remove()}if(H.length&&H[H.length-1].role==='user'){persist();ask()}};
+$('as-cl').onclick=function(){if(busy)return;H=[];log.innerHTML='';persist();st('Chat baru dimulai.')};
+$('as-m').onchange=function(){var i=this.value==='i';$('as-chat').hidden=i;$('as-img').hidden=!i;st('')};
+$('as-ig').onclick=function(){var p=$('as-ip').value.trim();if(!p){st('Tulis deskripsi gambar dulu.');return}
+ var wh=$('as-is').value.split('x'),u='https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width='+wh[0]+'&height='+wh[1]+'&nologo=true&seed='+Math.floor(Math.random()*1e6),pv=$('as-ipv'),im=new Image();
+ st('Membuat gambar… bisa sampai 30 detik.');im.onload=function(){pv.hidden=false;pv.innerHTML='';im.style.cssText='display:block;margin:auto;max-width:100%;max-height:60vh';pv.appendChild(im);$('as-il').href=u;$('as-il').hidden=false;st('Selesai. Tekan lama gambar atau pakai tombol di bawah untuk menyimpan.')};
+ im.onerror=function(){st('Gagal membuat gambar. Coba deskripsi lain.')};im.src=u};
+wire('t-ais','p-ais');
+})();
+
+/* ===== Game Plus ===== */
+(function(){
+var SEL=$('gp-s');if(!SEL)return;
+var box=$('gp-box'),st=function(m){$('gp-st').textContent=m},KEY=function(k){return'vk_gp_'+k};
+function best(k,v,low){var o=parseFloat(lsg(KEY(k)));if(v!=null&&(isNaN(o)||(low?v<o:v>o))){lss(KEY(k),v);return v}return isNaN(o)?null:o}
+var cleanup=null;function start(){if(cleanup)cleanup();cleanup=null;st('');box.innerHTML='';({g48:g48,wd:wd,ms:ms,rps:rps,tap:tap,tb:tb,rf:rf,tk:tk,ht:ht})[SEL.value]()}
+SEL.onchange=start;
+function secVis(){return!$('p-gmp').hidden}
+
+function g48(){
+ var G,sc,over;box.innerHTML='<div class="gp-g" id="g4" style="grid-template-columns:repeat(4,1fr)"></div><div class="gp-ar"><span></span><button data-d="u">▲</button><span></span><button data-d="l">◀</button><button data-d="d">▼</button><button data-d="r">▶</button></div><button type="button" id="g4n" class="alt">Main lagi</button>';
+ function init(){G=[];for(var i=0;i<16;i++)G.push(0);sc=0;over=false;put();put();draw()}
+ function put(){var e=[];G.forEach(function(v,i){if(!v)e.push(i)});if(e.length)G[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+ function draw(){$('g4').innerHTML=G.map(function(v){return'<div style="'+(v?'background:hsl('+(Math.log2(v)*32)%360+',70%,'+(v>4?48:62)+'%);color:#fff;font-size:'+(v>999?'.95rem':'1.2rem'):'')+'">'+(v||'')+'</div>'}).join('');
+  var b=best('g48',over?sc:null);st('Skor: '+sc+' · Terbaik: '+(best('g48')||0)+(over?' · Game over!':''))}
+ function line(a){var r=a.filter(Boolean),o=[],i;for(i=0;i<r.length;i++){if(r[i]===r[i+1]){o.push(r[i]*2);sc+=r[i]*2;i++}else o.push(r[i])}while(o.length<4)o.push(0);return o}
+ function mv(d){if(over)return;var ch=false,i,j,ln,nw;
+  for(i=0;i<4;i++){var idx=[];for(j=0;j<4;j++)idx.push(d==='l'?i*4+j:d==='r'?i*4+3-j:d==='u'?j*4+i:(3-j)*4+i);
+   ln=idx.map(function(k){return G[k]});nw=line(ln);idx.forEach(function(k,t){if(G[k]!==nw[t])ch=true;G[k]=nw[t]})}
+  if(ch){put();if(!G.some(function(v){return!v})){var can=false;for(i=0;i<16;i++){var x=i%4,y=(i/4)|0;if((x<3&&G[i]===G[i+1])||(y<3&&G[i]===G[i+4]))can=true}if(!can){over=true}}}draw()}
+ box.onclick=function(e){var d=e.target.dataset&&e.target.dataset.d;if(d)mv(d);if(e.target.id==='g4n')init()};
+ var k=function(e){if(!secVis())return;var m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'}[e.key];if(m){e.preventDefault();mv(m)}};document.addEventListener('keydown',k);
+ var sx,sy,g=$('g4');g.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ g.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;mv(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))},{passive:true});
+ cleanup=function(){document.removeEventListener('keydown',k);box.onclick=null};init()}
+
+function wd(){
+ var W='makan minum bunga bulan tidur kerja malam buaya kapal tulis bawah besar dapur hutan jalan kamar lampu mobil nasib pasar rumah tanah udara warna yakin batik cinta depan gelas hijau jahat lapar nyata orang pagar radio sabun tahun ujian wajah bebek cukup dahan gemuk kunci layar mimpi nanas pisau roket sayap tikus ulang waktu zebra'.split(' '),ans=W[Math.floor(Math.random()*W.length)],rows=[],done=false;
+ box.innerHTML='<div class="gp-w" id="wg"></div><div class="row" style="margin-top:12px"><input type="text" id="wi" maxlength="5" placeholder="Tebak 5 huruf" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="wb" style="margin:0;width:auto;padding:0 18px">Tebak</button></div><button type="button" id="wn" class="alt">Kata baru</button>';
+ function draw(){var h='';for(var r=0;r<6;r++){h+='<div class="gp-wr">';for(var c=0;c<5;c++){var x=rows[r],ch=x?x.w[c]:'',bg='';if(x){bg=x.k[c]===2?'#1f9d55':x.k[c]===1?'#c28a00':'#3a3a44'}h+='<b style="'+(bg?'background:'+bg+';color:#fff;border-color:transparent':'')+'">'+ch+'</b>'}h+='</div>'}$('wg').innerHTML=h}
+ function guess(){if(done)return;var w=$('wi').value.toLowerCase().trim();if(!/^[a-z]{5}$/.test(w)){st('Tulis tepat 5 huruf (a-z).');return}
+  var k=[0,0,0,0,0],pool=ans.split('');for(var i=0;i<5;i++)if(w[i]===ans[i]){k[i]=2;pool[i]=null}
+  for(i=0;i<5;i++)if(k[i]!==2){var p=pool.indexOf(w[i]);if(p>-1){k[i]=1;pool[p]=null}}
+  rows.push({w:w,k:k});$('wi').value='';draw();
+  if(w===ans){done=true;var s=(+lsg(KEY('wd'))||0)+1;lss(KEY('wd'),s);st('Benar! Total menang: '+s+' kali.')}
+  else if(rows.length===6){done=true;st('Kalah. Jawabannya: '+ans.toUpperCase())}else st('')}
+ $('wb').onclick=guess;$('wi').addEventListener('keydown',function(e){if(e.key==='Enter')guess()});$('wn').onclick=start;draw();st('Hijau = tepat, kuning = ada di tempat lain. Total menang: '+(lsg(KEY('wd'))||0))}
+
+function ms(){
+ var N=9,M=10,C,started,over,flag=false,t0=0,opened;
+ box.innerHTML='<div class="row"><button type="button" id="mf" class="alt" style="margin:0">🚩 Bendera: mati</button><button type="button" id="mn" class="alt" style="margin:0">Main lagi</button></div><div class="gp-g" id="mg" style="grid-template-columns:repeat(9,1fr);margin-top:10px;gap:3px"></div>';
+ function init(){C=[];for(var i=0;i<81;i++)C.push({m:0,o:0,f:0,n:0});started=false;over=false;opened=0;draw();st('Ketuk petak untuk mulai. Rekor tercepat: '+(best('ms')?best('ms')+' dtk':'-'))}
+ function nb(i,f){var x=i%N,y=(i/N)|0;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var a=x+dx,b=y+dy;if(a>=0&&a<N&&b>=0&&b<N)f(b*N+a)}}
+ function mines(safe){var n=0;while(n<M){var r=Math.floor(Math.random()*81);if(r===safe||C[r].m)continue;C[r].m=1;n++}C.forEach(function(c,i){var k=0;nb(i,function(j){k+=C[j].m});c.n=k})}
+ function open(i){var c=C[i];if(c.o||c.f)return;c.o=1;opened++;if(!c.n&&!c.m)nb(i,open)}
+ function draw(){$('mg').innerHTML=C.map(function(c,i){var t=c.o?(c.m?'💣':(c.n||'')):(c.f?'🚩':''),bg=c.o?(c.m?'#7a1020':'rgba(255,255,255,.06)'):'';return'<button type="button" data-i="'+i+'" style="font-size:.95rem;'+(bg?'background:'+bg:'')+'">'+t+'</button>'}).join('')}
+ $('mg').onclick=function(e){var b=e.target.closest('button');if(!b||over)return;var i=+b.dataset.i,c=C[i];
+  if(flag){if(!c.o)c.f=!c.f;draw();return}
+  if(c.f||c.o){draw();return}
+  if(!started){started=true;mines(i);t0=Date.now()}
+  if(c.m){over=true;C.forEach(function(x){if(x.m)x.o=1});draw();st('Kena ranjau! Game over.');return}
+  open(i);draw();if(opened===81-M){over=true;var t=Math.round((Date.now()-t0)/1000);best('ms',t,true);st('Menang! Waktu '+t+' dtk. Rekor: '+best('ms')+' dtk')}};
+ $('mf').onclick=function(){flag=!flag;this.textContent='🚩 Bendera: '+(flag?'nyala':'mati')};$('mn').onclick=start;init()}
+
+function rps(){
+ var W=0,L=0,D=0,E=['✊ Batu','✌️ Gunting','✋ Kertas'];
+ box.innerHTML='<div class="row">'+E.map(function(t,i){return'<button type="button" data-i="'+i+'" style="margin:0">'+t+'</button>'}).join('')+'</div><div id="rr" style="text-align:center;font-size:1.1rem;margin-top:14px;min-height:3em"></div>';
+ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;var me=+b.dataset.i,bot=Math.floor(Math.random()*3),r=me===bot?0:(me-bot+3)%3===1?-1:1;
+  if(r>0)W++;else if(r<0)L++;else D++;var bw=best('rps',W);$('rr').innerHTML=E[me]+' vs '+E[bot]+'<br><b>'+(r>0?'Kamu menang!':r<0?'Bot menang':'Seri')+'</b>';st('Menang '+W+' · Kalah '+L+' · Seri '+D+' · Rekor menang: '+(best('rps')||0))};
+ cleanup=function(){box.onclick=null};st('Pilih salah satu.')}
+
+function tap(){
+ var n=0,t=0,on=false,tm,T=10;
+ box.innerHTML='<button type="button" id="tb" style="margin:0;padding:46px 0;font-size:1.4rem">Ketuk untuk mulai!</button><div id="tn" style="text-align:center;font-size:2.2rem;font-weight:900;margin-top:12px">0</div>';
+ $('tb').onclick=function(){if(!on&&!t){on=true;t=Date.now();n=0;this.textContent='KETUK TERUS!';tm=setInterval(function(){var left=T-(Date.now()-t)/1000;if(left<=0){clearInterval(tm);on=false;$('tb').textContent='Selesai! Main lagi';var s=n;best('tap',s);st('Hasil: '+s+' ketukan ('+(s/T).toFixed(1)+'/detik). Rekor: '+best('tap'));t=0}else st('Sisa '+left.toFixed(1)+' detik')},100)}else if(on){n++}$('tn').textContent=n};
+ cleanup=function(){clearInterval(tm)};st('Rekor: '+(best('tap')||0)+' ketukan')}
+
+function tb(){
+ var n=1+Math.floor(Math.random()*100),tr=0,lo=1,hi=100,done=false;
+ box.innerHTML='<div style="text-align:center;font-size:1.1rem" id="tbi">Tebak angka antara 1 dan 100</div><div class="row" style="margin-top:12px"><input type="number" id="tbn" inputmode="numeric" min="1" max="100" placeholder="Angkamu"><button type="button" id="tbb" style="margin:0;width:auto;padding:0 18px">Tebak</button></div><button type="button" id="tbr" class="alt">Angka baru</button>';
+ function go(){if(done)return;var v=parseInt($('tbn').value,10);if(!(v>=1&&v<=100)){st('Isi angka 1 sampai 100.');return}
+  tr++;$('tbn').value='';if(v===n){done=true;best('tb',tr,true);$('tbi').innerHTML='🎉 Benar! Angkanya '+n;st('Berhasil dalam '+tr+' tebakan. Rekor: '+best('tb'))}
+  else{if(v<n)lo=Math.max(lo,v+1);else hi=Math.min(hi,v-1);$('tbi').innerHTML=(v<n?'Terlalu kecil':'Terlalu besar')+'<br><small>Rentang: '+lo+' – '+hi+'</small>';st('Tebakan ke-'+tr)}}
+ $('tbb').onclick=go;$('tbn').addEventListener('keydown',function(e){if(e.key==='Enter')go()});$('tbr').onclick=start;st('Rekor tersedikit: '+(best('tb')||'-')+' tebakan')}
+
+function rf(){
+ var state=0,t0=0,to;box.innerHTML='<button type="button" id="rb" style="margin:0;padding:70px 0;font-size:1.3rem">Tekan untuk mulai</button>';
+ var b=$('rb');b.onclick=function(){
+  if(state===0){state=1;b.textContent='Tunggu sampai hijau…';b.style.background='#a11';to=setTimeout(function(){state=2;t0=Date.now();b.textContent='TEKAN SEKARANG!';b.style.background='#1f9d55'},1500+Math.random()*3500)}
+  else if(state===1){clearTimeout(to);state=0;b.textContent='Terlalu cepat! Tekan untuk ulangi';b.style.background='';st('Tunggu sampai berubah hijau.')}
+  else{var ms2=Date.now()-t0;state=0;best('rf',ms2,true);b.textContent=ms2+' ms · Tekan untuk ulangi';b.style.background='';st('Waktu reaksi: '+ms2+' ms. Rekor tercepat: '+best('rf')+' ms')}};
+ cleanup=function(){clearTimeout(to)};st('Rekor tercepat: '+(best('rf')?best('rf')+' ms':'-'))}
+
+function tk(){
+ var sc=0,on=false,pos=-1,t0=0,tm,mm,T=30;box.innerHTML='<div class="gp-g" id="tg" style="grid-template-columns:repeat(3,1fr);max-width:300px"></div><button type="button" id="ts">Mulai (30 detik)</button>';
+ function draw(){$('tg').innerHTML=[0,1,2,3,4,5,6,7,8].map(function(i){return'<button type="button" data-i="'+i+'" style="font-size:1.8rem">'+(i===pos?'🐹':'🕳️')+'</button>'}).join('')}
+ function stop(){clearInterval(tm);clearInterval(mm);on=false;pos=-1;draw();best('tk',sc);st('Waktu habis! Skor '+sc+'. Rekor: '+best('tk'));$('ts').disabled=false}
+ $('tg').onclick=function(e){var b=e.target.closest('button');if(!b||!on)return;if(+b.dataset.i===pos){sc++;pos=-1;draw();st('Skor: '+sc)}};
+ $('ts').onclick=function(){sc=0;on=true;t0=Date.now();this.disabled=true;draw();
+  mm=setInterval(function(){var p;do{p=Math.floor(Math.random()*9)}while(p===pos);pos=p;draw()},750);
+  tm=setInterval(function(){var l=T-(Date.now()-t0)/1000;if(l<=0)stop();else st('Skor '+sc+' · Sisa '+l.toFixed(0)+' dtk')},200)};
+ cleanup=function(){clearInterval(tm);clearInterval(mm)};draw();st('Rekor: '+(best('tk')||0))}
+
+function ht(){
+ var sc=0,on=false,A=0,Bq=0,op='+',t0=0,tm,T=30;
+ box.innerHTML='<div id="hq" style="text-align:center;font-size:2rem;font-weight:900;margin:10px 0">Siap?</div><div class="row"><input type="number" id="ha" inputmode="numeric" placeholder="Jawaban" disabled><button type="button" id="hb" style="margin:0;width:auto;padding:0 18px" disabled>OK</button></div><button type="button" id="hs">Mulai (30 detik)</button>';
+ function q(){var o=['+','-','×'];op=o[Math.floor(Math.random()*3)];A=1+Math.floor(Math.random()*(op==='×'?12:60));Bq=1+Math.floor(Math.random()*(op==='×'?12:40));if(op==='-'&&Bq>A){var t=A;A=Bq;Bq=t}$('hq').textContent=A+' '+op+' '+Bq+' = ?';$('ha').value='';$('ha').focus()}
+ function chk(){if(!on)return;var v=parseInt($('ha').value,10),r=op==='+'?A+Bq:op==='-'?A-Bq:A*Bq;if(v===r){sc++;st('Skor: '+sc);q()}else{$('ha').value='';$('hq').style.color='#ff8d98';setTimeout(function(){$('hq').style.color=''},250)}}
+ function end(){clearInterval(tm);on=false;$('ha').disabled=true;$('hb').disabled=true;$('hs').disabled=false;$('hq').textContent='Selesai!';best('ht',sc);st('Skor '+sc+'. Rekor: '+best('ht'))}
+ $('hb').onclick=chk;$('ha').addEventListener('keydown',function(e){if(e.key==='Enter')chk()});
+ $('hs').onclick=function(){sc=0;on=true;t0=Date.now();this.disabled=true;$('ha').disabled=false;$('hb').disabled=false;q();tm=setInterval(function(){var l=T-(Date.now()-t0)/1000;if(l<=0)end();else st('Skor '+sc+' · Sisa '+l.toFixed(0)+' dtk')},200)};
+ cleanup=function(){clearInterval(tm)};st('Rekor: '+(best('ht')||0))}
+wire('t-gmp','p-gmp');start();
+})();
+})();
+</script>
+<style>
+.xo{white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-top:12px;min-height:3em}
+</style>
+<script>
+/* VK-PLUS: 33 alat cepat (kerangka generik) */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fx=function(n,d){return(+n).toLocaleString('id-ID',{maximumFractionDigits:d==null?4:d})},p2=function(n){return('0'+n).slice(-2)};
+function gcd(a,b){return b?gcd(b,a%b):a}
+function tb(n){var s=['','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];if(n<12)return s[n];if(n<20)return tb(n-10)+' belas';if(n<100)return tb(Math.floor(n/10))+' puluh'+(n%10?' '+tb(n%10):'');if(n<200)return'seratus'+(n>100?' '+tb(n-100):'');if(n<1e3)return tb(Math.floor(n/100))+' ratus'+(n%100?' '+tb(n%100):'');if(n<2e3)return'seribu'+(n>1e3?' '+tb(n-1e3):'');if(n<1e6)return tb(Math.floor(n/1e3))+' ribu'+(n%1e3?' '+tb(n%1e3):'');if(n<1e9)return tb(Math.floor(n/1e6))+' juta'+(n%1e6?' '+tb(n%1e6):'');if(n<1e12)return tb(Math.floor(n/1e9))+' miliar'+(n%1e9?' '+tb(n%1e9):'');return tb(Math.floor(n/1e12))+' triliun'+(n%1e12?' '+tb(n%1e12):'')}
+function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+var U={km:['p',1000],m:['p',1],cm:['p',.01],mm:['p',.001],inci:['p',.0254],kaki:['p',.3048],mil:['p',1609.344],kg:['b',1000],g:['b',1],mg:['b',.001],ons:['b',100],lb:['b',453.592],oz:['b',28.3495],B:['d',1],KB:['d',1024],MB:['d',1048576],GB:['d',1073741824],TB:['d',1099511627776],'°C':['t'],'°F':['t'],K:['t']};
+var MO={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
+var LW='lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur'.split(' ');
+var NUM=function(t){return(t||'').split(/[\s,;]+/).map(parseFloat).filter(function(x){return!isNaN(x)})};
+var T=[
+['unit','Konversi Satuan','📏','Ubah panjang, berat, data, dan suhu ke semua satuan sejenis.',[['v','Nilai','number',1],['u','Dari satuan','select',Object.keys(U),'m']],function(v){var e=U[v.u],o=[];if(e[0]==='t'){var c=v.u==='°C'?v.v:v.u==='°F'?(v.v-32)*5/9:v.v-273.15;return fx(c)+' °C\n'+fx(c*9/5+32)+' °F\n'+fx(c+273.15)+' K'}
+ Object.keys(U).forEach(function(k){if(U[k][0]===e[0])o.push(fx(v.v*e[1]/U[k][1],6)+' '+k)});return o.join('\n')}],
+['persen','Hitung Persen','％','Persen dari angka, tambah atau kurang persen, dan perbandingan.',[['a','Persen (%)','number',20],['b','Angka','number',500]],function(v){return v.a+'% dari '+v.b+' = '+fx(v.a*v.b/100)+'\n'+v.b+' + '+v.a+'% = '+fx(v.b*(1+v.a/100))+'\n'+v.b+' − '+v.a+'% = '+fx(v.b*(1-v.a/100))+'\n'+v.b+' adalah '+fx(v.a?v.b/v.a*100:0)+'% dari '+v.a}],
+['umur','Hitung Umur','🎂','Umur lengkap dan hitung mundur ke ulang tahun berikutnya.',[['d','Tanggal lahir','date','2000-01-01']],function(v){if(!v.d)return'Pilih tanggal lahir.';var b=new Date(v.d),n=new Date(),y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate();if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}
+ var nb=new Date(n.getFullYear(),b.getMonth(),b.getDate());if(nb<new Date(n.getFullYear(),n.getMonth(),n.getDate()))nb.setFullYear(n.getFullYear()+1);return y+' tahun '+m+' bulan '+d+' hari\nTotal: '+fx(Math.floor((n-b)/864e5))+' hari\nUlang tahun berikutnya: '+Math.ceil((nb-n)/864e5)+' hari lagi'}],
+['selisih','Selisih Tanggal','📅','Hitung jarak hari antara dua tanggal.',[['a','Tanggal awal','date','2026-01-01'],['b','Tanggal akhir','date','2026-12-31']],function(v){if(!v.a||!v.b)return'Isi kedua tanggal.';var d=Math.abs(new Date(v.b)-new Date(v.a))/864e5;return fx(d,0)+' hari\n≈ '+fx(d/7,1)+' minggu\n≈ '+fx(d/30.4375,1)+' bulan\n≈ '+fx(d/365.25,2)+' tahun'}],
+['frame','Frame ↔ Waktu','🎬','Ubah detik ke jumlah frame dan sebaliknya (berguna di Alight Motion).',[['f','FPS','number',30],['s','Detik','number',2.5],['n','Frame','number',75]],function(v){var t=v.n/v.f;return v.s+' detik = '+fx(v.s*v.f,2)+' frame\nFrame '+v.n+' = '+fx(t,3)+' detik ('+p2(Math.floor(t/60))+':'+p2(Math.floor(t%60))+':'+p2(Math.round((t%1)*v.f))+')'}],
+['rasio','Rasio Aspek','🖼️','Sederhanakan rasio dan hitung tinggi dari lebar baru.',[['w','Lebar','number',1920],['h','Tinggi','number',1080],['n','Lebar baru','number',1280]],function(v){var g=gcd(Math.round(v.w),Math.round(v.h))||1;return'Rasio: '+Math.round(v.w)/g+':'+Math.round(v.h)/g+'\nLebar '+v.n+' → tinggi '+fx(v.n*v.h/v.w,1)+'\nMegapiksel: '+fx(v.w*v.h/1e6,2)+' MP'}],
+['json','JSON Formatter','🧾','Rapikan atau padatkan JSON, sekaligus cek valid.',[['t','JSON','textarea','{"nama":"Vektora","fitur":[1,2,3]}'],['m','Mode','select',['Rapikan','Padatkan']]],function(v){try{var o=JSON.parse(v.t);return v.m==='Rapikan'?JSON.stringify(o,null,2):JSON.stringify(o)}catch(e){return'JSON tidak valid: '+e.message}}],
+['urlb','URL & Base64 Teks','🔗','Encode atau decode URL dan Base64 untuk teks.',[['t','Teks','textarea','halo dunia & kawan'],['m','Mode','select',['URL encode','URL decode','Base64 encode','Base64 decode']]],function(v){try{return v.m==='URL encode'?encodeURIComponent(v.t):v.m==='URL decode'?decodeURIComponent(v.t):v.m==='Base64 encode'?btoa(unescape(encodeURIComponent(v.t))):decodeURIComponent(escape(atob(v.t.trim())))}catch(e){return'Input tidak valid untuk mode ini.'}}],
+['sha','Hash Teks (SHA)','#️⃣','Buat hash SHA-1, SHA-256, atau SHA-512 dari teks.',[['t','Teks','textarea','vektora'],['m','Algoritma','select',['SHA-256','SHA-1','SHA-512']]],function(v){return crypto.subtle.digest(v.m,new TextEncoder().encode(v.t)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}],
+['lorem','Lorem Ipsum','📝','Buat teks contoh untuk desain dan layout.',[['n','Jumlah paragraf','number',3]],function(v){var o=[];for(var p=0;p<Math.min(20,Math.max(1,v.n|0));p++){var ps=[];for(var s2=0;s2<3;s2++){var w=[];for(var i=0;i<8+Math.floor(Math.random()*7);i++)w.push(LW[Math.floor(Math.random()*LW.length)]);var t=w.join(' ');ps.push(t[0].toUpperCase()+t.slice(1)+'.')}o.push(ps.join(' '))}return o.join('\n\n')}],
+['acak','Pengacak & Undian','🎲','Pilih satu dari daftar, acak urutan, dadu, koin, atau angka acak.',[['t','Daftar (satu per baris)','textarea','Budi\nSiti\nAndi'],['m','Mode','select',['Pilih 1 pemenang','Acak urutan','Dadu 6 sisi','Lempar koin','Angka 1-100']]],function(v){var L=v.t.split('\n').map(function(x){return x.trim()}).filter(Boolean);function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+ if(v.m==='Dadu 6 sisi')return'🎲 '+(1+Math.floor(Math.random()*6));if(v.m==='Lempar koin')return Math.random()<.5?'🪙 Gambar':'🪙 Angka';if(v.m==='Angka 1-100')return''+(1+Math.floor(Math.random()*100));if(!L.length)return'Isi daftar dulu.';return v.m==='Acak urutan'?sh(L).map(function(x,i){return(i+1)+'. '+x}).join('\n'):'🏆 '+L[Math.floor(Math.random()*L.length)]}],
+['uuid','Generator UUID','🆔','Buat UUID v4 acak.',[['n','Jumlah','number',5]],function(v){var o=[];for(var i=0;i<Math.min(100,Math.max(1,v.n|0));i++)o.push(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:r&3|8).toString(16)}));return o.join('\n')}],
+['kontras','Cek Kontras Warna','🌗','Rasio kontras WCAG antara warna teks dan latar.',[['a','Warna teks','color','#ffffff'],['b','Warna latar','color','#ff2d46']],function(v){var l1=lum(v.a),l2=lum(v.b),r=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);return'Rasio kontras: '+r.toFixed(2)+' : 1\nTeks normal AA (4.5): '+(r>=4.5?'LULUS':'gagal')+'\nTeks besar AA (3): '+(r>=3?'LULUS':'gagal')+'\nAAA (7): '+(r>=7?'LULUS':'gagal')}],
+['terbilang','Terbilang','🔤','Ubah angka jadi tulisan bahasa Indonesia.',[['n','Angka','number',1250000]],function(v){var n=Math.floor(Math.abs(v.n));if(!isFinite(n)||n>9e15)return'Angka terlalu besar.';var r=n===0?'nol':tb(n);return(v.n<0?'minus ':'')+r.charAt(0).toUpperCase()+r.slice(1)+' rupiah'}],
+['basis','Konversi Basis Bilangan','🔢','Biner, oktal, desimal, dan heksadesimal.',[['t','Angka','text','255'],['b','Basis asal','select',['10','2','8','16'],'10']],function(v){var n=parseInt(v.t,+v.b);if(isNaN(n))return'Angka tidak valid untuk basis '+v.b+'.';return'Biner: '+n.toString(2)+'\nOktal: '+n.toString(8)+'\nDesimal: '+n+'\nHeksa: '+n.toString(16).toUpperCase()}],
+['split','Bagi Tagihan','🍽️','Bagi total tagihan ke beberapa orang dengan tip.',[['t','Total tagihan','number',350000],['o','Jumlah orang','number',4],['p','Tip / service (%)','number',10]],function(v){var tot=v.t*(1+v.p/100);return'Total + tip: Rp '+fx(tot,0)+'\nPer orang: Rp '+fx(tot/Math.max(1,v.o),0)}],
+['bmi','Hitung BMI','⚖️','Indeks massa tubuh dan kategorinya.',[['w','Berat (kg)','number',65],['h','Tinggi (cm)','number',170]],function(v){var b=v.w/Math.pow(v.h/100,2);return'BMI: '+b.toFixed(1)+'\nKategori: '+(b<18.5?'Kurus':b<25?'Normal':b<30?'Gemuk':'Obesitas')+'\nIni perkiraan umum, bukan diagnosis.'}],
+['cicilan','Simulasi Cicilan','💳','Cicilan bulanan metode flat dan anuitas.',[['p','Pokok pinjaman','number',10000000],['r','Bunga per tahun (%)','number',12],['n','Lama (bulan)','number',12]],function(v){var i=v.r/1200,n=Math.max(1,v.n|0),flat=v.p*(1+v.r/100*n/12)/n,an=i?v.p*i/(1-Math.pow(1+i,-n)):v.p/n;return'Flat: Rp '+fx(flat,0)+' / bulan (total Rp '+fx(flat*n,0)+')\nAnuitas: Rp '+fx(an,0)+' / bulan (total Rp '+fx(an*n,0)+')'}],
+['baris','Olah Daftar Baris','📋','Hapus duplikat, urutkan, balik, acak, atau beri nomor.',[['t','Teks (satu item per baris)','textarea','pisang\napel\npisang\njeruk'],['m','Mode','select',['Hapus duplikat','Urutkan A-Z','Urutkan Z-A','Hapus baris kosong','Balik urutan','Acak urutan','Beri nomor']]],function(v){var L=v.t.split('\n');switch(v.m){case'Hapus duplikat':return L.filter(function(x,i){return L.indexOf(x)===i}).join('\n');case'Urutkan A-Z':return L.slice().sort(function(a,b){return a.localeCompare(b)}).join('\n');case'Urutkan Z-A':return L.slice().sort(function(a,b){return b.localeCompare(a)}).join('\n');case'Hapus baris kosong':return L.filter(function(x){return x.trim()}).join('\n');case'Balik urutan':return L.reverse().join('\n');case'Acak urutan':return L.sort(function(){return Math.random()-.5}).join('\n');default:return L.map(function(x,i){return(i+1)+'. '+x}).join('\n')}}],
+['caesar','Sandi Caesar / ROT13','🔐','Geser huruf dengan jumlah tertentu (13 = ROT13).',[['t','Teks','textarea','Halo Dunia'],['k','Geser','number',13]],function(v){var k=((v.k|0)%26+26)%26;return v.t.replace(/[a-z]/gi,function(c){var b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b+k)%26+b)})}],
+['morse','Kode Morse','📡','Teks ke Morse atau sebaliknya.',[['t','Teks / Morse','textarea','SOS HALO'],['m','Mode','select',['Teks ke Morse','Morse ke Teks']]],function(v){if(v.m==='Teks ke Morse')return v.t.toUpperCase().split('').map(function(c){return c===' '?'/':(MO[c]||'')}).filter(Boolean).join(' ');var R={};Object.keys(MO).forEach(function(k){R[MO[k]]=k});return v.t.trim().split(/\s*\/\s*/).map(function(w){return w.split(/\s+/).map(function(c){return R[c]||'?'}).join('')}).join(' ')}],
+['slug','Slug & Gaya Penulisan','🏷️','Ubah teks ke slug URL, snake_case, camelCase, dan lainnya.',[['t','Teks','text','Judul Video Keren 2026!']],function(v){var w=v.t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean);return'slug-url: '+w.join('-')+'\nsnake_case: '+w.join('_')+'\ncamelCase: '+w.map(function(x,i){return i?x[0].toUpperCase()+x.slice(1):x}).join('')+'\nPascalCase: '+w.map(function(x){return x[0].toUpperCase()+x.slice(1)}).join('')}],
+['jmlwaktu','Jumlahkan Waktu','⏱️','Total dari daftar durasi (jj:mm:dd atau mm:dd).',[['t','Durasi (satu per baris)','textarea','01:30\n02:45\n1:00:10']],function(v){var tot=0;v.t.split('\n').forEach(function(l){var p=l.trim().split(':').map(Number);if(l.trim()&&p.every(function(x){return!isNaN(x)}))tot+=p.reduce(function(a,x){return a*60+x},0)});return p2(Math.floor(tot/3600))+':'+p2(Math.floor(tot/60)%60)+':'+p2(tot%60)+'  ('+tot+' detik)'}],
+['unix','Unix Timestamp','🕰️','Ubah timestamp ke tanggal. Kosongkan untuk waktu sekarang.',[['t','Timestamp (detik atau milidetik)','text','']],function(v){var n=v.t.trim()?+v.t:Date.now()/1000;if(isNaN(n))return'Angka tidak valid.';var d=new Date(n>1e11?n:n*1000);return'Lokal: '+d.toLocaleString('id-ID')+'\nISO: '+d.toISOString()+'\nDetik: '+Math.floor(d/1000)+'\nMilidetik: '+d.getTime()}],
+['ppn','Hitung PPN','🧮','Tambah PPN ke harga, atau pecah harga yang sudah termasuk PPN.',[['h','Harga','number',100000],['p','PPN (%)','number',11]],function(v){return'Harga + PPN: Rp '+fx(v.h*(1+v.p/100),0)+'\nPPN-nya: Rp '+fx(v.h*v.p/100,0)+'\nJika harga sudah termasuk PPN → DPP: Rp '+fx(v.h/(1+v.p/100),0)+', PPN: Rp '+fx(v.h-v.h/(1+v.p/100),0)}],
+['palet','Palet Warna Acak','🎨','Lima warna acak. Tekan Hitung ulang untuk yang baru.',[['n','Jumlah warna','number',5]],function(v){var o=[];for(var i=0;i<Math.min(12,Math.max(1,v.n|0));i++)o.push('#'+('00000'+Math.floor(Math.random()*16777216).toString(16)).slice(-6).toUpperCase());return o.join('\n')}],
+['stat','Statistik Angka','📊','Jumlah, rata-rata, median, dan simpangan dari daftar angka.',[['t','Angka (pisah spasi/koma/baris)','textarea','10, 20, 30, 40, 50']],function(v){var a=NUM(v.t).sort(function(x,y){return x-y}),n=a.length;if(!n)return'Isi beberapa angka.';var s=a.reduce(function(x,y){return x+y},0),m=s/n,md=n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2,sd=Math.sqrt(a.reduce(function(x,y){return x+(y-m)*(y-m)},0)/n);return'Banyak: '+n+'\nJumlah: '+fx(s)+'\nRata-rata: '+fx(m)+'\nMedian: '+fx(md)+'\nMin: '+fx(a[0])+'\nMaks: '+fx(a[n-1])+'\nSimpangan baku: '+fx(sd)}],
+['bpm','BPM ke Frame','🥁','Hitung jarak beat dalam milidetik dan frame untuk sinkron musik.',[['b','BPM','number',120],['f','FPS','number',30]],function(v){var ms=60000/v.b;return'1 beat = '+fx(ms,1)+' ms\n1 beat = '+fx(ms/1000*v.f,2)+' frame\n1 bar (4 beat) = '+fx(ms*4/1000,2)+' detik = '+fx(ms*4/1000*v.f,1)+' frame'}],
+['batas','Cek Batas Karakter','✍️','Cek panjang teks terhadap batas tiap platform.',[['t','Teks','textarea','Tulis caption kamu di sini']],function(v){var n=[].concat(v.t).join('').length,L=[['X / Twitter',280],['Instagram caption',2200],['TikTok caption',2200],['YouTube judul',100],['YouTube deskripsi',5000],['Meta description',160]];return'Panjang: '+n+' karakter\n\n'+L.map(function(x){return x[0]+': '+n+'/'+x[1]+(n>x[1]?'  ❌ lebih '+(n-x[1]):'  ✅ sisa '+(x[1]-n))}).join('\n')}],
+['diskonb','Diskon Bertingkat','🏷️','Harga akhir setelah dua diskon berurutan.',[['h','Harga awal','number',200000],['a','Diskon 1 (%)','number',20],['b','Diskon 2 (%)','number',10]],function(v){var f=v.h*(1-v.a/100)*(1-v.b/100);return'Harga akhir: Rp '+fx(f,0)+'\nHemat: Rp '+fx(v.h-f,0)+' ('+fx((1-f/v.h)*100,2)+'% total)'}],
+['romawi','Angka Romawi','🏛️','Ubah angka (1-3999) ke Romawi atau sebaliknya.',[['t','Angka atau Romawi','text','2026']],function(v){var t=v.t.trim().toUpperCase(),V=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+ if(/^\d+$/.test(t)){var n=+t;if(n<1||n>3999)return'Isi angka 1 sampai 3999.';var r='';V.forEach(function(x){while(n>=x[0]){r+=x[1];n-=x[0]}});return r}
+ if(/^[MDCLXVI]+$/.test(t)){var M={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},tot=0;for(var i=0;i<t.length;i++){var c=M[t[i]],nx=M[t[i+1]]||0;tot+=c<nx?-c:c}return''+tot}return'Masukkan angka atau huruf Romawi.'}],
+['kecepatan','Kecepatan & Pace','🏃','Hitung kecepatan dan pace dari jarak dan waktu.',[['d','Jarak (km)','number',5],['m','Waktu (menit)','number',30]],function(v){if(!v.m||!v.d)return'Isi jarak dan waktu.';var pc=v.m/v.d;return fx(v.d/(v.m/60),2)+' km/jam\n'+fx(v.d*1000/(v.m*60),2)+' m/detik\nPace: '+Math.floor(pc)+':'+p2(Math.round((pc%1)*60))+' menit/km'}],
+['rupiah','Format Rupiah','💰','Format angka jadi Rupiah dan singkatan.',[['n','Angka','number',1234567]],function(v){var n=v.n,a=Math.abs(n);return'Rp '+fx(n,2)+'\nSingkat: '+(a>=1e12?fx(n/1e12,2)+' T':a>=1e9?fx(n/1e9,2)+' M':a>=1e6?fx(n/1e6,2)+' jt':a>=1e3?fx(n/1e3,2)+' rb':fx(n))}]
+];
+var tabsAfter=$('t-gmp'),secBefore=$('p-his');if(!tabsAfter||!secBefore)return;
+function wire(tab,sec){tab.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('main>section'),function(x){x.hidden=true});[].forEach.call(document.querySelectorAll('[role=tab]'),function(t){t.setAttribute('aria-selected','false')});sec.hidden=false;tab.setAttribute('aria-selected','true')});
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[role=tab]');if(!t||t===tab)return;sec.hidden=true;tab.setAttribute('aria-selected','false')},true)}
+var last=tabsAfter;
+T.forEach(function(x){var id=x[0],tb2=document.createElement('button');tb2.setAttribute('role','tab');tb2.id='t-q-'+id;tb2.setAttribute('aria-selected','false');tb2.dataset.kw=(x[1]+' '+x[3]).toLowerCase()+' alat cepat';
+ tb2.innerHTML='<span aria-hidden="true" style="font-size:18px;line-height:18px">'+x[2]+'</span><span>'+x[1]+'</span>';last.insertAdjacentElement('afterend',tb2);last=tb2;
+ var sec=document.createElement('section');sec.id='p-q-'+id;sec.hidden=true;
+ var h='<div class="iq-hero"><div><small>▰ ALAT CEPAT</small><h2>'+x[1]+'</h2><p>'+x[3]+'</p></div><span class="iq-ic" aria-hidden="true">'+x[2]+'</span></div>';
+ x[4].forEach(function(f){var fid='q-'+id+'-'+f[0];h+='<label for="'+fid+'">'+f[1]+'</label>';
+  if(f[2]==='textarea')h+='<textarea id="'+fid+'" spellcheck="false" style="min-height:90px">'+f[3].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>';
+  else if(f[2]==='select')h+='<select id="'+fid+'">'+f[3].map(function(o){return'<option'+(o===f[4]?' selected':'')+'>'+o+'</option>'}).join('')+'</select>';
+  else h+='<input id="'+fid+'" type="'+f[2]+'" value="'+f[3]+'" autocomplete="off"'+(f[2]==='number'?' step="any" inputmode="decimal"':'')+'>'});
+ h+='<div class="xo" id="q-'+id+'-o" aria-live="polite"></div><div class="row"><button type="button" class="alt" id="q-'+id+'-r">Hitung ulang</button><button type="button" id="q-'+id+'-c">Salin hasil</button></div>';
+ sec.innerHTML=h;secBefore.parentNode.insertBefore(sec,secBefore);
+ function run(){var v={};x[4].forEach(function(f){var e=$('q-'+id+'-'+f[0]);v[f[0]]=f[2]==='number'?(parseFloat(e.value)||0):e.value});
+  var o;try{o=x[5](v)}catch(e){o='Terjadi kesalahan pada input.'}Promise.resolve(o).then(function(r){$('q-'+id+'-o').textContent=r},function(){$('q-'+id+'-o').textContent='Terjadi kesalahan.'})}
+ sec.addEventListener('input',run);sec.addEventListener('change',run);$('q-'+id+'-r').onclick=run;
+ $('q-'+id+'-c').onclick=function(){var b=this,t=$('q-'+id+'-o').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Tersalin ✓';setTimeout(function(){b.textContent='Salin hasil'},1500)},function(){b.textContent='Gagal menyalin'})};
+ run();wire(tb2,sec)});
 })();
 </script>
 </body>
