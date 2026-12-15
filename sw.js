@@ -1,6 +1,6 @@
 /* Vektora service worker: halaman dan tools lokal tetap bisa dibuka offline.
-   Strategi: stale-while-revalidate untuk file satu asal; permintaan lintas situs (API, unduhan) tidak disentuh. */
-var CACHE = 'vektora-v1';
+   Strategi: halaman (navigasi) ambil dari jaringan dulu, cache hanya cadangan saat offline, supaya perubahan langsung terlihat; file lain stale-while-revalidate; permintaan lintas situs (API, unduhan) tidak disentuh. */
+var CACHE = 'vektora-v2';
 var CORE = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -17,6 +17,15 @@ self.addEventListener('fetch', function (e) {
   if (r.method !== 'GET') return;
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r).then(function (res) {
+      if (res && res.ok) { var cp = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, cp); }); }
+      return res;
+    }).catch(function () {
+      return caches.open(CACHE).then(function (c) { return c.match(r, { ignoreSearch: true }).then(function (hit) { return hit || c.match('./'); }); });
+    }));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(r, { ignoreSearch: r.mode === 'navigate' }).then(function (hit) {
       var net = fetch(r).then(function (res) {
