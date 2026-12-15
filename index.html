@@ -29,7 +29,6 @@ html:not(#nl1):not(#nl2):not(#nl3):not(#nl4):not(#nl5):not(#nl6):not(#nl7):not(#
 html:not(#nl1):not(#nl2):not(#nl3):not(#nl4):not(#nl5):not(#nl6):not(#nl7):not(#nl8):not(#nl9) #hz-login#hz-login form[data-mode=up] button[value=in]{display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1313,7 +1312,6 @@ html:not(#nl1):not(#nl2):not(#nl3):not(#nl4):not(#nl5):not(#nl6):not(#nl7):not(#
 <div id="hz-pw-m" aria-hidden="true"><i></i></div><p id="hz-pw-t" aria-live="polite"></p><p id="hz-caps" aria-live="polite"></p>
 <label class="check"><input type="checkbox" id="hz-see">Lihat password</label>
 <label class="check"><input type="checkbox" id="hz-rem" checked>Ingat saya</label>
-<div id="vk-ts" role="group" aria-label="Verifikasi keamanan Cloudflare"><div id="vk-ts-w"></div></div>
 <button value="in">Masuk</button><button value="up">Buat akun</button><button type="button" id="hz-g">Masuk dengan Google</button><button type="button" id="hz-lupa">Lupa password</button><p id="hz-msg" role="status"></p></form></div>
 <div id="vk-nm" hidden role="dialog" aria-modal="true" aria-labelledby="vk-nm-h"><form><h2 id="vk-nm-h">Mau dipanggil apa?</h2><p>Nama panggilan ini dipakai buat sapaan di beranda. Bisa diganti kapan saja lewat menu.</p><input id="vk-nm-i" maxlength="20" autocomplete="nickname" placeholder="Nama panggilan" aria-label="Nama panggilan"><p id="vk-nm-e" aria-live="polite"></p><button>Simpan</button><button type="button" class="alt" id="vk-nm-s">Nanti saja</button></form></div>
 <div id="vk-ed" hidden role="dialog" aria-modal="true" aria-labelledby="vk-ed-h"><form><h2 id="vk-ed-h">Edit profil pembuat</h2><p>Perubahan langsung tampil ke semua pengunjung secara realtime.</p><img id="vk-ed-pv" alt="Pratinjau foto" hidden><label for="vk-ed-f">Foto profil</label><input type="file" id="vk-ed-f" accept="image/*"><button type="button" class="alt" id="vk-ed-g">Pakai foto akun Google saya</button><label for="vk-ed-n">Nama tampilan</label><input id="vk-ed-n" maxlength="30" autocomplete="off"><label for="vk-ed-b">Bio singkat</label><input id="vk-ed-b" maxlength="80" autocomplete="off"><p id="vk-ed-m" aria-live="polite"></p><button id="vk-ed-s">Simpan</button><button type="button" class="alt" id="vk-ed-x">Batal</button></form></div>
@@ -4777,8 +4775,6 @@ window.HZ_FIREBASE={
  allowed:[] /* opsional, contoh ["emailkamu@gmail.com"]: hanya email ini yang boleh masuk. Kosong = semua email terverifikasi */
 };
 window.HZ_FB_ON=!/^ISI/.test(window.HZ_FIREBASE.config.apiKey);
-/* ===== ISI DI SINI: Cloudflare Turnstile. Site Key itu publik. Secret Key hanya di Worker, jangan taruh di file ini ===== */
-window.VK_TS={siteKey:"0x4AAAAAAGxJo0eCGp_SIPWG",workerUrl:"https://vektora-turnstile.raihanalfadhilah704.workers.dev"};
 </script>
 <script>
 (function(){
@@ -4809,7 +4805,6 @@ g('login').querySelector('form').onsubmit=async function(e){e.preventDefault();
  if(window.HZ_FB_ON)return;
  var mode=e.submitter?e.submitter.value:'in',n=g('u').value.trim().toLowerCase(),p=g('p').value,a=akun(),has=Object.prototype.hasOwnProperty.call(a,n),m=g('msg');
  if(n.length<3){m.textContent='Username minimal 3 huruf';return}
- if(!(window.vkTurnstile&&await window.vkTurnstile.verify())){if(!window.vkTurnstile)m.textContent='Modul verifikasi tidak termuat. Muat ulang halaman.';return}
  if(mode==='up'){if(has){m.textContent='Username sudah dipakai';return}a[n]=hash(n+p);set('hz_akun',a)}
  else if(!has||a[n]!==hash(n+p)){m.textContent='Username atau password salah';return}
  m.textContent='';sesi(n,g('rem').checked);masuk(n)};
@@ -5985,7 +5980,6 @@ let salah=0,lockUntil=0,lt=null;
 const kunci=()=>{lockUntil=Date.now()+10000;salah=0;const bts=[...form.querySelectorAll('button')];bts.forEach(b=>{b.disabled=true});clearInterval(lt);const t=()=>{const d=Math.ceil((lockUntil-Date.now())/1000);if(d<=0){clearInterval(lt);bts.forEach(b=>{b.disabled=false});say('Oke, silakan coba lagi. Yang teliti ya 😄');return}say('3 kali salah! Tunggu '+d+' detik dulu...')};t();lt=setInterval(t,250)};
 window.vkSetName=async n=>{try{if(au.currentUser)await F.updateProfile(au.currentUser,{displayName:n})}catch(_){}};
 const mail=s=>/^\S+@\S+\.\S+$/.test(s);
-const gate=async()=>{if(!window.vkTurnstile){say('Modul verifikasi keamanan tidak termuat. Muat ulang halaman.');return false}return window.vkTurnstile.verify()};
 form.onsubmit=async e=>{e.preventDefault();
  if(Date.now()<lockUntil)return;
  const mode=e.submitter?e.submitter.value:'in',em=u.value.trim().toLowerCase(),pw=p.value;
@@ -5995,19 +5989,17 @@ form.onsubmit=async e=>{e.preventDefault();
  const nk=mode==='up'?$('hz-nick').value.replace(/\s+/g,' ').trim().slice(0,20):'';
  if(mode==='up'&&nk.length<2){say('Isi nama panggilan dulu (2 sampai 20 karakter)');$('hz-nick').focus();return}
  const bts=[...form.querySelectorAll('button')];bts.forEach(b=>{b.disabled=true});
- say('Memverifikasi keamanan...');
- try{if(!await gate())return;say('Memproses...');await persis();
+ try{say('Memproses...');await persis();
   if(mode==='up'){const r=await F.createUserWithEmailAndPassword(au,em,pw);try{await F.updateProfile(r.user,{displayName:nk})}catch(_){}A.set('hz_nick_'+em,nk);await F.sendEmailVerification(r.user);await F.signOut(au);say('Akun dibuat. Buka email kamu, klik link verifikasi, lalu masuk.')}
   else{const r=await F.signInWithEmailAndPassword(au,em,pw);
    if(!r.user.emailVerified){await F.sendEmailVerification(r.user).catch(()=>{});await F.signOut(au);say('Email belum diverifikasi. Link baru dikirim, cek inbox atau spam.')}else say('')}
  }catch(x){if(mode==='in'&&/invalid-credential|wrong-password|user-not-found/.test(x.code||'')){salah++;if(salah>=3)kunci();else say('Email atau password salah. Sisa kesempatan: '+(3-salah))}else fail(x)}finally{if(Date.now()>=lockUntil)bts.forEach(b=>{b.disabled=false})}};
-gb.onclick=async()=>{say('Memverifikasi keamanan...');
- try{if(!await gate())return;say('Membuka Google...');await persis();const pr=new F.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+gb.onclick=async()=>{
+ try{say('Membuka Google...');await persis();const pr=new F.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
   try{await F.signInWithPopup(au,pr)}catch(x){if(x.code==='auth/popup-blocked'||x.code==='auth/operation-not-supported-in-this-environment'){await F.signInWithRedirect(au,pr);return}throw x}
  }catch(x){fail(x)}};
 lb.onclick=async()=>{const em=u.value.trim();if(!mail(em)){say('Isi email dulu');return}
- say('Memverifikasi keamanan...');if(!await gate())return;
- try{await F.sendPasswordResetEmail(au,em)}catch(x){if(x.code==='auth/invalid-email'){fail(x);return}}
+  try{await F.sendPasswordResetEmail(au,em)}catch(x){if(x.code==='auth/invalid-email'){fail(x);return}}
  say('Jika email terdaftar, link reset password sudah dikirim.')};
 F.onAuthStateChanged(au,async x=>{
  if(!x){A.keluar();return}
@@ -15031,56 +15023,6 @@ kids.forEach(function(sl,i){if(i>0)arm(sl)});
 if(document.readyState==='complete')setTimeout(init,200);else addEventListener('load',function(){setTimeout(init,200)});
 })();
 </script>
-<style id="vk-ts-css">
-#hz-login #vk-ts{display:flex;justify-content:center;align-items:center;min-height:65px;margin:14px 0 4px;max-width:100%}
-#hz-login #vk-ts-w{max-width:100%}
-</style>
-<script id="vk-ts-js">
-/* Cloudflare Turnstile asli. Token dinilai valid HANYA oleh Worker lewat Siteverify.
-   Secret Key tidak ada di file ini. Isi window.VK_TS (siteKey, workerUrl) di dekat konfigurasi Firebase. */
-(function(){
-var C=window.VK_TS||{},L=document.getElementById('hz-login'),box=document.getElementById('vk-ts-w');
-if(!L||!box)return;
-var isi=function(v){return !!v&&!/^ISI/.test(v)};
-var ON=isi(C.siteKey)&&isi(C.workerUrl),BASE=ON?String(C.workerUrl).replace(/\/+$/,''):'',id=null,tok='',busy=false;
-function say(t){var m=document.getElementById('hz-msg');if(m)m.textContent=t}
-function shown(){if(L.hidden)return false;var r=L.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(L).visibility!=='hidden'}
-function mount(){
- if(!ON||!window.turnstile||!shown())return false;
- if(id!==null){try{window.turnstile.reset(id)}catch(e){}tok='';return true}
- try{
-  var w=window.turnstile.render(box,{
-   sitekey:C.siteKey,action:'auth',theme:'light',
-   size:(box.parentNode.clientWidth>=300?'flexible':'compact'),
-   callback:function(t){tok=t},
-   'expired-callback':function(){tok=''},
-   'timeout-callback':function(){tok=''},
-   'error-callback':function(){tok='';say('Widget verifikasi gagal dimuat. Muat ulang halaman atau matikan pemblokir iklan untuk situs ini.');return true}
-  });
-  id=(w===undefined||w===null)?null:w;return id!==null
- }catch(e){id=null;return false}}
-function fresh(){tok='';try{if(id!==null)window.turnstile.reset(id)}catch(e){}}
-/* Dipanggil sebelum login email, daftar, Google, dan lupa password. true hanya jika Worker + Siteverify menyatakan token sah. */
-async function verify(){
- if(busy)return false;
- if(!ON){say('Verifikasi keamanan belum dikonfigurasi. Isi siteKey dan workerUrl pada VK_TS.');return false}
- if(id===null)mount();
- var t='';try{t=(id!==null&&window.turnstile.getResponse(id))||tok||''}catch(e){t=tok||''}
- if(!t){say(id===null?'Widget verifikasi belum siap. Muat ulang halaman lalu coba lagi.':'Tunggu verifikasi keamanan selesai (muncul tanda berhasil), lalu coba lagi.');return false}
- busy=true;
- var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},10000);
- try{
-  var r=await fetch(BASE+'/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t}),credentials:'omit',cache:'no-store',signal:ctl.signal});
-  var j=null;try{j=await r.json()}catch(e){}
-  fresh();/* token Turnstile sekali pakai: selalu minta yang baru */
-  if(r.ok&&j&&j.success===true)return true;
-  say((j&&j.message)||'Verifikasi keamanan gagal. Coba lagi.');return false
- }catch(e){fresh();say('Server verifikasi tidak bisa dihubungi. Coba lagi sebentar.');return false}
- finally{clearTimeout(tm);busy=false}}
-var n=0,bt=setInterval(function(){n++;if(mount()||n>80)clearInterval(bt)},250);
-document.addEventListener('hz-user',function(e){if(!e.detail)setTimeout(mount,0)});
-window.vkTurnstile={verify:verify};
-})();
-</script>
+
 </body>
 </html>
